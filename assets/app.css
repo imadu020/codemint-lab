@@ -90,3 +90,49 @@ h1.page{font-size:clamp(30px,4.4vw,46px);letter-spacing:-1.2px;margin:6px 0 12px
 @media(max-width:860px){.lesson{grid-template-columns:1fr}.side{position:static;order:2}nav.main{display:none}.hero{padding:40px 0 30px}.ed{min-height:250px}.codewrap textarea{min-height:250px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .fade{animation:fade .55s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* --- differentiation: phone-first, language, hero, PWA --- */
+.lang-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.lang-btn{border:0;background:#fff;padding:7px 12px;font-weight:800;font-size:13px;cursor:pointer;color:var(--mut)}
+.lang-btn.on{background:var(--mint);color:#fff}
+nav.main{margin-left:0}
+.ide-bar button.run{padding:12px 26px;font-size:16px;min-height:48px;border-radius:12px}
+.code-keys{display:flex;gap:7px;overflow-x:auto;padding:10px 12px;background:#0A120D;border-top:1px solid #1D2B23;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.code-keys::-webkit-scrollbar{display:none}
+.code-keys button{flex:0 0 auto;min-width:46px;min-height:48px;padding:8px 11px;border-radius:11px;border:1px solid #2A3D30;background:#1B2B21;color:#E6F2EA;font-family:ui-monospace,monospace;font-size:16px;font-weight:800;cursor:pointer}
+.code-keys button:active{background:var(--mint);color:#fff}
+.code-keys .keys-run{background:var(--mint);color:#fff;border-color:var(--mint);font-family:inherit;padding:8px 22px}
+.friend-error{margin-top:12px;background:#FFF8E6;color:#4A3800;border:1.5px solid #FFE1A1;border-radius:13px;padding:14px 16px;font-size:15px}
+.friend-error p{margin:7px 0 0}.friend-error span{font-weight:900}
+.lang-note{background:#E9F9F0;border:1.5px solid #B9E8CC;border-radius:var(--r);padding:16px 19px;margin:18px 0;font-size:16.5px}
+.lang-note p{margin:0 0 8px}.lang-note .partial{color:var(--mut);font-size:14px;margin:0}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.share-row b{margin-right:4px}
+.share-row a{display:inline-flex;padding:11px 18px;border-radius:11px;font-weight:800;color:#fff;min-height:46px;align-items:center}
+.share-row a:hover{text-decoration:none;filter:brightness(1.08)}
+.wa{background:#25D366;color:#06351A!important}.tg{background:#229ED9}.xs{background:#000}
+.install-btn{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:800;font-size:16px;cursor:pointer;min-height:50px}
+.data-note{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:15px 18px;color:var(--mut);font-size:15px;margin:20px 0}
+.hero-dark{position:relative;background:#050505;color:#fff;overflow:hidden;padding:72px 0 54px}
+.hero-dark #hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.hero-dark .wrap{position:relative;z-index:1}
+.hero-dark h1{font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-1.8px;margin:0 0 18px;font-weight:900;max-width:900px}
+.hero-dark h1 .hl{color:#34D399}
+.kinetic{display:inline-block;animation:kin 5.2s ease-in-out infinite}
+@keyframes kin{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-dark p.lead{font-size:20px;color:#C9D8CE;max-width:720px;margin:0 0 28px}
+.hero-dark .btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(12px)}
+.hero-dark .stats b{color:#fff}.hero-dark .stats span{color:#9FB4A7}
+.glass{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:18px;padding:18px 22px}
+.prog{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;background:#fff}
+.prog h3{margin:0 0 6px;font-size:19px}.prog p{color:var(--mut);margin:0 0 12px}
+.viva{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:13px 17px;margin-top:12px;font-size:15px}
+.viva p{margin:5px 0;color:var(--ink)}
+@media(max-width:860px){
+ .top .wrap{gap:12px}.xp-pill{display:none}.lang-btn{padding:7px 9px;font-size:12px}
+ .hero-dark{padding:46px 0 38px}.hero-dark p.lead{font-size:18px}
+ .ide-bar{gap:7px;padding:10px 12px}.ide-bar .dots{display:none}
+ .ide-bar button{min-height:44px}.ide-bar button.run{flex:1;padding:13px 18px}
+ .codewrap pre,.codewrap textarea{font-size:15px;padding:14px}
+ .grid{grid-template-columns:1fr}
+ section{padding:36px 0}
+}

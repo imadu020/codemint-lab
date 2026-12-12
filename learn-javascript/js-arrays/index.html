@@ -8,14 +8,17 @@
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
-<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
 <a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
-<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 <div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Arrays — lists of values</p></div><section><div class="wrap"><div class="lesson">
 <aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class="on"><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
@@ -37,7 +40,7 @@
 <button data-download type="button">Download</button>
 <button class="run" data-run type="button">▶ Run</button></div>
 <div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
-<textarea spellcheck="false" aria-label="JavaScript code editor">const fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;];
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="JavaScript code editor">const fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;];
 fruits.push(&quot;orange&quot;);
 console.log(fruits);
 console.log(&quot;First:&quot;, fruits[0]);
@@ -50,10 +53,11 @@ console.log(&quot;Doubled:&quot;, doubled);</textarea></div></div>
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
 </div>
 <div class="taskbox"><b>Your task:</b> Create an array of five scores. Print the highest using Math.max(...scores), add a sixth score with push, and print the joined list.</div>
-<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does push do?</p><label><input type='radio' name='q126155038602176'> Removes the last item</label><label><input type='radio' name='q126155038602176'> Adds an item to the end</label><label><input type='radio' name='q126155038602176'> Sorts the array</label><label><input type='radio' name='q126155038602176'> Counts items</label><p class="why">push appends an item as the new last element.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does reading past the end of an array give?</p><label><input type='radio' name='q126155038602624'> An error</label><label><input type='radio' name='q126155038602624'> undefined</label><label><input type='radio' name='q126155038602624'> null</label><label><input type='radio' name='q126155038602624'> 0</label><p class="why">Out-of-range access returns undefined in JavaScript.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which method transforms each item into a new array?</p><label><input type='radio' name='q126155038602880'> filter</label><label><input type='radio' name='q126155038602880'> map</label><label><input type='radio' name='q126155038602880'> pop</label><label><input type='radio' name='q126155038602880'> join</label><p class="why">map applies a function to every item and collects the results.</p></div></div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does push do?</p><label><input type='radio' name='q123954684212736'> Removes the last item</label><label><input type='radio' name='q123954684212736'> Adds an item to the end</label><label><input type='radio' name='q123954684212736'> Sorts the array</label><label><input type='radio' name='q123954684212736'> Counts items</label><p class="why">push appends an item as the new last element.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does reading past the end of an array give?</p><label><input type='radio' name='q123954684213184'> An error</label><label><input type='radio' name='q123954684213184'> undefined</label><label><input type='radio' name='q123954684213184'> null</label><label><input type='radio' name='q123954684213184'> 0</label><p class="why">Out-of-range access returns undefined in JavaScript.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which method transforms each item into a new array?</p><label><input type='radio' name='q123954684213440'> filter</label><label><input type='radio' name='q123954684213440'> map</label><label><input type='radio' name='q123954684213440'> pop</label><label><input type='radio' name='q123954684213440'> join</label><p class="why">map applies a function to every item and collects the results.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-arrays">Mark lesson complete</button></p>
 <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-strings/">← Strings and template literals</a><a class="btn small" href="/learn-javascript/js-objects/">Objects — labelled data →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </article></div></div></section>
+
 <script>document.addEventListener("DOMContentLoaded",()=>{
  const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
@@ -71,7 +75,14 @@ console.log(&quot;Doubled:&quot;, doubled);</textarea></div></div>
 <div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
 <li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
 <li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
 </body></html>

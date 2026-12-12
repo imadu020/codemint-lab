@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakistan ICS Computer Science Practical Practice — Runnable Programs with Viva | CodeMint</title><meta name="description" content="Pakistan Intermediate (ICS) Computer Science practice: decision making, loops, functions, arrays, files, database queries, number systems and logic gates — runnable programs with viva answers.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/pakistan-ics-computer-science/">
+<meta property="og:title" content="Pakistan ICS Computer Science Practical Practice — Runnable Programs with Viva | CodeMint"><meta property="og:description" content="Pakistan Intermediate (ICS) Computer Science practice: decision making, loops, functions, arrays, files, database queries, number systems and logic gates — runnable programs with viva answers.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/pakistan-ics-computer-science/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/exam-packs/">Exam packs</a></p></div><section><div class="wrap"><h1 class="page">Pakistan ICS Computer Science Practical Practice — Runnable Programs with Viva</h1>
+<p class="sub">Honest note first: Pakistan boards differ. One published BISE Lahore intermediate syllabus document lists Computer Science as theory 75 + practical 25, with Class XII split between Database Basics and Programming using C (or Visual Basic); other boards and newer curricula differ, and some now include Python. <b>Check your own board's current syllabus.</b> CodeMint does not run C yet, so below each board concept (decisions, loops, functions, arrays, files, databases) is practised in Python — the logic transfers directly to C, and the viva answers name the C facts examiners ask.</p><div class="prog"><h3>1. Decision making — grade calculator</h3><p>ICS concept: if / else-if ladder (C concept, practised here in Python — logic is identical).</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">marks = 76
+if marks &gt;= 80: g = &quot;A+&quot;
+elif marks &gt;= 70: g = &quot;A&quot;
+elif marks &gt;= 60: g = &quot;B&quot;
+elif marks &gt;= 50: g = &quot;C&quot;
+else: g = &quot;F&quot;
+print(&quot;Grade:&quot;, g)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> In C, what ends every statement?</p><p><b>Answer:</b> A semicolon ; — Python uses a new line instead.</p></div></div><div class="prog"><h3>2. Loops — table and factorial</h3><p>ICS concept: for / while loops.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">n = 9
+for i in range(1, 11):
+    print(n, &quot;x&quot;, i, &quot;=&quot;, n * i)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> Three parts of a C for loop?</p><p><b>Answer:</b> Initialization; condition; increment — for(i=1; i&lt;=10; i++).</p></div></div><div class="prog"><h3>3. Functions — area and perimeter</h3><p>ICS concept: user-defined functions, passing arguments, return value.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">def area_rect(l, w):
+    return l * w
+def perimeter_rect(l, w):
+    return 2 * (l + w)
+print(&quot;Area:&quot;, area_rect(12, 5), &quot;| Perimeter:&quot;, perimeter_rect(12, 5))</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> Function declaration vs definition (C)?</p><p><b>Answer:</b> Declaration (prototype) announces name/return type; definition contains the body.</p></div></div><div class="prog"><h3>4. Arrays — sum, max, search</h3><p>ICS concept: one-dimensional arrays (Python list here).</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">a = [23, 45, 12, 67, 34]
+print(&quot;Sum:&quot;, sum(a), &quot;| Max:&quot;, max(a), &quot;| Min:&quot;, min(a))
+print(&quot;67 at index:&quot;, a.index(67))</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> First index of an array in C?</p><p><b>Answer:</b> 0 — same as Python lists.</p></div></div><div class="prog"><h3>5. String handling — length, reverse, count</h3><p>ICS concept: character arrays / strings.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">s = &quot;Pakistan&quot;
+print(&quot;Length:&quot;, len(s))
+print(&quot;Reverse:&quot;, s[::-1])
+print(&quot;Letter a count:&quot;, s.lower().count(&quot;a&quot;))</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> How does C mark end of a string?</p><p><b>Answer:</b> With the null character &#x27;\0&#x27;.</p></div></div><div class="prog"><h3>6. File handling — write and read</h3><p>ICS concept: file open/read/write/close (in-memory here; lab version uses open()).</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">import io
+f = io.StringIO()
+f.write(&quot;ICS Computer Science\n&quot;)
+f.write(&quot;Practical file\n&quot;)
+f.seek(0)
+print(f.read())</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> Modes in C fopen?</p><p><b>Answer:</b> &quot;r&quot; read, &quot;w&quot; write (erases), &quot;a&quot; append.</p></div></div><div class="prog"><h3>7. Database basics — SELECT queries</h3><p>ICS database section: tables, records, fields, simple queries (sample table: employees).</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">SELECT name, dept FROM employees WHERE dept = &#x27;Engineering&#x27;;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> Field vs record?</p><p><b>Answer:</b> Field = one column/attribute; record = one complete row.</p></div></div><div class="prog"><h3>8. Database — aggregate queries</h3><p>COUNT, SUM, AVG with GROUP BY.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">SELECT dept, COUNT(*) AS staff, AVG(salary) AS avg_pay
+FROM employees
+GROUP BY dept;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> What is a DBMS?</p><p><b>Answer:</b> Software to create, store, query and manage databases, e.g. MS Access, MySQL.</p></div></div><div class="prog"><h3>9. Number systems — binary/decimal conversion</h3><p>ICS theory favourite: conversions, practised by running code.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">n = 45
+print(&quot;Decimal&quot;, n, &quot;= Binary&quot;, bin(n)[2:])
+print(&quot;Binary 101101 = Decimal&quot;, int(&quot;101101&quot;, 2))
+print(&quot;Decimal&quot;, n, &quot;= Hex&quot;, hex(n)[2:].upper())</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> Convert (1010)2 to decimal.</p><p><b>Answer:</b> 8 + 2 = 10.</p></div></div><div class="prog"><h3>10. Logic gates — truth tables</h3><p>AND, OR, NOT truth table by program.</p>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">print(&quot;A B | AND OR NOT A&quot;)
+for a in (0, 1):
+    for b in (0, 1):
+        print(a, b, &quot;|&quot;, a &amp; b, &quot; &quot;, a | b, &quot;  &quot;, 1 - a)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="viva"><p><b>Viva:</b> NAND gate output when both inputs 1?</p><p><b>Answer:</b> 0 — NAND is NOT of AND.</p></div></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div class="share-row"><b>Share with your class</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a></div>
+</div></section>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

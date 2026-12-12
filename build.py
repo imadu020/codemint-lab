@@ -61,7 +61,7 @@ def ide(lang, code=None, examples=True, height=None):
 <button data-download type="button">Download</button>
 <button class="run" data-run type="button">▶ Run</button></div>
 <div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
-<textarea spellcheck="false" aria-label="{name} code editor">{esc(code)}</textarea></div></div>
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="{name} code editor">{esc(code)}</textarea></div></div>
 {preview}
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your {name} code.</pre></div>
 </div>'''
@@ -81,14 +81,17 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <meta property="og:image" content="{BASE}/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">{sch}
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
-<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
 <a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
-<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 {cr}{body}
 <footer><div class="wrap"><div class="cols">
@@ -103,7 +106,14 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
 <li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
 <li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
 </body></html>'''
@@ -129,28 +139,30 @@ for c in courses:
     name, _, color, ic = LANG_META[lang]
     course_cards += f'''<a class="card" href="/learn-{c["id"]}/"><span class="ic" style="background:{color}">{ic}</span>
 <h3>Learn {esc(c["title"])}</h3><p>{esc(c["tagline"])}</p>
-<p style="margin-top:12px"><span class="tag">{len(c["lessons"])} lessons</span><span class="tag">Free</span><span class="tag">Certificate</span></p></a>'''
+<p style="margin-top:12px"><span class="tag">{len(c["lessons"])} lessons</span><span class="tag">Free</span><span class="tag">Phone-friendly</span></p></a>'''
 
 home = f'''
-<div class="hero"><div class="wrap fade">
-<h1>Learn to code by <span class="hl">actually coding</span> — right here.</h1>
-<p class="lead">Real Python, JavaScript, HTML and SQL running in your browser. No sign-up, nothing to install. Write code, press Run, see it work.</p>
-<div class="cta"><a class="btn" href="/playground/">▶ Start coding free</a>
-<a class="btn ghost" href="/challenges/">Take a challenge</a></div>
-<div class="stats">
+<div class="hero-dark"><canvas id="hero-canvas" aria-hidden="true"></canvas><div class="wrap fade">
+<h1><span data-i18n="heroH1a">The easiest coding site on a phone —</span> <span class="hl kinetic" data-i18n="heroH1b">in your language.</span></h1>
+<p class="lead" data-i18n="heroLead">No sign-up. No paywall. Run real Python, JavaScript, HTML and SQL in 5 seconds — and when your code breaks, the error is explained like a friend, in English, Roman Urdu or Hindi.</p>
+<div class="cta"><a class="btn" href="/playground/" data-i18n="startFree">▶ Start coding free</a>
+<a class="btn ghost" href="/exam-packs/" data-i18n="examPacks">Exam practical packs</a>
+<a class="btn ghost" href="/python-in-urdu/">Python Roman Urdu mein</a>
+<a class="btn ghost" href="/python-in-hindi/">Python Hindi mein</a></div>
+<div class="stats glass" style="margin-top:34px">
 <div><b>{N_LESSONS}</b><span>interactive lessons</span></div>
 <div><b>{N_CH}</b><span>auto-graded challenges</span></div>
 <div><b>4</b><span>languages that really run</span></div>
 <div><b>$0</b><span>forever, no account</span></div>
 </div></div></div>
 <section><div class="wrap">
-<h2 class="sec">Try it now — this editor is live</h2>
+<h2 class="sec" data-i18n="tryNow">Try it now — this editor is live</h2>
 <p class="sub">Change the code and press Run. This is real Python executing on your device.</p>
 {ide("python")}
 </div></section>
 <section class="soft"><div class="wrap">
 <h2 class="sec">Free courses, lesson by lesson</h2>
-<p class="sub">Every lesson has runnable code and a quiz. Progress and XP are saved on your device, and finishing a course earns a printable certificate.</p>
+<p class="sub">Every lesson has runnable code and a quiz. Progress and XP are saved on your device — no account, works offline after your first visit.</p>
 <div class="grid">{course_cards}</div>
 {AD}
 </div></section>
@@ -162,6 +174,21 @@ home = f'''
 <a class="card" href="/projects/"><span class="ic" style="background:#FFB300">🛠</span><h3>Guided projects</h3><p>Build a calculator, to-do app, quiz game and more, step by step.</p></a>
 <a class="card" href="/playground/"><span class="ic" style="background:#00B761">&lt;/&gt;</span><h3>Playground</h3><p>Four languages, shareable links, download your code anytime.</p></a>
 </div></div></section>
+<section class="soft"><div class="wrap">
+<h2 class="sec">Exam practical packs — runnable, with viva answers</h2>
+<p class="sub">Built for board practicals: every program runs here on your phone, with the viva questions examiners actually ask.</p>
+<div class="grid">
+<a class="card" href="/cbse-class-11-python-practicals/"><span class="ic" style="background:#3776AB">11</span><h3>CBSE Class 11 Python practicals</h3><p>20 report-file style programs (CS 083), runnable, with viva Q&amp;A.</p></a>
+<a class="card" href="/cbse-class-12-python-sql-practicals/"><span class="ic" style="background:#0E7C86">12</span><h3>CBSE Class 12 Python + SQL practicals</h3><p>Python programs, SQL query sets and Python–SQL connectivity, runnable.</p></a>
+<a class="card" href="/pakistan-ics-computer-science/"><span class="ic" style="background:#00894A">PK</span><h3>Pakistan ICS Computer Science</h3><p>Board topics mapped to runnable practice. Boards vary — check yours.</p></a>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p class="data-note" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+</div></section>
 '''
 page("/", "CodeMint — Learn Coding Free: Run Python, JavaScript, HTML & SQL Online",
      "Free in-browser coding platform: run Python, JavaScript, HTML/CSS and SQL instantly, take interactive courses, solve auto-graded challenges and build projects. No sign-up.",
@@ -213,7 +240,93 @@ or <a href="/challenges/">solve {name} challenges</a>.</p>
     page(path, title + " | CodeMint", desc, body, faq_schema(faqs),
          crumb=f'<a href="/">Home</a> › {name} compiler')
 
+# Python lesson translations: slug -> (ur_title, ur_intro, ur_task, hi_title, hi_intro, hi_task)
+PY_I18N = {
+"hello-python": ("Hello Python — print aur comments",
+ "print() screen par kuch bhi dikhata hai. Jo text quotes \" \" mein ho, woh waisa hi chhapta hai. # se shuru hone wali line comment hai — Python use ignore karta hai, woh sirf insaanon ke liye note hai.",
+ "Messages badal kar apna taaruf likho: apna naam, apna sheher, aur Python seekhne ka ek maqsad — har ek alag line mein print karo.",
+ "Hello Python — print aur comments",
+ "print() screen par kuch bhi dikhata hai. Jo text quotes \" \" mein ho, woh waisa hi chhapta hai. # se shuru hone wali line comment hai — Python use ignore karta hai, woh sirf insaanon ke liye note hai.",
+ "Messages badal kar apna parichay likho: apna naam, apna shahar, aur Python seekhne ka ek lakshya — har ek alag line mein print karo."),
+"variables": ("Variables — values mehfooz karna",
+ "Variable ek naam wala dabba hai jismein value rakhi jati hai, masalan name = \"Ali\". Baad mein sirf naam likhne se value mil jati hai, aur value kabhi bhi badli ja sakti hai.",
+ "Ek kitab ke title, author aur page count ke variables banao. Teeno se ek jumla print karo, phir page count 20 barha kar dobara print karo.",
+ "Variables — values rakhna",
+ "Variable ek naam wala dabba hai jismein value rakhi jati hai, jaise name = \"Ali\". Baad mein sirf naam likhne se value mil jati hai, aur value kabhi bhi badli ja sakti hai.",
+ "Ek kitab ke title, author aur page count ke variables banao. Teeno se ek vakya print karo, phir page count 20 badha kar dobara print karo."),
+"numbers-and-math": ("Numbers aur hisaab",
+ "Python calculator ki tarah kaam karta hai: + jama, - tafreeq, * zarb, / taqseem, % baaqi (remainder), ** power. round() number ko gol karta hai.",
+ "Notebook 180 ki, pen 60 ka. 4 notebooks aur 7 pens ki qeemat nikalo, total print karo aur per item average 2 decimal tak round karke print karo.",
+ "Numbers aur maths",
+ "Python calculator ki tarah kaam karta hai: + jod, - ghata, * guna, / bhaag, % shesh (remainder), ** power. round() number ko gol karta hai.",
+ "Notebook 180 ki, pen 60 ka. 4 notebooks aur 7 pens ki keemat nikalo, total print karo aur per item average 2 decimal tak round karke print karo."),
+"strings": ("Strings — text ke sath kaam",
+ "String text hai jo quotes mein hota hai. .upper() bare harf karta hai, len() lambai batata hai, 'in' check karta hai ke lafz mojood hai ya nahi, aur [0:5] pehle paanch harf deta hai.",
+ "Ek jumla variable mein rakho. Use uppercase mein print karo, uski lambai print karo, check karo 'Python' lafz hai ya nahi, aur pehle paanch harf print karo.",
+ "Strings — text ke saath kaam",
+ "String text hai jo quotes mein hota hai. .upper() bade akshar karta hai, len() lambai batata hai, 'in' check karta hai ki shabd maujood hai ya nahi, aur [0:5] pehle paanch akshar deta hai.",
+ "Ek vakya variable mein rakho. Use uppercase mein print karo, uski lambai print karo, check karo 'Python' shabd hai ya nahi, aur pehle paanch akshar print karo."),
+"input-and-types": ("Input aur types — user se data",
+ "input() hamesha text (string) deta hai, chahe user number hi kyun na likhe. Hisaab se pehle int() ya float() se number mein badalna parta hai. type() batata hai value kis qisam ki hai.",
+ "Faraz karo do qeematein text mein aayi: '450' aur '275'. Dono ko number mein badlo, jama karo, total print karo. Type conversion se pehle aur baad mein bhi print karo.",
+ "Input aur types — user se data",
+ "input() hamesha text (string) deta hai, chahe user number hi kyun na likhe. Hisaab se pehle int() ya float() se number mein badalna padta hai. type() batata hai value kis kisam ki hai.",
+ "Maan lo do keematein text mein aayi: '450' aur '275'. Dono ko number mein badlo, jodo, total print karo. Type conversion se pehle aur baad mein bhi print karo."),
+"conditionals": ("Conditionals — faisle karna",
+ "if / elif / else program ko faisla karna sikhata hai: agar shart sach hai to ye karo, warna woh. Shart ke akhir mein colon : lazmi hai, aur andar wali lines 4 spaces se shuru hoti hain.",
+ "Ticket pricer likho: 12 saal se kam 200, 12–59 saal 500, 60 ya zyada 300. Variable badal kar 9, 30 aur 65 umar test karo.",
+ "Conditionals — faisle karna",
+ "if / elif / else program ko faisla karna sikhata hai: agar shart sach hai to ye karo, varna woh. Shart ke aakhir mein colon : zaroori hai, aur andar wali lines 4 spaces se shuru hoti hain.",
+ "Ticket pricer likho: 12 saal se kam 200, 12–59 saal 500, 60 ya zyada 300. Variable badal kar 9, 30 aur 65 umar test karo."),
+"loops": ("Loops — kaam dohrana",
+ "Loop ek hi kaam baar baar karta hai. for loop range() ke sath gin kar chalta hai; while loop tab tak chalta hai jab tak shart sach rahe. While mein shart badalna na bhoolo warna loop rukega nahi.",
+ "for loop se 7 ka table 7 x 1 se 7 x 10 tak print karo. Phir while loop se 5 se 1 tak ulti ginti print karo.",
+ "Loops — kaam dohrana",
+ "Loop ek hi kaam baar baar karta hai. for loop range() ke saath gin kar chalta hai; while loop tab tak chalta hai jab tak shart sach rahe. While mein shart badalna na bhoolo varna loop rukega nahi.",
+ "for loop se 7 ka pahada 7 x 1 se 7 x 10 tak print karo. Phir while loop se 5 se 1 tak ulti ginti print karo."),
+"lists": ("Lists — tartib wali cheezein",
+ "List ek hi variable mein kai values rakhti hai: scores = [80, 90, 70]. Ginti 0 se shuru hoti hai. max(), min(), sum() aur .append() aam kaam asaan karte hain.",
+ "Paanch test scores ki list banao. Sab se zyada, sab se kam aur average print karo. Phir chhata score append karke naya average print karo.",
+ "Lists — kram wali cheezein",
+ "List ek hi variable mein kai values rakhti hai: scores = [80, 90, 70]. Ginti 0 se shuru hoti hai. max(), min(), sum() aur .append() aam kaam asaan karte hain.",
+ "Paanch test scores ki list banao. Sab se zyada, sab se kam aur average print karo. Phir chhatha score append karke naya average print karo."),
+"dictionaries": ("Dictionaries — naam wali maloomat",
+ "Dictionary mein har value ka ek naam (key) hota hai: product = {\"name\": \"Pen\", \"price\": 60}. Value key se milti hai: product[\"price\"]. Nayi key kabhi bhi add ho sakti hai.",
+ "Product ki dictionary banao: name, price, stock. Stock 10 barhao, category key add karo, phir har key aur value print karo.",
+ "Dictionaries — naam wali jaankari",
+ "Dictionary mein har value ka ek naam (key) hota hai: product = {\"name\": \"Pen\", \"price\": 60}. Value key se milti hai: product[\"price\"]. Nayi key kabhi bhi add ho sakti hai.",
+ "Product ki dictionary banao: name, price, stock. Stock 10 badhao, category key add karo, phir har key aur value print karo."),
+"functions": ("Functions — dobara istemal wale hisse",
+ "Function code ka naam wala hissa hai jo baar baar chal sakta hai. def se banta hai, andar value (parameter) leta hai, aur return se jawab wapas deta hai.",
+ "celsius_to_fahrenheit(c) function likho jo c * 9 / 5 + 32 return kare. Use 0, 25 aur 100 degree par call karke har natija print karo.",
+ "Functions — dobara istemal wale hisse",
+ "Function code ka naam wala hissa hai jo baar baar chal sakta hai. def se banta hai, andar value (parameter) leta hai, aur return se jawab wapas deta hai.",
+ "celsius_to_fahrenheit(c) function likho jo c * 9 / 5 + 32 return kare. Use 0, 25 aur 100 degree par call karke har natija print karo."),
+"errors-and-debugging": ("Ghaltiyan aur debugging",
+ "Error program ka rukna nahi, ishara hai: aakhri line ghalti ki qisam batati hai. try/except program ko ghalti par girne ki bajaye dostana message dene deta hai. CodeMint har error ko dost ki tarah samjhata bhi hai.",
+ "Code likho jo try/except mein '250' aur phir 'hello' ko int mein badle, aur jab conversion fail ho to dostana message print kare.",
+ "Galtiyan aur debugging",
+ "Error program ka rukna nahi, ishara hai: aakhri line galti ki kisam batati hai. try/except program ko galti par girne ki bajaye dostana message dene deta hai. CodeMint har error ko dost ki tarah samjhata bhi hai.",
+ "Code likho jo try/except mein '250' aur phir 'hello' ko int mein badle, aur jab conversion fail ho to dostana message print kare."),
+"python-mini-project": ("Mini project — kharcha tracker",
+ "Ab sab kuch mila kar asal program: list, dictionary, loop, function aur conditional — yahi asal programming hai. Chhote hisse jod kar bara kaam banta hai.",
+ "Tracker ko barhao: do aur kharche add karo, sab se bara ek kharcha print karo, aur agar total 8000 se barh jaye to warning print karo.",
+ "Mini project — kharcha tracker",
+ "Ab sab kuch mila kar asal program: list, dictionary, loop, function aur conditional — yahi asal programming hai. Chhote hisse jod kar bada kaam banta hai.",
+ "Tracker ko badhao: do aur kharche add karo, sab se bada ek kharcha print karo, aur agar total 8000 se badh jaye to warning print karo."),
+}
+
 # ---------------- courses + lessons ----------------
+
+def py_i18n_script(cid, les):
+    if cid != "python" or les["slug"] not in PY_I18N:
+        return ""
+    u = PY_I18N[les["slug"]]
+    data = {"en": {"title": les["title"], "task": les.get("task","")},
+            "ur": {"title": u[0], "intro": u[1], "task": u[2]},
+            "hi": {"title": u[3], "intro": u[4], "task": u[5]}}
+    return "<script>window.CM_LESSON_I18N=" + json.dumps(data, ensure_ascii=False) + ";</script>"
+
 COURSE_LANG = {"python": "python", "javascript": "javascript", "html-css": "html", "sql": "sql"}
 for c in courses:
     cid, lang = c["id"], COURSE_LANG[c["id"]]
@@ -283,6 +396,7 @@ document.addEventListener("DOMContentLoaded",()=>{{
 <p><button class="btn" data-lesson-done data-course="{cid}" data-slug="{les["slug"]}">Mark lesson complete</button></p>
 {nav}{AD}
 </article></div></div></section>
+{py_i18n_script(cid, les)}
 <script>document.addEventListener("DOMContentLoaded",()=>{{
  const done=JSON.parse(localStorage.getItem("cm_done")||"{{}}");
  document.querySelectorAll("[data-done-mark]").forEach(el=>{{
@@ -333,7 +447,7 @@ window.addEventListener("load",async()=>{{
    '<button type="button" id="ch-hint">Hint</button><button type="button" id="ch-sol" disabled>Solution (try first)</button>'+
    '<button class="run" type="button" id="ch-grade">✓ Check my solution</button></div>'+
    '<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>'+
-   '<textarea spellcheck="false" aria-label="Your solution"></textarea></div></div>'+
+   '<textarea autocorrect=\"off\" autocapitalize=\"off\" autocomplete=\"off\" spellcheck="false" aria-label="Your solution"></textarea></div></div>'+
    '<div class="out"><div class="lbl">Test results</div><pre>Write your solution, then press Check.</pre></div></div>'+
    '<div id="ch-extra"></div>';
   const ed=CM.wireIDE(det.querySelector(".ide"));ed.ta.value=starter;ed.ta.dispatchEvent(new Event("input"));
@@ -352,7 +466,7 @@ window.addEventListener("load",async()=>{{
      const r=await CM.gradeSQL(ed.ta.value,it.expected,out);pass=r.pass;
      lines=[r.err?("❌ "+r.err):(pass?"✅ Correct — rows match exactly.":"❌ Rows do not match the expected result yet.")];
      if(r.html)lines.push("Your result is shown in the table below.");
-     pre.textContent=lines.join("\\n");if(r.html)pre.innerHTML+=r.html;
+     pre.textContent=lines.join("\\n");if(r.html)pre.innerHTML+=r.html;if(r.err)CM.showFriendError(out,"sql",r.err);
    }}else{{
      const res=it.lang==="javascript"?await CM.gradeJS(ed.ta.value,it.tests):await CM.gradePy(ed.ta.value,it.tests,out);
      pass=res.every(r=>r.pass);
@@ -361,6 +475,7 @@ window.addEventListener("load",async()=>{{
      pre.textContent=lines.join("\\n")+"\\n\\n"+(pass?"🎉 All tests passed!":"Keep going — fix the failing tests.");
      if(!pass)pre.className="err";
    }}
+   if(!pass){{const fe=(it.lang==="sql"?null:(res.find(r=>r.err)||{{}}).err);CM.showFriendError(out,it.lang,fe)}}
    if(pass&&!solved[it.lang+"/"+it.id]){{solved[it.lang+"/"+it.id]=1;CM.store.set("cm_solved",solved);
      CM.addXP(it.level==="Hard"?50:it.level==="Medium"?30:15)}}
    ev.target.disabled=false;ev.target.textContent="✓ Check my solution";
@@ -516,6 +631,233 @@ for slug, title, lang, desc, steps, code in PROJECTS:
 <p style="margin-top:22px">Finished? <a href="/challenges/">Sharpen up with challenges →</a></p>{AD}
 </div></section>''', crumb=f'<a href="/">Home</a> › <a href="/projects/">Projects</a> › {esc(title)}')
 
+# ---------------- syllabus / exam packs + language landing pages ----------------
+def prog_html(items, lang="python", start=1):
+    out = ""
+    for i, (title, aim, code, vq, va) in enumerate(items, start):
+        out += f'''<div class="prog"><h3>{i}. {esc(title)}</h3><p>{esc(aim)}</p>
+{ide(lang, code, examples=False)}
+<div class="viva"><p><b>Viva:</b> {esc(vq)}</p><p><b>Answer:</b> {esc(va)}</p></div></div>'''
+    return out
+
+CBSE11 = [
+ ("Welcome message","Display a welcome message (suggested practical: welcome message display).",
+  'print("Welcome to Computer Science!")\nprint("Class XI - Python Practical")',
+  "What does print() do?","It displays output on the screen. Text must be inside quotes."),
+ ("Biggest of three numbers","Find the bigger number among three inputs (values fixed here — change them and re-run).",
+  'a, b, c = 45, 78, 62\nbiggest = a\nif b > biggest: biggest = b\nif c > biggest: biggest = c\nprint("Biggest:", biggest)',
+  "Why not use max() in the exam?","max() is allowed, but showing if-logic proves you understand comparison; either is correct if output matches."),
+ ("Number pattern with loops","Display a number pattern using loops.",
+  'for i in range(1, 6):\n    for j in range(1, i + 1):\n        print(j, end=" ")\n    print()',
+  "What does end=\" \" do?","It prints a space instead of a new line, so numbers stay on the same row."),
+ ("Sum of series 1 + x + x² + … + xⁿ","Sum of series like 1 + x + x^2 + ... + x^n.",
+  'x, n = 2, 5\ntotal = 0\nfor i in range(n + 1):\n    total += x ** i\nprint("Sum =", total)',
+  "What is ** in Python?","The power operator: x ** i means x raised to the power i."),
+ ("Check prime number","Test whether a number is prime.",
+  'n = 29\nprime = n > 1\nfor i in range(2, int(n ** 0.5) + 1):\n    if n % i == 0:\n        prime = False\n        break\nprint(n, "is prime" if prime else "is not prime")',
+  "Why check only up to square root?","If a factor larger than sqrt(n) existed, its pair factor would be smaller and already found."),
+ ("Palindrome check","Check whether a string/number reads the same backwards.",
+  's = "madam"\nprint(s, "is palindrome" if s == s[::-1] else "is not palindrome")',
+  "What does s[::-1] do?","Slicing with step -1 reverses the string."),
+ ("Factorial of a number","Compute factorial using a loop.",
+  'n = 6\nfact = 1\nfor i in range(1, n + 1):\n    fact *= i\nprint(n, "! =", fact)',
+  "What is 0! ?","1 by definition — the loop simply never runs and fact stays 1."),
+ ("Fibonacci series","Print the first 10 Fibonacci numbers.",
+  'a, b = 0, 1\nfor _ in range(10):\n    print(a, end=" ")\n    a, b = b, a + b',
+  "How does a, b = b, a + b work?","Python evaluates the right side first, then assigns both — no temporary variable needed."),
+ ("Armstrong number","Check whether a 3-digit number is an Armstrong number.",
+  'n = 153\ntotal = sum(int(d) ** 3 for d in str(n))\nprint(n, "is Armstrong" if total == n else "is not Armstrong")',
+  "Define Armstrong number.","Sum of cubes of its digits equals the number itself, e.g. 153 = 1+125+27."),
+ ("Count vowels and consonants","Count vowels in a string.",
+  's = "Computer Science"\nv = sum(1 for ch in s.lower() if ch in "aeiou")\nprint("Vowels:", v)\nprint("Consonants:", sum(1 for ch in s.lower() if ch.isalpha()) - v)',
+  "Why s.lower()?","So capital vowels (A, E) are counted too."),
+ ("Largest, smallest and average of a list","List operations: max, min, average.",
+  'marks = [78, 92, 65, 88, 74]\nprint("Largest:", max(marks))\nprint("Smallest:", min(marks))\nprint("Average:", sum(marks) / len(marks))',
+  "What does len() return?","The number of elements in the list."),
+ ("Bubble sort","Sort a list using bubble sort (write the logic, not sorted()).",
+  'a = [64, 34, 25, 12, 22]\nfor i in range(len(a)):\n    for j in range(len(a) - i - 1):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\nprint("Sorted:", a)',
+  "Why is it called bubble sort?","Larger elements 'bubble up' to the end through repeated adjacent swaps."),
+ ("Count word frequency with dictionary","Dictionary practical: frequency of each word.",
+  'text = "python is easy python is powerful"\nfreq = {}\nfor w in text.split():\n    freq[w] = freq.get(w, 0) + 1\nprint(freq)',
+  "What does dict.get(key, 0) do?","Returns the value if the key exists, else 0 — avoids KeyError."),
+ ("Reverse a string without slicing","Reverse text using a loop.",
+  's = "Python"\nrev = ""\nfor ch in s:\n    rev = ch + rev\nprint(rev)',
+  "Why ch + rev and not rev + ch?","Putting each new character at the front builds the reverse order."),
+ ("Leap year check","Apply the full leap-year rule.",
+  'year = 2028\nleap = (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)\nprint(year, "is a leap year" if leap else "is not a leap year")',
+  "Is 1900 a leap year? 2000?","1900 no (divisible by 100, not 400); 2000 yes (divisible by 400)."),
+ ("Grade from percentage","if-elif ladder for grades.",
+  'p = 86\nif p >= 90: g = "A+"\nelif p >= 80: g = "A"\nelif p >= 70: g = "B"\nelif p >= 60: g = "C"\nelif p >= 50: g = "D"\nelse: g = "E"\nprint("Grade:", g)',
+  "Why elif instead of separate ifs?","Only the first true condition runs; separate ifs could print multiple grades."),
+ ("Simple interest","Formula program with variables.",
+  'p, r, t = 10000, 8, 3\nsi = p * r * t / 100\nprint("Simple Interest =", si)\nprint("Amount =", p + si)',
+  "State the formula.","SI = (Principal × Rate × Time) / 100."),
+ ("Multiplication table","Table of a number using a for loop.",
+  'n = 7\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)',
+  "Why range(1, 11) and not range(10)?","range stops before the end value, so 11 gives 1..10."),
+ ("Sum of even and odd numbers","Separate sums using % operator.",
+  'even = odd = 0\nfor i in range(1, 21):\n    if i % 2 == 0: even += i\n    else: odd += i\nprint("Even sum:", even, "| Odd sum:", odd)',
+  "What does i % 2 give?","The remainder after dividing by 2 — 0 means even."),
+ ("Menu-driven calculator (functions)","Functions + conditionals combined, a favourite viva program.",
+  'def calc(a, b, op):\n    if op == "+": return a + b\n    if op == "-": return a - b\n    if op == "*": return a * b\n    if op == "/": return a / b if b != 0 else "Cannot divide by zero"\nprint(calc(20, 4, "+"), calc(20, 4, "/"), calc(20, 0, "/"))',
+  "Why check b != 0?","Division by zero raises ZeroDivisionError; the check prevents the crash."),
+]
+
+CBSE12_PY = [
+ ("Read a text file line by line, words separated by #","Suggested practical: display each word separated by #. In-memory file used here so it runs in your browser; in the lab use open('file.txt').",
+  'import io\nf = io.StringIO("Python is fun\\nSQL is powerful")\nfor line in f:\n    print("#".join(line.split()))',
+  "Which mode opens a file for reading?","'r' (default). 'w' writes/erases, 'a' appends."),
+ ("Count vowels, consonants, uppercase, lowercase in a file","File handling + counting.",
+  'import io\ntext = io.StringIO("Hello Python 2026").read()\nprint("Vowels:", sum(1 for c in text.lower() if c in "aeiou"))\nprint("Upper:", sum(1 for c in text if c.isupper()))\nprint("Lower:", sum(1 for c in text if c.islower()))',
+  "Difference between read() and readlines()?","read() returns the whole file as one string; readlines() returns a list of lines."),
+ ("Copy file, removing lines with 'a'","Suggested practical style: filter lines while copying.",
+  'import io\nsrc = io.StringIO("apple\\nbanana\\ncherry\\ngrape")\nout = [l for l in src if "a" not in l]\nprint("".join(out))',
+  "Why open output in 'w' mode carefully?","'w' erases the file first; use 'a' to append without losing data."),
+ ("Stack push/pop with list","Data structure practical: stack operations.",
+  'stack = []\ndef push(x): stack.append(x)\ndef pop(): return stack.pop() if stack else "Stack empty"\npush(10); push(20); push(30)\nprint("Stack:", stack)\nprint("Popped:", pop(), "| Now:", stack)',
+  "Which principle does a stack follow?","LIFO — Last In, First Out."),
+ ("Queue using list","Queue operations (enqueue/dequeue).",
+  'q = []\nq.append("A"); q.append("B"); q.append("C")\nprint("Queue:", q)\nprint("Served:", q.pop(0), "| Remaining:", q)',
+  "Which principle does a queue follow?","FIFO — First In, First Out."),
+ ("Recursive factorial and Fibonacci","Recursion practical.",
+  'def fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint("5! =", fact(5))\nprint([fib(i) for i in range(8)])',
+  "What is a base case?","The condition that stops recursion, e.g. n <= 1 in factorial."),
+ ("Binary search","Search in a sorted list.",
+  'a = [10, 20, 30, 40, 50, 60]\ntarget, lo, hi = 40, 0, len(a) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == target:\n        print("Found at index", mid); break\n    elif a[mid] < target: lo = mid + 1\n    else: hi = mid - 1\nelse:\n    print("Not found")',
+  "Condition for binary search?","The list must be sorted."),
+ ("Linear search with count","Search and count occurrences.",
+  'a = [5, 8, 5, 2, 5, 9]\nprint("5 occurs", a.count(5), "times")\nprint("First index:", a.index(5))',
+  "Linear vs binary search speed?","Linear checks one by one O(n); binary halves each time O(log n) but needs sorted data."),
+ ("CSV-style records with dictionary","Store student records and display toppers.",
+  'students = [{"name": "Asha", "marks": 92}, {"name": "Ravi", "marks": 85}, {"name": "Meera", "marks": 96}]\ntop = max(students, key=lambda s: s["marks"])\nprint("Topper:", top["name"], top["marks"])',
+  "What is a lambda?","A small anonymous function written in one line."),
+ ("Random numbers: dice and OTP-style","random module practical.",
+  'import random\nrandom.seed(7)\nprint("Dice rolls:", [random.randint(1, 6) for _ in range(5)])\nprint("OTP:", random.randint(100000, 999999))',
+  "randint vs randrange?","randint(a,b) includes both ends; randrange stops before the end, like range."),
+ ("String functions showcase","upper, title, replace, split, join.",
+  's = "  computer science  "\nprint(s.strip().title())\nprint(s.strip().replace("science", "Science"))\nprint("-".join(s.split()))',
+  "Are strings mutable?","No — methods return a new string; the original is unchanged."),
+ ("List comprehensions","Squares, evens, filtering in one line.",
+  'nums = range(1, 11)\nprint("Squares:", [n * n for n in nums])\nprint("Evens:", [n for n in nums if n % 2 == 0])',
+  "Why use comprehensions?","Shorter, readable code for building lists from other lists."),
+ ("Exception handling: safe division and int conversion","try/except/else/finally practical.",
+  'for v in ["250", "hello"]:\n    try:\n        print(int(v) * 2)\n    except ValueError:\n        print(v, "is not a number")\n    finally:\n        print("---")',
+  "When does finally run?","Always — whether an exception occurred or not."),
+ ("Tuple operations and swapping","Tuples, unpacking, swap without temp.",
+  'a, b = 10, 20\na, b = b, a\nprint("After swap:", a, b)\nt = (1, 2, 3, 2)\nprint("Count of 2:", t.count(2), "| Index of 3:", t.index(3))',
+  "List vs tuple?","List is mutable [ ]; tuple is immutable ( ) and slightly faster."),
+ ("Python–SQL connectivity (sqlite3, in-memory)","Connectivity practical: create table, insert, query — runs here with sqlite3; in school lab the same pattern uses mysql.connector.",
+  'import sqlite3\ncon = sqlite3.connect(":memory:")\ncur = con.cursor()\ncur.execute("CREATE TABLE student (roll INT, name TEXT, marks INT)")\ncur.executemany("INSERT INTO student VALUES (?,?,?)", [(1,"Asha",92),(2,"Ravi",85),(3,"Meera",96)])\nfor row in cur.execute("SELECT name, marks FROM student WHERE marks > 90"):\n    print(row)\ncon.close()',
+  "What does commit() do in MySQL connectivity?","Saves INSERT/UPDATE/DELETE changes permanently to the database."),
+]
+
+CBSE12_SQL = [
+ ("SQL set 1 — SELECT with WHERE and ORDER BY","Query set on one table (sample table: employees).",
+  "SELECT name, dept, salary\nFROM employees\nWHERE salary > 60000\nORDER BY salary DESC;",
+  "Difference between WHERE and HAVING?","WHERE filters rows before grouping; HAVING filters groups after GROUP BY."),
+ ("SQL set 2 — GROUP BY with aggregates","COUNT, AVG per department.",
+  "SELECT dept, COUNT(*) AS people, AVG(salary) AS avg_salary, MAX(salary) AS top\nFROM employees\nGROUP BY dept;",
+  "Name aggregate functions.","COUNT, SUM, AVG, MAX, MIN."),
+ ("SQL set 3 — JOIN two tables","Who ordered what (employees + orders).",
+  "SELECT e.name, o.product, o.amount\nFROM employees e\nJOIN orders o ON o.employee_id = e.id\nORDER BY o.amount DESC;",
+  "What is a primary key / foreign key?","Primary key uniquely identifies a row; foreign key references another table's primary key."),
+ ("SQL set 4 — LIKE, IN, BETWEEN","Pattern and range conditions.",
+  "SELECT name, salary FROM employees\nWHERE name LIKE 'A%' OR dept IN ('HR','Sales')\nAND salary BETWEEN 50000 AND 80000;",
+  "What do % and _ mean in LIKE?","% = any number of characters; _ = exactly one character."),
+ ("SQL set 5 — INSERT, UPDATE, DELETE, then verify","DML commands (reload page to reset sample data).",
+  "INSERT INTO employees VALUES (7,'Sara','HR',58000,'2024-01-10');\nUPDATE employees SET salary = salary + 5000 WHERE dept = 'HR';\nDELETE FROM employees WHERE id = 4;\nSELECT * FROM employees ORDER BY id;",
+  "DDL vs DML?","DDL defines structure (CREATE, ALTER, DROP); DML manipulates data (INSERT, UPDATE, DELETE, SELECT)."),
+]
+
+PK_PACK = [
+ ("Decision making — grade calculator","ICS concept: if / else-if ladder (C concept, practised here in Python — logic is identical).",
+  'marks = 76\nif marks >= 80: g = "A+"\nelif marks >= 70: g = "A"\nelif marks >= 60: g = "B"\nelif marks >= 50: g = "C"\nelse: g = "F"\nprint("Grade:", g)',
+  "In C, what ends every statement?","A semicolon ; — Python uses a new line instead."),
+ ("Loops — table and factorial","ICS concept: for / while loops.",
+  'n = 9\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)',
+  "Three parts of a C for loop?","Initialization; condition; increment — for(i=1; i<=10; i++)."),
+ ("Functions — area and perimeter","ICS concept: user-defined functions, passing arguments, return value.",
+  'def area_rect(l, w):\n    return l * w\ndef perimeter_rect(l, w):\n    return 2 * (l + w)\nprint("Area:", area_rect(12, 5), "| Perimeter:", perimeter_rect(12, 5))',
+  "Function declaration vs definition (C)?","Declaration (prototype) announces name/return type; definition contains the body."),
+ ("Arrays — sum, max, search","ICS concept: one-dimensional arrays (Python list here).",
+  'a = [23, 45, 12, 67, 34]\nprint("Sum:", sum(a), "| Max:", max(a), "| Min:", min(a))\nprint("67 at index:", a.index(67))',
+  "First index of an array in C?","0 — same as Python lists."),
+ ("String handling — length, reverse, count","ICS concept: character arrays / strings.",
+  's = "Pakistan"\nprint("Length:", len(s))\nprint("Reverse:", s[::-1])\nprint("Letter a count:", s.lower().count("a"))',
+  "How does C mark end of a string?","With the null character '\\0'."),
+ ("File handling — write and read","ICS concept: file open/read/write/close (in-memory here; lab version uses open()).",
+  'import io\nf = io.StringIO()\nf.write("ICS Computer Science\\n")\nf.write("Practical file\\n")\nf.seek(0)\nprint(f.read())',
+  "Modes in C fopen?","\"r\" read, \"w\" write (erases), \"a\" append."),
+ ("Database basics — SELECT queries","ICS database section: tables, records, fields, simple queries (sample table: employees).",
+  "SELECT name, dept FROM employees WHERE dept = 'Engineering';",
+  "Field vs record?","Field = one column/attribute; record = one complete row."),
+ ("Database — aggregate queries","COUNT, SUM, AVG with GROUP BY.",
+  "SELECT dept, COUNT(*) AS staff, AVG(salary) AS avg_pay\nFROM employees\nGROUP BY dept;",
+  "What is a DBMS?","Software to create, store, query and manage databases, e.g. MS Access, MySQL."),
+ ("Number systems — binary/decimal conversion","ICS theory favourite: conversions, practised by running code.",
+  'n = 45\nprint("Decimal", n, "= Binary", bin(n)[2:])\nprint("Binary 101101 = Decimal", int("101101", 2))\nprint("Decimal", n, "= Hex", hex(n)[2:].upper())',
+  "Convert (1010)2 to decimal.","8 + 2 = 10."),
+ ("Logic gates — truth tables","AND, OR, NOT truth table by program.",
+  'print("A B | AND OR NOT A")\nfor a in (0, 1):\n    for b in (0, 1):\n        print(a, b, "|", a & b, " ", a | b, "  ", 1 - a)',
+  "NAND gate output when both inputs 1?","0 — NAND is NOT of AND."),
+]
+
+def exam_page(path, title, desc, intro, items, lang="python", extra=""):
+    body = f'''<section><div class="wrap"><h1 class="page">{esc(title)}</h1>
+<p class="sub">{intro}</p>{prog_html(items, lang)}{extra}{AD}
+<div class="share-row"><b>Share with your class</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a></div>
+</div></section>'''
+    page(path, title + " | CodeMint", desc, body,
+         crumb='<a href="/">Home</a> › <a href="/exam-packs/">Exam packs</a>')
+
+page("/exam-packs/", "Exam Practical Packs — CBSE & Pakistan ICS, Runnable with Viva | CodeMint",
+     "Board practical packs that run on your phone: CBSE Class 11/12 Computer Science (083) Python and SQL practicals, Pakistan ICS topics, each with viva Q&A. Free, no sign-up.",
+     '''<section><div class="wrap"><h1 class="page">Exam practical packs</h1>
+<p class="sub">Every program runs right here — change values, press Run, read the viva answer. No sign-up, works offline after your first visit.</p>
+<div class="grid">
+<a class="card" href="/cbse-class-11-python-practicals/"><span class="ic" style="background:#3776AB">11</span><h3>CBSE Class 11 Python practicals</h3><p>20 report-file style programs, CS 083, with viva Q&amp;A.</p></a>
+<a class="card" href="/cbse-class-12-python-sql-practicals/"><span class="ic" style="background:#0E7C86">12</span><h3>CBSE Class 12 Python + SQL practicals</h3><p>15 Python programs + 5 SQL query sets + connectivity.</p></a>
+<a class="card" href="/pakistan-ics-computer-science/"><span class="ic" style="background:#00894A">PK</span><h3>Pakistan ICS Computer Science</h3><p>Board concepts mapped to runnable practice.</p></a>
+</div></div></section>''', crumb='<a href="/">Home</a> › Exam packs')
+
+exam_page("/cbse-class-11-python-practicals/",
+ "CBSE Class 11 Python Practical Programs (CS 083) — 20 Runnable Programs with Viva",
+ "CBSE Class 11 Computer Science (083) practical file: 20 Python programs that run in your browser, each with viva questions and answers. Free, no sign-up.",
+ "For CBSE Computer Science (083) Class XI, the practical is 30 marks: lab test 12, project 8, report file of minimum 20 Python programs 7, viva 3 (2025-26 syllabus structure). Below are 20 report-file style programs — run each one, change the values, and learn the viva answer. Values are fixed in code so they run instantly on a phone; in your lab file, take them with input(). Always confirm the current syllabus on cbseacademic.nic.in.",
+ CBSE11)
+
+exam_page("/cbse-class-12-python-sql-practicals/",
+ "CBSE Class 12 Python + SQL Practical Programs (CS 083) — Runnable with Viva",
+ "CBSE Class 12 Computer Science (083) practicals: 15 Python programs, 5 SQL query sets and Python-SQL connectivity, all runnable in your browser with viva Q&A.",
+ "For CBSE Computer Science (083) Class XII, theory is 70 marks (Python 40, Computer Networks 10, Database Management 20) and practical is 30: lab test (Python program 8 + 4 SQL queries 4), report file (minimum 15 Python programs, 5 SQL query sets, 4 Python–SQL connectivity programs) 7, project 8, viva 3 (2025-26 syllabus structure). Run everything below on your phone. Always confirm the current syllabus on cbseacademic.nic.in.",
+ CBSE12_PY,
+ extra='<h2 class="sec" style="margin-top:40px">SQL query sets (sample database included)</h2>' + prog_html(CBSE12_SQL, "sql"))
+
+exam_page("/pakistan-ics-computer-science/",
+ "Pakistan ICS Computer Science Practical Practice — Runnable Programs with Viva",
+ "Pakistan Intermediate (ICS) Computer Science practice: decision making, loops, functions, arrays, files, database queries, number systems and logic gates — runnable programs with viva answers.",
+ "Honest note first: Pakistan boards differ. One published BISE Lahore intermediate syllabus document lists Computer Science as theory 75 + practical 25, with Class XII split between Database Basics and Programming using C (or Visual Basic); other boards and newer curricula differ, and some now include Python. <b>Check your own board's current syllabus.</b> CodeMint does not run C yet, so below each board concept (decisions, loops, functions, arrays, files, databases) is practised in Python — the logic transfers directly to C, and the viva answers name the C facts examiners ask.",
+ PK_PACK)
+
+for slug, langname, code, h1, lead in [
+ ("python-in-urdu", "Roman Urdu", "ur", "Python Roman Urdu Mein Seekho — Muft, Phone Par",
+  "Python seekhna hai magar English mushkil lagti hai? Yahan har Python lesson ke headings, task aur ahem wazahat Roman Urdu mein hai — code English mein rehta hai, jaisa asal programming mein hota hai. Na sign-up, na fees. Neeche code chalao, phir pehla lesson shuru karo."),
+ ("python-in-hindi", "Roman Hindi", "hi", "Python Hindi Mein Seekho — Muft, Phone Par",
+  "Python seekhna hai magar English mushkil lagti hai? Yahan har Python lesson ke headings, task aur khaas samjhaya gaya hissa Roman Hindi mein hai — code English mein rehta hai, jaisa asal programming mein hota hai. Na sign-up, na fees. Neeche code chalao, phir pehla lesson shuru karo.")]:
+    page(f"/{slug}/", f"{h1} | CodeMint",
+         f"Learn Python in {langname} free on your phone: runnable lessons, friendly error explanations in {langname}, no sign-up, no paywall.",
+         f'''<section><div class="wrap"><h1 class="page">{esc(h1)}</h1>
+<p class="sub">{esc(lead)}</p>
+<p><a class="btn" href="/learn-python/hello-python/?lang={code}">▶ Pehla lesson shuru karo</a>
+<a class="btn ghost" href="/learn-python/?lang={code}">Saare Python lessons</a></p>
+{ide("python")}{AD}
+<p class="data-note">Note: headings, tasks aur ahem wazahat {langname} mein hain; kuch tafseeli lesson text abhi English mein hai. Ghalti (error) aaye to woh bhi {langname} mein dost ki tarah samjhai jati hai.</p>
+</div></section>''', crumb=f'<a href="/">Home</a> › Python in {langname}')
+
+
 # ---------------- SEO / info pages ----------------
 learn_faqs = [("Can I really learn coding free here?", "Yes. All courses, challenges, projects and code runners on CodeMint are free with no account. Your code runs on your device."),
  ("Which language should a beginner learn first?", "Python for general programming and data, HTML/CSS if you want to build web pages, JavaScript for interactive websites, SQL for working with data."),
@@ -546,6 +888,44 @@ page("/privacy/", "Privacy — CodeMint",
 <p><b>Shared links.</b> The Share button encodes your code inside the link itself. Anyone with the link can read that code — share thoughtfully.</p>
 <p><b>Analytics &amp; ads.</b> This site may use privacy-respecting analytics and advertising slots to stay free. Ad partners may set cookies; you can block them in your browser without losing any feature.</p>
 </div></div></section>''', crumb='<a href="/">Home</a> › Privacy')
+
+
+# PWA: manifest, icons, service worker (offline core; engines cached on first use)
+open(f"{ROOT}/manifest.webmanifest", "w").write(json.dumps({
+ "name": "CodeMint — Learn Coding Free", "short_name": "CodeMint",
+ "description": "The easiest coding site on a phone, in your language. Run Python, JavaScript, HTML and SQL free, no sign-up.",
+ "start_url": "/", "scope": "/", "display": "standalone",
+ "background_color": "#050505", "theme_color": "#00B761",
+ "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+           {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+           {"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}))
+try:
+    from PIL import Image, ImageDraw, ImageFont
+    for sz in (192, 512):
+        im = Image.new("RGB", (sz, sz), (0, 183, 97))
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle([sz*0.06, sz*0.06, sz*0.94, sz*0.94], radius=sz*0.2, fill=(0, 137, 74))
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", int(sz*0.34))
+        d.text((sz/2, sz/2), "</>", fill="white", anchor="mm", font=font)
+        im.save(f"{ROOT}/assets/icon-{sz}.png")
+except Exception as e:
+    print("icon generation skipped:", e)
+CORE = ["/", "/playground/", "/python-online-compiler/", "/javascript-playground/",
+        "/html-editor/", "/sql-playground/", "/learn-python/", "/learn-javascript/",
+        "/learn-html-css/", "/learn-sql/", "/challenges/", "/projects/",
+        "/exam-packs/", "/cbse-class-11-python-practicals/",
+        "/cbse-class-12-python-sql-practicals/", "/pakistan-ics-computer-science/",
+        "/python-in-urdu/", "/python-in-hindi/", "/learn-coding-free/",
+        "/assets/app.css", "/assets/app.js", "/assets/logo.svg",
+        "/assets/icon-192.png", "/manifest.webmanifest", "/data/challenges.json"]
+open(f"{ROOT}/sw.js", "w").write(
+ "const CACHE='codemint-v2';const CORE=" + json.dumps(CORE) + ";\n"
+ "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});\n"
+ "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});\n"
+ "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;"
+ "e.respondWith(caches.match(e.request).then(hit=>{"
+ "const net=fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}return r}).catch(()=>hit);"
+ "return hit||net}))});\n")
 
 # 404 + assets + sitemap
 open(f"{ROOT}/404.html", "w").write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">

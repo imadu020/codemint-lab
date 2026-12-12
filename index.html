@@ -8,29 +8,34 @@
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "CodeMint", "url": "https://codemint-lab.pages.dev/"}</script>
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
-<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
 <a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
-<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 
-<div class="hero"><div class="wrap fade">
-<h1>Learn to code by <span class="hl">actually coding</span> — right here.</h1>
-<p class="lead">Real Python, JavaScript, HTML and SQL running in your browser. No sign-up, nothing to install. Write code, press Run, see it work.</p>
-<div class="cta"><a class="btn" href="/playground/">▶ Start coding free</a>
-<a class="btn ghost" href="/challenges/">Take a challenge</a></div>
-<div class="stats">
+<div class="hero-dark"><canvas id="hero-canvas" aria-hidden="true"></canvas><div class="wrap fade">
+<h1><span data-i18n="heroH1a">The easiest coding site on a phone —</span> <span class="hl kinetic" data-i18n="heroH1b">in your language.</span></h1>
+<p class="lead" data-i18n="heroLead">No sign-up. No paywall. Run real Python, JavaScript, HTML and SQL in 5 seconds — and when your code breaks, the error is explained like a friend, in English, Roman Urdu or Hindi.</p>
+<div class="cta"><a class="btn" href="/playground/" data-i18n="startFree">▶ Start coding free</a>
+<a class="btn ghost" href="/exam-packs/" data-i18n="examPacks">Exam practical packs</a>
+<a class="btn ghost" href="/python-in-urdu/">Python Roman Urdu mein</a>
+<a class="btn ghost" href="/python-in-hindi/">Python Hindi mein</a></div>
+<div class="stats glass" style="margin-top:34px">
 <div><b>40</b><span>interactive lessons</span></div>
 <div><b>112</b><span>auto-graded challenges</span></div>
 <div><b>4</b><span>languages that really run</span></div>
 <div><b>$0</b><span>forever, no account</span></div>
 </div></div></div>
 <section><div class="wrap">
-<h2 class="sec">Try it now — this editor is live</h2>
+<h2 class="sec" data-i18n="tryNow">Try it now — this editor is live</h2>
 <p class="sub">Change the code and press Run. This is real Python executing on your device.</p>
 <div class="ide" data-lang="python">
 <div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
@@ -49,7 +54,7 @@ print(&quot;Nice to meet you,&quot;, name)">Ask my name</option></select>
 <button data-download type="button">Download</button>
 <button class="run" data-run type="button">▶ Run</button></div>
 <div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
-<textarea spellcheck="false" aria-label="Python code editor">print(&quot;Hello, world!&quot;)
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">print(&quot;Hello, world!&quot;)
 name = &quot;coder&quot;
 print(f&quot;Welcome to CodeMint, {name}!&quot;)</textarea></div></div>
 
@@ -58,16 +63,16 @@ print(f&quot;Welcome to CodeMint, {name}!&quot;)</textarea></div></div>
 </div></section>
 <section class="soft"><div class="wrap">
 <h2 class="sec">Free courses, lesson by lesson</h2>
-<p class="sub">Every lesson has runnable code and a quiz. Progress and XP are saved on your device, and finishing a course earns a printable certificate.</p>
+<p class="sub">Every lesson has runnable code and a quiz. Progress and XP are saved on your device — no account, works offline after your first visit.</p>
 <div class="grid"><a class="card" href="/learn-python/"><span class="ic" style="background:#3776AB">Py</span>
 <h3>Learn Python</h3><p>Start programming with the world&#x27;s friendliest language — print, decide, loop, and build a real expense tracker.</p>
-<p style="margin-top:12px"><span class="tag">12 lessons</span><span class="tag">Free</span><span class="tag">Certificate</span></p></a><a class="card" href="/learn-javascript/"><span class="ic" style="background:#D9A400">JS</span>
+<p style="margin-top:12px"><span class="tag">12 lessons</span><span class="tag">Free</span><span class="tag">Phone-friendly</span></p></a><a class="card" href="/learn-javascript/"><span class="ic" style="background:#D9A400">JS</span>
 <h3>Learn JavaScript</h3><p>Make web pages interactive — variables, arrays, functions, the DOM, and events, ending with a working to-do engine.</p>
-<p style="margin-top:12px"><span class="tag">12 lessons</span><span class="tag">Free</span><span class="tag">Certificate</span></p></a><a class="card" href="/learn-html-css/"><span class="ic" style="background:#E34C26"></></span>
+<p style="margin-top:12px"><span class="tag">12 lessons</span><span class="tag">Free</span><span class="tag">Phone-friendly</span></p></a><a class="card" href="/learn-html-css/"><span class="ic" style="background:#E34C26"></></span>
 <h3>Learn HTML &amp; CSS</h3><p>Build real web pages — semantic structure, forms, colour, Flexbox layout, and responsive design that respects every phone.</p>
-<p style="margin-top:12px"><span class="tag">8 lessons</span><span class="tag">Free</span><span class="tag">Certificate</span></p></a><a class="card" href="/learn-sql/"><span class="ic" style="background:#0E7C86">SQL</span>
+<p style="margin-top:12px"><span class="tag">8 lessons</span><span class="tag">Free</span><span class="tag">Phone-friendly</span></p></a><a class="card" href="/learn-sql/"><span class="ic" style="background:#0E7C86">SQL</span>
 <h3>Learn SQL</h3><p>Ask real questions of data — filter, sort, summarise, join, and report on employees and orders like an analyst.</p>
-<p style="margin-top:12px"><span class="tag">8 lessons</span><span class="tag">Free</span><span class="tag">Certificate</span></p></a></div>
+<p style="margin-top:12px"><span class="tag">8 lessons</span><span class="tag">Free</span><span class="tag">Phone-friendly</span></p></a></div>
 <div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </div></section>
 <section><div class="wrap">
@@ -78,6 +83,21 @@ print(f&quot;Welcome to CodeMint, {name}!&quot;)</textarea></div></div>
 <a class="card" href="/projects/"><span class="ic" style="background:#FFB300">🛠</span><h3>Guided projects</h3><p>Build a calculator, to-do app, quiz game and more, step by step.</p></a>
 <a class="card" href="/playground/"><span class="ic" style="background:#00B761">&lt;/&gt;</span><h3>Playground</h3><p>Four languages, shareable links, download your code anytime.</p></a>
 </div></div></section>
+<section class="soft"><div class="wrap">
+<h2 class="sec">Exam practical packs — runnable, with viva answers</h2>
+<p class="sub">Built for board practicals: every program runs here on your phone, with the viva questions examiners actually ask.</p>
+<div class="grid">
+<a class="card" href="/cbse-class-11-python-practicals/"><span class="ic" style="background:#3776AB">11</span><h3>CBSE Class 11 Python practicals</h3><p>20 report-file style programs (CS 083), runnable, with viva Q&amp;A.</p></a>
+<a class="card" href="/cbse-class-12-python-sql-practicals/"><span class="ic" style="background:#0E7C86">12</span><h3>CBSE Class 12 Python + SQL practicals</h3><p>Python programs, SQL query sets and Python–SQL connectivity, runnable.</p></a>
+<a class="card" href="/pakistan-ics-computer-science/"><span class="ic" style="background:#00894A">PK</span><h3>Pakistan ICS Computer Science</h3><p>Board topics mapped to runnable practice. Boards vary — check yours.</p></a>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p class="data-note" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+</div></section>
 
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
@@ -91,7 +111,14 @@ print(f&quot;Welcome to CodeMint, {name}!&quot;)</textarea></div></div>
 <div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
 <li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
 <li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
 </body></html>

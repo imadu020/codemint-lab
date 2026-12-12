@@ -8,14 +8,17 @@
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
-<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
 <a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
-<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 <div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Lists — ordered collections</p></div><section><div class="wrap"><div class="lesson">
 <aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class=""><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class=""><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class=""><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class="on"><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class=""><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class=""><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
@@ -37,7 +40,7 @@
 <button data-download type="button">Download</button>
 <button class="run" data-run type="button">▶ Run</button></div>
 <div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
-<textarea spellcheck="false" aria-label="Python code editor">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="Python code editor">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]
 fruits.append(&quot;orange&quot;)
 print(fruits)
 print(&quot;First:&quot;, fruits[0], &quot;| Last:&quot;, fruits[-1])
@@ -50,10 +53,11 @@ print(&quot;Total price:&quot;, sum(prices))</textarea></div></div>
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
 </div>
 <div class="taskbox"><b>Your task:</b> Create a list of five test scores. Print the highest, lowest, and average. Then append a sixth score and print the new average.</div>
-<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does append do?</p><label><input type='radio' name='q126155038592512'> Sorts the list</label><label><input type='radio' name='q126155038592512'> Adds an item to the end</label><label><input type='radio' name='q126155038592512'> Removes the last item</label><label><input type='radio' name='q126155038592512'> Counts items</label><p class="why">append(item) adds the item as the new last element.</p></div><div class="q" data-answer="2"><p style="font-weight:800">For items = [10, 20, 30], what is items[-1]?</p><label><input type='radio' name='q126155038592960'> 10</label><label><input type='radio' name='q126155038592960'> 20</label><label><input type='radio' name='q126155038592960'> 30</label><label><input type='radio' name='q126155038592960'> An error</label><p class="why">Negative index -1 refers to the last item.</p></div><div class="q" data-answer="0"><p style="font-weight:800">Which expression checks membership?</p><label><input type='radio' name='q126155038593152'> &quot;mango&quot; in fruits</label><label><input type='radio' name='q126155038593152'> fruits has &quot;mango&quot;</label><label><input type='radio' name='q126155038593152'> fruits.contains(&quot;mango&quot;)</label><label><input type='radio' name='q126155038593152'> in(fruits)</label><p class="why">The in operator tests whether a value is in the list.</p></div></div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does append do?</p><label><input type='radio' name='q123954684203072'> Sorts the list</label><label><input type='radio' name='q123954684203072'> Adds an item to the end</label><label><input type='radio' name='q123954684203072'> Removes the last item</label><label><input type='radio' name='q123954684203072'> Counts items</label><p class="why">append(item) adds the item as the new last element.</p></div><div class="q" data-answer="2"><p style="font-weight:800">For items = [10, 20, 30], what is items[-1]?</p><label><input type='radio' name='q123954684203520'> 10</label><label><input type='radio' name='q123954684203520'> 20</label><label><input type='radio' name='q123954684203520'> 30</label><label><input type='radio' name='q123954684203520'> An error</label><p class="why">Negative index -1 refers to the last item.</p></div><div class="q" data-answer="0"><p style="font-weight:800">Which expression checks membership?</p><label><input type='radio' name='q123954684203712'> &quot;mango&quot; in fruits</label><label><input type='radio' name='q123954684203712'> fruits has &quot;mango&quot;</label><label><input type='radio' name='q123954684203712'> fruits.contains(&quot;mango&quot;)</label><label><input type='radio' name='q123954684203712'> in(fruits)</label><p class="why">The in operator tests whether a value is in the list.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="python" data-slug="lists">Mark lesson complete</button></p>
 <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/loops/">← Loops — repeating work</a><a class="btn small" href="/learn-python/dictionaries/">Dictionaries — labelled data →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </article></div></div></section>
+<script>window.CM_LESSON_I18N={"en": {"title": "Lists — ordered collections", "task": "Create a list of five test scores. Print the highest, lowest, and average. Then append a sixth score and print the new average."}, "ur": {"title": "Lists — tartib wali cheezein", "intro": "List ek hi variable mein kai values rakhti hai: scores = [80, 90, 70]. Ginti 0 se shuru hoti hai. max(), min(), sum() aur .append() aam kaam asaan karte hain.", "task": "Paanch test scores ki list banao. Sab se zyada, sab se kam aur average print karo. Phir chhata score append karke naya average print karo."}, "hi": {"title": "Lists — kram wali cheezein", "intro": "List ek hi variable mein kai values rakhti hai: scores = [80, 90, 70]. Ginti 0 se shuru hoti hai. max(), min(), sum() aur .append() aam kaam asaan karte hain.", "task": "Paanch test scores ki list banao. Sab se zyada, sab se kam aur average print karo. Phir chhatha score append karke naya average print karo."}};</script>
 <script>document.addEventListener("DOMContentLoaded",()=>{
  const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
@@ -71,7 +75,14 @@ print(&quot;Total price:&quot;, sum(prices))</textarea></div></div>
 <div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
 <li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
 <li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
 </body></html>

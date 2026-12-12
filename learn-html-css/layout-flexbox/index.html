@@ -8,14 +8,17 @@
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
-<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
 <a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
-<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 <div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › Layout with Flexbox</p></div><section><div class="wrap"><div class="lesson">
 <aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class="on"><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
@@ -36,7 +39,7 @@
 <button data-download type="button">Download</button>
 <button class="run" data-run type="button">▶ Run</button></div>
 <div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
-<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;style&gt;
+<textarea spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-label="HTML/CSS code editor">&lt;style&gt;
   .nav {
     display: flex;
     justify-content: space-between;
@@ -63,10 +66,11 @@
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
 </div>
 <div class="taskbox"><b>Your task:</b> Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three equal cards below it.</div>
-<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does justify-content: space-between do?</p><label><input type='radio' name='q126155038683072'> Centres everything</label><label><input type='radio' name='q126155038683072'> Pushes first and last items to the edges with space between</label><label><input type='radio' name='q126155038683072'> Stacks items</label><label><input type='radio' name='q126155038683072'> Removes gaps</label><p class="why">Items spread so the ends touch the container edges.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you centre an item both ways with flex?</p><label><input type='radio' name='q126155038683392'> margin: auto only</label><label><input type='radio' name='q126155038683392'> justify-content: center and align-items: center</label><label><input type='radio' name='q126155038683392'> text-align: center</label><label><input type='radio' name='q126155038683392'> float: center</label><p class="why">Centring on both axes centres the item completely.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does flex-wrap: wrap allow?</p><label><input type='radio' name='q126155038683712'> Text wrapping</label><label><input type='radio' name='q126155038683712'> Items flowing onto new lines when space runs out</label><label><input type='radio' name='q126155038683712'> Faster rendering</label><label><input type='radio' name='q126155038683712'> Borders</label><p class="why">Wrapped items move to the next line instead of overflowing.</p></div></div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does justify-content: space-between do?</p><label><input type='radio' name='q123954684244480'> Centres everything</label><label><input type='radio' name='q123954684244480'> Pushes first and last items to the edges with space between</label><label><input type='radio' name='q123954684244480'> Stacks items</label><label><input type='radio' name='q123954684244480'> Removes gaps</label><p class="why">Items spread so the ends touch the container edges.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you centre an item both ways with flex?</p><label><input type='radio' name='q123954684244800'> margin: auto only</label><label><input type='radio' name='q123954684244800'> justify-content: center and align-items: center</label><label><input type='radio' name='q123954684244800'> text-align: center</label><label><input type='radio' name='q123954684244800'> float: center</label><p class="why">Centring on both axes centres the item completely.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does flex-wrap: wrap allow?</p><label><input type='radio' name='q123954684245120'> Text wrapping</label><label><input type='radio' name='q123954684245120'> Items flowing onto new lines when space runs out</label><label><input type='radio' name='q123954684245120'> Faster rendering</label><label><input type='radio' name='q123954684245120'> Borders</label><p class="why">Wrapped items move to the next line instead of overflowing.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="html-css" data-slug="layout-flexbox">Mark lesson complete</button></p>
 <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/colors-and-fonts/">← Colours and fonts</a><a class="btn small" href="/learn-html-css/responsive-project/">Responsive project — a profile page →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </article></div></div></section>
+
 <script>document.addEventListener("DOMContentLoaded",()=>{
  const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
@@ -84,7 +88,14 @@
 <div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
 <li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
 <li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div>
+<div class="share-row"><b data-i18n="shareProgress">Share my progress</b>
+<a class="wa" data-share-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+<a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
+<a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
+<button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
 </body></html>
