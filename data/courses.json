@@ -1,0 +1,1756 @@
+{
+  "courses": [
+    {
+      "id": "python",
+      "title": "Python",
+      "tagline": "Start programming with the world's friendliest language — print, decide, loop, and build a real expense tracker.",
+      "color": "#3776AB",
+      "lessons": [
+        {
+          "slug": "hello-python",
+          "title": "Hello, Python — print and comments",
+          "minutes": 6,
+          "body": "<p>Python is a programming language designed to read almost like plain English, which makes it a friendly first language for beginners around the world. You write instructions in a file, and Python carries them out from top to bottom, one line at a time. In CodeMint your code runs right in the browser, so you can experiment safely without installing anything.</p>\n<h3>Showing output with print</h3>\n<p>The first tool every programmer learns is a way to see results. In Python that tool is <code>print()</code>. Whatever you place inside the parentheses appears in the output area. Text must be wrapped in quotes so Python knows it is a message, not an instruction. Both single and double quotes work, as long as they match.</p>\n<ul><li><code>print(\"Hello\")</code> displays the word Hello.</li><li><code>print(42)</code> displays a number; numbers need no quotes.</li><li><code>print(\"Age:\", 20)</code> displays several values separated by spaces.</li></ul>\n<h3>Comments explain your thinking</h3>\n<p>A line starting with <code>#</code> is a comment. Python ignores comments completely, so they are notes for humans — including future you. Good comments explain <em>why</em> code exists, not what each symbol does. Writing a short comment above a tricky section is a habit professional developers value.</p>\n<h3>Order matters</h3>\n<p>Python runs lines in order, so the first <code>print</code> appears first. Blank lines are ignored and help group related ideas. If you forget a closing quote or parenthesis, Python stops and reports a syntax error with a line number — that message is help, not failure. Read it, fix the line, and run again. That loop of writing, running, and fixing is the real rhythm of programming, and you will use it in every lesson that follows.</p><h3>Build the habit early</h3><p>Run the starter code, then change exactly one word and run it again. Notice how output follows your edit immediately. Deliberately remove a closing quote once, read the error, and repair it. Meeting common errors in a safe exercise means they will not frighten you later in a larger program where the cause is less obvious.</p>",
+          "code": "# My first Python program\nprint(\"Hello, Python!\")\nprint(\"I am learning to code.\")\nprint(\"2 + 3 =\", 2 + 3)",
+          "task": "Change the messages to introduce yourself: print your name, your city, and one goal for learning Python, each on its own line.",
+          "quiz": [
+            {
+              "q": "What does print(\"Hi\") do?",
+              "options": [
+                "Saves a file",
+                "Displays Hi in the output",
+                "Creates a variable",
+                "Deletes Hi"
+              ],
+              "answer": 1,
+              "why": "print() sends values to the output area so you can see them."
+            },
+            {
+              "q": "Which line is a comment?",
+              "options": [
+                "print(\"note\")",
+                "// note",
+                "# note",
+                "note()"
+              ],
+              "answer": 2,
+              "why": "In Python, lines starting with # are comments that Python ignores."
+            },
+            {
+              "q": "Why does text need quotes in print?",
+              "options": [
+                "To make it colourful",
+                "So Python treats it as text, not code",
+                "Quotes are optional decoration",
+                "To slow the program"
+              ],
+              "answer": 1,
+              "why": "Quotes mark a string; without them Python looks for a variable with that name."
+            }
+          ]
+        },
+        {
+          "slug": "variables",
+          "title": "Variables — storing values",
+          "minutes": 7,
+          "body": "<p>A variable is a named box that stores a value so you can reuse it later. Instead of typing a name or number many times, you store it once and refer to the label. When the value changes, you update one place and every use follows.</p>\n<h3>Creating a variable</h3>\n<p>Use a single equals sign: <code>city = \"Lahore\"</code>. Read it as “city gets Lahore”, not as a maths equation. The name goes on the left, the value on the right. Later, <code>print(city)</code> shows the stored value, while <code>print(\"city\")</code> shows the literal word city — a difference beginners must watch carefully.</p>\n<h3>Good names</h3>\n<ul><li>Use lowercase words joined by underscores: <code>total_price</code>, <code>user_name</code>.</li><li>Names cannot start with a digit or contain spaces.</li><li>Choose names that describe the value; <code>x</code> explains nothing.</li><li>Python is case-sensitive: <code>Score</code> and <code>score</code> are different variables.</li></ul>\n<h3>Values can change</h3>\n<p>Assigning again replaces the old value: <code>score = 10</code> then <code>score = 25</code> leaves 25. You can also build on the current value with <code>score = score + 5</code>, which Python evaluates on the right first, then stores. The shortcut <code>score += 5</code> means the same thing. Variables can hold text, numbers, and later lists or dictionaries. Keeping data in clearly named variables is what turns a fixed script into a program that can adapt to new information, which is exactly where we go next.</p><h3>A quick self-check</h3><p>Before running code, say each variable's current value aloud after every assignment. This mental tracing catches the common mistake of assuming an old value survives reassignment. If a result surprises you, print the variable at several points rather than guessing. Clear names plus visible values make small programs easy to reason about and larger ones far easier to maintain.</p>",
+          "code": "name = \"Aisha\"\ncity = \"Karachi\"\nscore = 10\nscore += 5\nprint(name, \"lives in\", city)\nprint(\"Score:\", score)",
+          "task": "Create variables for a book title, its author, and its page count. Print a sentence using all three, then increase the page count by 20 and print it again.",
+          "quiz": [
+            {
+              "q": "What does score = 10 mean?",
+              "options": [
+                "Score equals 10 forever",
+                "Store 10 in the variable score",
+                "Compare score with 10",
+                "Print 10"
+              ],
+              "answer": 1,
+              "why": "A single = assigns the value on the right to the name on the left."
+            },
+            {
+              "q": "Which is a valid variable name?",
+              "options": [
+                "2nd_place",
+                "my score",
+                "total_price",
+                "total-price"
+              ],
+              "answer": 2,
+              "why": "Names may contain letters, digits, and underscores, but not start with a digit or contain spaces or hyphens."
+            },
+            {
+              "q": "After x = 4 then x += 3, what is x?",
+              "options": [
+                "4",
+                "3",
+                "7",
+                "43"
+              ],
+              "answer": 2,
+              "why": "+= adds 3 to the current value 4, giving 7."
+            }
+          ]
+        },
+        {
+          "slug": "numbers-and-math",
+          "title": "Numbers and maths",
+          "minutes": 7,
+          "body": "<p>Computers are excellent calculators, and Python makes arithmetic feel natural. Numbers come in two main kinds: integers, which are whole numbers like <code>7</code>, and floats, which have decimal points like <code>3.5</code>. Python chooses automatically based on what you write and what an operation produces.</p>\n<h3>The operators</h3>\n<ul><li><code>+</code> add, <code>-</code> subtract, <code>*</code> multiply.</li><li><code>/</code> divide — always gives a float, so <code>10 / 2</code> is <code>5.0</code>.</li><li><code>//</code> floor division discards the remainder: <code>10 // 3</code> is <code>3</code>.</li><li><code>%</code> remainder: <code>10 % 3</code> is <code>1</code>, useful for checking even or odd.</li><li><code>**</code> power: <code>2 ** 3</code> is <code>8</code>.</li></ul>\n<h3>Order of operations</h3>\n<p>Python follows maths rules: brackets first, then powers, then multiplication and division, then addition and subtraction. So <code>2 + 3 * 4</code> is 14, not 20. When in doubt, add brackets — they cost nothing and make your intention clear to readers.</p>\n<h3>Rounding for display</h3>\n<p>Division often creates long decimals. The built-in <code>round(value, 2)</code> rounds to two decimal places, perfect for money. Remember that rounding for display is different from changing the stored value; keep full precision while calculating and round at the end. Try changing the prices and quantities in the starter code and predict each result before you run it. Predicting first, then checking, builds real understanding far faster than only reading output.</p><h3>Estimate before you calculate</h3><p>Professional programmers sanity-check arithmetic with rough mental estimates. If three items near 250 each produce a total near 75, something is wrong before you inspect details. Write your estimate as a comment, run the code, and compare. This habit catches misplaced brackets, wrong operators, and unit mistakes early, especially in pricing, measurement, and budgeting code where silent errors cost real money.</p>",
+          "code": "price = 249.99\nquantity = 3\ntotal = price * quantity\nprint(\"Total:\", round(total, 2))\nprint(\"10 // 3 =\", 10 // 3)\nprint(\"10 % 3 =\", 10 % 3)\nprint(\"2 ** 5 =\", 2 ** 5)",
+          "task": "A notebook costs 180 and a pen costs 60. Calculate the cost of 4 notebooks and 7 pens, then print the total and the average cost per item rounded to 2 decimals.",
+          "quiz": [
+            {
+              "q": "What is 10 % 3?",
+              "options": [
+                "3",
+                "1",
+                "0",
+                "3.33"
+              ],
+              "answer": 1,
+              "why": "% gives the remainder after division; 10 divided by 3 leaves 1."
+            },
+            {
+              "q": "What is 2 + 3 * 4 in Python?",
+              "options": [
+                "20",
+                "14",
+                "24",
+                "9"
+              ],
+              "answer": 1,
+              "why": "Multiplication happens before addition, so 3*4=12, then +2 gives 14."
+            },
+            {
+              "q": "What does 10 / 2 return?",
+              "options": [
+                "5 as an integer",
+                "5.0 as a float",
+                "An error",
+                "2"
+              ],
+              "answer": 1,
+              "why": "The / operator always produces a float in Python 3."
+            }
+          ]
+        },
+        {
+          "slug": "strings",
+          "title": "Strings — working with text",
+          "minutes": 8,
+          "body": "<p>A string is a sequence of characters: letters, digits, spaces, and punctuation wrapped in quotes. Names, messages, addresses, and whole articles are strings. Python gives you powerful tools to measure, combine, slice, and reshape them.</p>\n<h3>Combining and repeating</h3>\n<p>The <code>+</code> operator joins strings end to end, called concatenation: <code>\"Good \" + \"morning\"</code> gives <code>\"Good morning\"</code>. Notice the space must be included by you. Multiplying a string repeats it: <code>\"ha\" * 3</code> gives <code>\"hahaha\"</code>, handy for borders and patterns. Modern Python prefers f-strings for mixing text and values: <code>f\"Hello, {name}!\"</code> inserts the variable directly inside the braces, which reads far more clearly than joining many pieces.</p>\n<h3>Useful string methods</h3>\n<ul><li><code>len(text)</code> counts characters, including spaces.</li><li><code>text.upper()</code> and <code>text.lower()</code> change case.</li><li><code>text.strip()</code> removes surrounding spaces, vital for user input.</li><li><code>text.replace(\"old\", \"new\")</code> swaps one part for another.</li><li><code>\"cat\" in text</code> checks whether a word appears, returning True or False.</li></ul>\n<h3>Indexing and slicing</h3>\n<p>Each character has a position starting at 0, so <code>word[0]</code> is the first letter and <code>word[-1]</code> is the last. A slice such as <code>word[0:3]</code> takes characters from index 0 up to but not including 3. Strings cannot be changed in place; methods return new strings, so store the result if you want to keep it. These small tools combine into text cleaning, formatting reports, and validating input.</p><h3>Cleaning real text</h3><p>User text arrives messy: extra spaces, mixed capitalisation, and inconsistent spelling. A typical cleaning chain strips spaces, normalises case for comparison, and only then checks content. Keep the original for display and the cleaned version for matching. Separating display text from comparison text prevents embarrassing bugs where a correct name is rejected merely because it was typed with a trailing space.</p>",
+          "code": "name = \"  Fatima Noor  \"\nclean = name.strip()\nprint(f\"Hello, {clean}!\")\nprint(\"Letters:\", len(clean))\nprint(clean.upper())\nprint(\"First letter:\", clean[0])\nprint(\"-\" * 20)",
+          "task": "Store a sentence in a variable. Print it in uppercase, print its length, check whether it contains the word 'Python', and print its first five characters.",
+          "quiz": [
+            {
+              "q": "What does len(\"hello\") return?",
+              "options": [
+                "4",
+                "5",
+                "6",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "There are five characters in the word hello."
+            },
+            {
+              "q": "What is \"ab\" * 3?",
+              "options": [
+                "ababab",
+                "ab3",
+                "aabb",
+                "An error"
+              ],
+              "answer": 0,
+              "why": "Multiplying a string repeats it that many times."
+            },
+            {
+              "q": "In word = \"Python\", what is word[0]?",
+              "options": [
+                "P",
+                "y",
+                "n",
+                "Python"
+              ],
+              "answer": 0,
+              "why": "Indexing starts at 0, so index 0 is the first character."
+            }
+          ]
+        },
+        {
+          "slug": "input-and-types",
+          "title": "Input and types — data from the user",
+          "minutes": 7,
+          "body": "<p>Programs become useful when they respond to information. The <code>input()</code> function pauses, shows a prompt, and returns whatever the user types. In this browser playground, typed answers may come from a prompt box; the starter code below uses fixed values so it always runs, and shows the input pattern in comments you can adapt.</p>\n<h3>Everything from input is text</h3>\n<p>This is the single most important rule of the lesson: <code>input()</code> always returns a string, even if the user types digits. Adding two input values with <code>+</code> joins text, so <code>\"2\" + \"3\"</code> is <code>\"23\"</code>, not 5. To do maths you must convert first.</p>\n<h3>Converting types</h3>\n<ul><li><code>int(\"42\")</code> converts text to a whole number.</li><li><code>float(\"3.5\")</code> converts to a decimal number.</li><li><code>str(42)</code> converts a number back to text.</li><li><code>type(value)</code> tells you what kind of value you have.</li></ul>\n<p>Conversion can fail: <code>int(\"hello\")</code> raises an error because the text is not a number. Later you will learn to handle such errors gracefully; for now, convert carefully and test with sensible values. A common pattern is <code>age = int(input(\"Your age: \"))</code>, converting in one step. Keep prompts clear and friendly, telling the user exactly what to type and in what format. Good prompts prevent bad data before it enters your program, which saves debugging time later and makes your software feel considerate to the people using it.</p><h3>Design the conversation</h3><p>Treat input as a conversation with a person, not a data slot. State the expected format, give an example when it helps, and confirm what was received before acting on it. After converting, print the value and its type during development. These small courtesies reduce invalid entries and make debugging far simpler when someone reports that the program misunderstood them.</p>",
+          "code": "# age = int(input(\"Your age: \"))\nage_text = \"21\"          # pretend this came from input()\nage = int(age_text)\nprint(\"Type of age_text:\", type(age_text))\nprint(\"Next year you will be\", age + 1)\nprint(\"As text:\", str(age))",
+          "task": "Pretend two prices arrive as text: '450' and '275'. Convert both to numbers, add them, and print the total. Also print the type before and after conversion.",
+          "quiz": [
+            {
+              "q": "What type does input() always return?",
+              "options": [
+                "int",
+                "float",
+                "str",
+                "bool"
+              ],
+              "answer": 2,
+              "why": "input() returns a string; you convert it yourself if you need a number."
+            },
+            {
+              "q": "What is int(\"7\") + 3?",
+              "options": [
+                "73",
+                "10",
+                "An error always",
+                "\"10\""
+              ],
+              "answer": 1,
+              "why": "int converts the text to 7, and 7 + 3 is 10."
+            },
+            {
+              "q": "What does type(3.5) report?",
+              "options": [
+                "int",
+                "str",
+                "float",
+                "list"
+              ],
+              "answer": 2,
+              "why": "Numbers with decimal points are floats."
+            }
+          ]
+        },
+        {
+          "slug": "conditionals",
+          "title": "Conditionals — making decisions",
+          "minutes": 8,
+          "body": "<p>A program that always does the same thing is a calculator; a program that chooses is software. Conditionals let Python test a question and follow different paths depending on the answer, like a fork in a road.</p>\n<h3>if, elif, else</h3>\n<p>The pattern is <code>if condition:</code> followed by an indented block. Indentation — usually four spaces — is not decoration in Python; it defines which lines belong to the branch. Add <code>elif</code> for extra tests and <code>else</code> for everything else. Python checks from top to bottom and runs only the first branch whose condition is true, then skips the rest.</p>\n<h3>Comparisons</h3>\n<ul><li><code>==</code> equal to (two signs; one sign assigns).</li><li><code>!=</code> not equal, <code>&gt;</code> greater, <code>&lt;</code> less.</li><li><code>&gt;=</code> and <code>&lt;=</code> include the boundary value.</li><li>Combine tests with <code>and</code>, <code>or</code>, and <code>not</code>.</li></ul>\n<p>Boundary cases cause most bugs. If a discount applies at 100 or more, write <code>total &gt;= 100</code>, then test with 99, 100, and 101 to prove each path works. Order also matters: checking <code>score &gt;= 50</code> before <code>score &gt;= 90</code> means top students land in the first branch and never reach the distinction branch, so test the strictest condition first. Writing the rules in plain words before coding them keeps the logic honest and makes these ordering mistakes visible early.</p><h3>Test every path</h3><p>A conditional is only trustworthy when each branch has run at least once. Choose test values deliberately: one clearly inside each range and one exactly on each boundary. If a branch never triggers during testing, it may contain a typo that waits for a real user. Systematic branch testing is quick in small programs and becomes a valued professional habit.</p>",
+          "code": "score = 82\nif score >= 90:\n    print(\"Grade: A\")\nelif score >= 75:\n    print(\"Grade: B\")\nelif score >= 60:\n    print(\"Grade: C\")\nelse:\n    print(\"Keep practising\")",
+          "task": "Write a ticket pricer: age under 12 pays 200, age 12–59 pays 500, age 60 or over pays 300. Test it with ages 9, 30, and 65 by changing the variable.",
+          "quiz": [
+            {
+              "q": "Which operator tests equality?",
+              "options": [
+                "=",
+                "==",
+                "===",
+                "equals"
+              ],
+              "answer": 1,
+              "why": "== compares values; a single = assigns a value."
+            },
+            {
+              "q": "In an if/elif chain, how many branches run?",
+              "options": [
+                "All of them",
+                "Only the first true one",
+                "Only the last",
+                "None"
+              ],
+              "answer": 1,
+              "why": "Python runs the first branch whose condition is true and skips the rest."
+            },
+            {
+              "q": "What defines the block under an if in Python?",
+              "options": [
+                "Curly braces",
+                "Indentation",
+                "Semicolons",
+                "Brackets"
+              ],
+              "answer": 1,
+              "why": "Indented lines belong to the branch; Python uses indentation instead of braces."
+            }
+          ]
+        },
+        {
+          "slug": "loops",
+          "title": "Loops — repeating work",
+          "minutes": 8,
+          "body": "<p>Loops repeat instructions so you do not copy the same line a hundred times. Python offers two main loops: <code>for</code>, when you know what to iterate over, and <code>while</code>, when you repeat until a condition changes.</p>\n<h3>The for loop and range</h3>\n<p><code>for i in range(5):</code> runs the indented block with <code>i</code> taking values 0, 1, 2, 3, 4. The end value is excluded — a pattern you also saw in string slicing. <code>range(1, 6)</code> gives 1 to 5, and a third argument sets the step, so <code>range(0, 10, 2)</code> counts in twos. You can also loop directly over a string or list, receiving each item in turn, which is usually clearer than counting positions.</p>\n<h3>Accumulating results</h3>\n<p>A common pattern starts a total at zero before the loop and adds to it each pass: <code>total += price</code>. The variable must be created before the loop, or Python has nothing to add to on the first pass.</p>\n<h3>while loops and safety</h3>\n<ul><li>Use <code>while condition:</code> for unknown repetitions, such as retrying until input is valid.</li><li>Something inside must eventually make the condition false, or the loop runs forever.</li><li><code>break</code> exits immediately; <code>continue</code> skips to the next pass.</li></ul>\n<p>When a loop misbehaves, print the loop variable each pass and watch the sequence. Seeing the actual values quickly reveals off-by-one errors, which are the most common loop bug for beginners and professionals alike.</p><h3>Trace one pass by hand</h3><p>When a loop confuses you, write a tiny table of the loop variable and any accumulator after each pass. Three or four rows usually reveal whether the start, condition, or step is wrong. Resist changing several parts at once; adjust one, rerun, and compare with your table. This disciplined tracing turns loop bugs from mysteries into ordinary, solvable problems.</p>",
+          "code": "total = 0\nfor number in range(1, 6):\n    total += number\n    print(number, \"running total:\", total)\nprint(\"Final total:\", total)\n\ncount = 3\nwhile count > 0:\n    print(\"Countdown:\", count)\n    count -= 1\nprint(\"Go!\")",
+          "task": "Print the multiplication table for 7, from 7 x 1 to 7 x 10, using a for loop. Then use a while loop to count down from 5 to 1.",
+          "quiz": [
+            {
+              "q": "What values does range(3) produce?",
+              "options": [
+                "1, 2, 3",
+                "0, 1, 2",
+                "0, 1, 2, 3",
+                "3 only"
+              ],
+              "answer": 1,
+              "why": "range starts at 0 and excludes the end value."
+            },
+            {
+              "q": "What must a while loop eventually do?",
+              "options": [
+                "Print something",
+                "Make its condition false",
+                "Use break",
+                "Count to 100"
+              ],
+              "answer": 1,
+              "why": "If the condition never becomes false, the loop never ends."
+            },
+            {
+              "q": "Where should an accumulator total start?",
+              "options": [
+                "Inside the loop",
+                "Before the loop",
+                "After the loop",
+                "It creates itself"
+              ],
+              "answer": 1,
+              "why": "The total must exist before the first addition, so initialise it before the loop."
+            }
+          ]
+        },
+        {
+          "slug": "lists",
+          "title": "Lists — ordered collections",
+          "minutes": 8,
+          "body": "<p>A list stores many values in order under one name: shopping items, scores, names, or prices. Lists are written with square brackets and commas: <code>fruits = [\"apple\", \"banana\", \"mango\"]</code>. Unlike a single variable, a list can grow and shrink while the program runs.</p>\n<h3>Accessing and changing items</h3>\n<p>Indexing works as with strings: <code>fruits[0]</code> is the first item and <code>fruits[-1]</code> is the last. You can replace an item by assigning to its index, <code>fruits[1] = \"orange\"</code>. Asking for an index that does not exist raises an <code>IndexError</code>, so check <code>len(fruits)</code> when positions come from calculations.</p>\n<h3>Everyday list methods</h3>\n<ul><li><code>append(item)</code> adds to the end.</li><li><code>remove(item)</code> deletes the first matching value.</li><li><code>sort()</code> orders the list in place.</li><li><code>item in list</code> tests membership.</li><li><code>sum(numbers)</code>, <code>max()</code>, and <code>min()</code> summarise numeric lists.</li></ul>\n<h3>Looping over lists</h3>\n<p>The natural way to process a list is <code>for fruit in fruits:</code>, receiving each item directly. Combine this with an accumulator to total prices, or with a condition to collect only items that pass a test into a new list — a pattern called filtering that you will use constantly. Lists keep order and allow duplicates, which suits real data like orders and scores. When order does not matter but labels do, the next lesson's dictionaries take over.</p><h3>Choosing list operations</h3><p>Ask what question you are answering before choosing a method. Need existence? Use membership. Need a summary? Use sum, max, or min. Need a transformed copy? Build a new list in a loop rather than mutating the original unexpectedly. Preserving original data while deriving new views is a pattern that prevents subtle bugs in reports, carts, and grade books.</p>",
+          "code": "fruits = [\"apple\", \"banana\", \"mango\"]\nfruits.append(\"orange\")\nprint(fruits)\nprint(\"First:\", fruits[0], \"| Last:\", fruits[-1])\nprint(\"Count:\", len(fruits))\nfor fruit in fruits:\n    print(\"-\", fruit.title())\nprices = [120, 85, 200]\nprint(\"Total price:\", sum(prices))",
+          "task": "Create a list of five test scores. Print the highest, lowest, and average. Then append a sixth score and print the new average.",
+          "quiz": [
+            {
+              "q": "What does append do?",
+              "options": [
+                "Sorts the list",
+                "Adds an item to the end",
+                "Removes the last item",
+                "Counts items"
+              ],
+              "answer": 1,
+              "why": "append(item) adds the item as the new last element."
+            },
+            {
+              "q": "For items = [10, 20, 30], what is items[-1]?",
+              "options": [
+                "10",
+                "20",
+                "30",
+                "An error"
+              ],
+              "answer": 2,
+              "why": "Negative index -1 refers to the last item."
+            },
+            {
+              "q": "Which expression checks membership?",
+              "options": [
+                "\"mango\" in fruits",
+                "fruits has \"mango\"",
+                "fruits.contains(\"mango\")",
+                "in(fruits)"
+              ],
+              "answer": 0,
+              "why": "The in operator tests whether a value is in the list."
+            }
+          ]
+        },
+        {
+          "slug": "dictionaries",
+          "title": "Dictionaries — labelled data",
+          "minutes": 8,
+          "body": "<p>A dictionary stores values under labels called keys, like a real dictionary stores meanings under words. It is written with curly braces and colons: <code>student = {\"name\": \"Ali\", \"age\": 17, \"city\": \"Multan\"}</code>. Where a list answers “what is at position two?”, a dictionary answers “what is the age?” — far clearer for describing one thing with several facts.</p>\n<h3>Reading and updating</h3>\n<p>Access a value with its key in square brackets: <code>student[\"name\"]</code>. Assigning to a new key adds it; assigning to an existing key updates it. Asking for a missing key raises a <code>KeyError</code>, so use <code>student.get(\"phone\", \"not given\")</code> when a key might be absent — it returns your fallback instead of crashing.</p>\n<h3>Looping through pairs</h3>\n<ul><li><code>for key in student:</code> visits keys.</li><li><code>student.values()</code> gives just the values.</li><li><code>student.items()</code> gives key–value pairs together, the most useful form.</li></ul>\n<p>Dictionaries model real records: a product with price and stock, a user with name and email, settings with named options. Lists of dictionaries represent tables of records, which is exactly how data arrives from files and web services. Choosing between a list and a dictionary is a design decision: order and duplicates point to a list; named facts about one thing point to a dictionary. Many programs use both together, and recognising which shape your data has is a core programming skill.</p><h3>Keys are a contract</h3><p>Decide key names once and use them consistently everywhere; a record with 'name' in one place and 'full_name' in another will cause missing-key errors. Document the expected keys in a comment when a dictionary represents a record. Consistent structure is what lets loops, functions, and later files or APIs cooperate without constant defensive checks and confusing special cases.</p>",
+          "code": "student = {\"name\": \"Ali\", \"age\": 17, \"city\": \"Multan\"}\nstudent[\"course\"] = \"Python\"\nprint(student[\"name\"], \"is\", student[\"age\"])\nprint(\"Phone:\", student.get(\"phone\", \"not given\"))\nfor key, value in student.items():\n    print(key, \"->\", value)",
+          "task": "Create a dictionary for a product with name, price, and stock. Increase the stock by 10, add a category key, then print every key and value.",
+          "quiz": [
+            {
+              "q": "How do you read the age from student?",
+              "options": [
+                "student.age",
+                "student[\"age\"]",
+                "student(age)",
+                "age(student)"
+              ],
+              "answer": 1,
+              "why": "Dictionary values are accessed by key in square brackets."
+            },
+            {
+              "q": "What does .get(\"phone\", \"none\") do if phone is missing?",
+              "options": [
+                "Crashes",
+                "Returns \"none\"",
+                "Adds phone",
+                "Returns the whole dictionary"
+              ],
+              "answer": 1,
+              "why": "get returns the fallback value instead of raising KeyError."
+            },
+            {
+              "q": "Which method gives key-value pairs for looping?",
+              "options": [
+                ".pairs()",
+                ".items()",
+                ".all()",
+                ".entries()"
+              ],
+              "answer": 1,
+              "why": "items() yields each key together with its value."
+            }
+          ]
+        },
+        {
+          "slug": "functions",
+          "title": "Functions — reusable building blocks",
+          "minutes": 9,
+          "body": "<p>A function packages a piece of work under a name so you can run it whenever needed without repeating code. You have already used built-in functions like <code>print</code> and <code>len</code>; now you will write your own, which is where programs start to feel designed rather than improvised.</p>\n<h3>Defining and calling</h3>\n<p>Define with <code>def</code>, a name, brackets, and a colon, then indent the body. Defining does not run the code; calling the name with brackets does. Parameters are the inputs listed in the definition, and arguments are the actual values you pass when calling. A function can accept several parameters separated by commas.</p>\n<h3>Returning values</h3>\n<p><code>return</code> sends a result back to the caller and ends the function immediately. This differs from printing: a returned value can be stored, compared, or fed into another calculation, while printed text is only for humans to read. Most useful functions return something. If a function has no return, it returns the special value <code>None</code>.</p>\n<ul><li>Give functions verb names: <code>calculate_total</code>, <code>is_even</code>.</li><li>Keep each function focused on one job.</li><li>Variables created inside a function stay inside it — this is called local scope.</li><li>Default parameter values, like <code>def greet(name=\"friend\")</code>, make arguments optional.</li></ul>\n<p>Breaking a program into small tested functions means when something breaks, you know which piece to inspect. That habit scales from homework scripts to professional systems.</p><h3>Test functions in isolation</h3><p>Call each new function with simple values whose answers you already know, including an edge case such as zero or an empty string. If it passes those, trust grows. If it fails, the small scope makes the fault easy to find. This test-first mindset, even informally, is one of the strongest differences between fragile scripts and dependable software.</p>",
+          "code": "def greet(name):\n    return f\"Assalamu alaikum, {name}!\"\n\ndef rectangle_area(width, height):\n    return width * height\n\nprint(greet(\"Sara\"))\narea = rectangle_area(6, 4)\nprint(\"Area:\", area)\nprint(\"Double area:\", rectangle_area(6, 4) * 2)",
+          "task": "Write a function celsius_to_fahrenheit(c) that returns c * 9 / 5 + 32. Call it for 0, 25, and 100 degrees and print each result.",
+          "quiz": [
+            {
+              "q": "What does return do?",
+              "options": [
+                "Prints a value",
+                "Sends a value back and ends the function",
+                "Restarts the function",
+                "Defines a parameter"
+              ],
+              "answer": 1,
+              "why": "return hands a result to the caller and exits the function."
+            },
+            {
+              "q": "When does a function body run?",
+              "options": [
+                "When defined",
+                "When called",
+                "At import only",
+                "Never"
+              ],
+              "answer": 1,
+              "why": "Defining registers the function; calling it executes the body."
+            },
+            {
+              "q": "What does a function with no return give back?",
+              "options": [
+                "0",
+                "An empty string",
+                "None",
+                "An error"
+              ],
+              "answer": 2,
+              "why": "Python returns None when there is no return statement."
+            }
+          ]
+        },
+        {
+          "slug": "errors-and-debugging",
+          "title": "Errors and debugging",
+          "minutes": 8,
+          "body": "<p>Every programmer, including experts, spends much of the day fixing errors. Debugging is not a sign of weakness; it is the job. The skill is reading error messages calmly and narrowing down where reality differs from your expectation.</p>\n<h3>Reading a traceback</h3>\n<p>When Python fails, it prints a traceback ending with the error type and message, plus the line number. Read the last line first: <code>NameError</code> means an unknown name, often a typo; <code>TypeError</code> means an operation does not suit the value, like adding text to a number; <code>ValueError</code> means the type is right but the content is wrong, like converting <code>\"abc\"</code> to an integer; <code>IndexError</code> and <code>KeyError</code> mean you asked a list or dictionary for something absent.</p>\n<h3>A calm debugging method</h3>\n<ul><li>Reproduce the problem reliably before changing anything.</li><li>Print the variables involved just before the failing line.</li><li>Change one thing at a time, then re-run.</li><li>Check spelling, brackets, quotes, and indentation first — they cause most beginner errors.</li></ul>\n<h3>Handling expected errors</h3>\n<p>Some failures are predictable, such as a user typing letters where a number belongs. Wrap risky code in <code>try</code> and handle the problem in <code>except</code>, so the program explains instead of crashing. Use this for genuine outside-world problems, not to hide bugs in your own logic. A program that fails politely and clearly is far more trustworthy than one that stops without explanation.</p><h3>Keep a debugging notebook</h3><p>Record each error type, its cause, and the fix in a few words. Patterns emerge quickly: most mistakes repeat, and recognising them saves time. Note also what misled you, such as reading the wrong line of a traceback. Over weeks, this notebook becomes personal documentation of your growth and a fast reference when a familiar failure returns.</p>",
+          "code": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"Cannot divide by zero\"\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))\n\ntext = \"abc\"\ntry:\n    number = int(text)\nexcept ValueError:\n    print(f\"'{text}' is not a number\")",
+          "task": "Write code that tries to convert '250' and then 'hello' to integers inside try/except, printing a friendly message when conversion fails.",
+          "quiz": [
+            {
+              "q": "What does a NameError usually mean?",
+              "options": [
+                "A name is misspelled or undefined",
+                "The file is missing",
+                "Division by zero",
+                "The list is empty"
+              ],
+              "answer": 0,
+              "why": "NameError occurs when Python cannot find the name you used."
+            },
+            {
+              "q": "What is the first line to read in a traceback?",
+              "options": [
+                "The first line",
+                "The last line with error type and message",
+                "The middle",
+                "None of them"
+              ],
+              "answer": 1,
+              "why": "The final line names the error and explains it."
+            },
+            {
+              "q": "What is try/except for?",
+              "options": [
+                "Hiding all bugs",
+                "Handling predictable failures gracefully",
+                "Making code faster",
+                "Defining functions"
+              ],
+              "answer": 1,
+              "why": "It lets the program respond to expected problems instead of crashing."
+            }
+          ]
+        },
+        {
+          "slug": "python-mini-project",
+          "title": "Mini project — expense tracker",
+          "minutes": 10,
+          "body": "<p>Projects turn separate skills into one working program. Here you will build a small expense tracker combining lists, dictionaries, loops, functions, and formatted output — the same ingredients used in real budgeting tools, just smaller.</p>\n<h3>Planning before coding</h3>\n<p>Write down what the program must do: store expenses with a name and amount, list them neatly, total them, find the largest, and show how much of a monthly budget remains. Planning in plain words first prevents tangled code later. Each expense is naturally a dictionary, and all expenses together form a list of dictionaries — the record-table pattern from the dictionary lesson.</p>\n<h3>Building in pieces</h3>\n<ul><li>Write <code>add_expense</code> to append a new record.</li><li>Write <code>show_expenses</code> to loop and print each line.</li><li>Write <code>total_spent</code> to accumulate amounts and return the sum.</li><li>Test each function as soon as it exists, before writing the next.</li></ul>\n<h3>Making output readable</h3>\n<p>Use f-strings to align labels and amounts, and round money to two decimals. A clear report earns trust: users should see exactly what was recorded and how the total was reached, with no hidden steps. When your version works, extend it honestly: add categories, filter by category, or warn when spending passes the budget. Small finished projects you understand completely teach more than large copied ones, and this tracker is a genuine foundation you can keep growing.</p><h3>Review like a user</h3><p>Run the tracker and read its output as if someone else wrote it. Is every amount labelled? Is the total obviously correct? What happens with no expenses, or one very large expense? Testing empty and extreme cases reveals assumptions hidden by friendly sample data. Polishing these edges is what turns a classroom exercise into a tool people can trust.</p>",
+          "code": "expenses = []\n\ndef add_expense(name, amount):\n    expenses.append({\"name\": name, \"amount\": amount})\n\ndef total_spent():\n    total = 0\n    for item in expenses:\n        total += item[\"amount\"]\n    return total\n\nadd_expense(\"Groceries\", 4500)\nadd_expense(\"Bus fare\", 600)\nadd_expense(\"Notebook\", 350)\n\nfor item in expenses:\n    print(f\"{item['name']}: {item['amount']}\")\nprint(\"Total:\", total_spent())\nprint(\"Budget left:\", 10000 - total_spent())",
+          "task": "Extend the tracker: add two more expenses, print the largest single expense, and print a warning if the total passes 8000.",
+          "quiz": [
+            {
+              "q": "Why store each expense as a dictionary?",
+              "options": [
+                "It is faster to type",
+                "Name and amount stay labelled together",
+                "Lists cannot hold numbers",
+                "Dictionaries sort themselves"
+              ],
+              "answer": 1,
+              "why": "A dictionary keeps the labelled facts of one record together."
+            },
+            {
+              "q": "What shape is the whole collection?",
+              "options": [
+                "A list of dictionaries",
+                "A dictionary of lists only",
+                "A single string",
+                "A number"
+              ],
+              "answer": 0,
+              "why": "Each record is a dictionary, and the collection is a list of them."
+            },
+            {
+              "q": "What is the best way to build a project?",
+              "options": [
+                "Write everything, then test once",
+                "Build and test one function at a time",
+                "Copy a large program",
+                "Skip planning"
+              ],
+              "answer": 1,
+              "why": "Small tested pieces make errors easy to locate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "tagline": "Make web pages interactive — variables, arrays, functions, the DOM, and events, ending with a working to-do engine.",
+      "color": "#F7DF1E",
+      "lessons": [
+        {
+          "slug": "hello-javascript",
+          "title": "Hello, JavaScript — console.log",
+          "minutes": 6,
+          "body": "<p>JavaScript is the language of the web browser. Every interactive page you use — buttons that respond, forms that validate, games that move — runs JavaScript. It also powers servers and apps, so learning it opens many doors. In CodeMint it runs directly in your browser, and you will see results in the output panel.</p>\n<h3>Printing with console.log</h3>\n<p>The basic output tool is <code>console.log()</code>. Put text in quotes, numbers without: <code>console.log(\"Hello\")</code> or <code>console.log(42)</code>. You can pass several values separated by commas, and they appear separated by spaces. Developers use the console constantly to inspect what a program is doing while building it.</p>\n<h3>Statements and semicolons</h3>\n<ul><li>Each instruction is a statement; ending with a semicolon <code>;</code> is the clear, safe habit.</li><li>Comments start with <code>//</code> and are ignored by the browser.</li><li>JavaScript is case-sensitive: <code>console.log</code> works, <code>Console.Log</code> does not.</li></ul>\n<h3>Reading errors</h3>\n<p>A missing quote or bracket produces an error naming the line. Treat that message as a clue, not a judgement. Fix the earliest error first, because one mistake can cause several confusing messages after it. Run your code often, in small steps, so when something breaks you know exactly which change caused it. That rhythm — write a little, run, observe — is how professionals work, and it will carry you through every lesson in this course.</p><h3>Experiment in small steps</h3><p>Change one message, run again, and confirm the output matches your expectation. Then deliberately break a quote and study the error message before fixing it. Small, frequent runs give immediate feedback and keep cause and effect obvious. Waiting until fifty lines exist before the first run makes every error harder to locate and every success harder to explain.</p>",
+          "code": "// My first JavaScript\nconsole.log(\"Hello, JavaScript!\");\nconsole.log(\"I am learning to code.\");\nconsole.log(\"2 + 3 =\", 2 + 3);",
+          "task": "Print your name, your favourite subject, and the result of 15 * 4, each with console.log on its own line.",
+          "quiz": [
+            {
+              "q": "Which line prints text in JavaScript?",
+              "options": [
+                "print(\"Hi\")",
+                "console.log(\"Hi\")",
+                "echo \"Hi\"",
+                "log.console(\"Hi\")"
+              ],
+              "answer": 1,
+              "why": "console.log() sends values to the console/output panel."
+            },
+            {
+              "q": "How does a single-line comment start?",
+              "options": [
+                "#",
+                "//",
+                "--",
+                "/* only"
+              ],
+              "answer": 1,
+              "why": "JavaScript single-line comments start with //."
+            },
+            {
+              "q": "Is JavaScript case-sensitive?",
+              "options": [
+                "No",
+                "Yes",
+                "Only for numbers",
+                "Only on Tuesdays"
+              ],
+              "answer": 1,
+              "why": "Names must match exactly, including capital letters."
+            }
+          ]
+        },
+        {
+          "slug": "js-variables",
+          "title": "Variables — let and const",
+          "minutes": 7,
+          "body": "<p>Variables store values under names so your program can reuse and update them. JavaScript gives you two modern keywords: <code>let</code> for values that may change, and <code>const</code> for values that should stay fixed.</p>\n<h3>Declaring variables</h3>\n<p>Write <code>let score = 10;</code> to create a changeable variable, or <code>const city = \"Dubai\";</code> for a constant. Prefer <code>const</code> by default and switch to <code>let</code> only when reassignment is truly needed; this prevents accidental changes and tells readers your intent. The older keyword <code>var</code> still exists in old code, but modern practice avoids it because its scoping rules surprise people.</p>\n<h3>Naming rules</h3>\n<ul><li>Use camelCase: <code>totalPrice</code>, <code>userName</code>, <code>isReady</code>.</li><li>Names cannot start with a digit or contain spaces.</li><li>Choose descriptive names; <code>data2</code> explains nothing.</li></ul>\n<h3>Updating values</h3>\n<p>Reassign with <code>score = 25;</code> — no keyword the second time. Shortcuts like <code>score += 5;</code> add to the current value, and <code>score++</code> adds exactly one. Trying to reassign a <code>const</code> throws an error, which is a feature: it catches mistakes early. Note that a const array or object can still have its contents changed; const fixes the binding, not the contents — a subtle point we will revisit with arrays. Clear naming plus const-by-default makes code noticeably easier to trust.</p><h3>Scope in brief</h3><p>Variables declared with let and const belong to the block where they are defined, such as inside curly braces. That containment prevents accidental interference between separate parts of a program. When a name seems undefined, check whether you are using it outside its block or before its declaration. Understanding scope early explains many errors that otherwise look arbitrary and frustrating.</p>",
+          "code": "const city = \"Dubai\";\nlet score = 10;\nscore += 5;\nscore++;\nconsole.log(city, \"score:\", score);",
+          "task": "Declare a const for your country and a let for your age. Print both, increase the age by 1, and print it again.",
+          "quiz": [
+            {
+              "q": "Which keyword is for values that will not be reassigned?",
+              "options": [
+                "let",
+                "const",
+                "var",
+                "static"
+              ],
+              "answer": 1,
+              "why": "const declares a binding that cannot be reassigned."
+            },
+            {
+              "q": "What is the usual naming style in JavaScript?",
+              "options": [
+                "snake_case",
+                "camelCase",
+                "ALLCAPS",
+                "kebab-case"
+              ],
+              "answer": 1,
+              "why": "JavaScript convention is camelCase for variables and functions."
+            },
+            {
+              "q": "After let n = 5; n++; what is n?",
+              "options": [
+                "5",
+                "6",
+                "4",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "n++ increases n by one."
+            }
+          ]
+        },
+        {
+          "slug": "js-numbers",
+          "title": "Numbers and maths",
+          "minutes": 7,
+          "body": "<p>JavaScript has one main number type covering whole numbers and decimals alike: <code>7</code> and <code>3.5</code> are both simply numbers. Arithmetic uses familiar symbols, with a few behaviours worth knowing precisely.</p>\n<h3>Operators</h3>\n<ul><li><code>+ - * /</code> add, subtract, multiply, divide.</li><li><code>%</code> gives the remainder: <code>10 % 3</code> is 1, perfect for even/odd checks.</li><li><code>**</code> raises to a power: <code>2 ** 3</code> is 8.</li><li>Brackets control order: <code>(2 + 3) * 4</code> is 20, while <code>2 + 3 * 4</code> is 14.</li></ul>\n<h3>Decimals and rounding</h3>\n<p>Decimal arithmetic can produce long tails — famously, <code>0.1 + 0.2</code> is <code>0.30000000000000004</code> because computers store fractions in binary. For display, <code>value.toFixed(2)</code> formats to two decimals, returning a string. <code>Math.round()</code> rounds to the nearest integer, <code>Math.floor()</code> rounds down, and <code>Math.random()</code> gives a value from 0 up to but not including 1, the basis of dice rolls and shuffling.</p>\n<h3>The plus trap</h3>\n<p>When one side of <code>+</code> is a string, JavaScript joins text instead of adding: <code>\"5\" + 3</code> is <code>\"53\"</code>. Values from form inputs are strings, so convert with <code>Number(value)</code> before maths. Predicting results before running them, especially around this trap, builds the careful habits that prevent real bugs in shops, calculators, and booking forms.</p><h3>Money needs care</h3><p>For prices, many systems store whole minor units, such as cents or paisa, as integers and format only for display. This avoids binary decimal surprises accumulating across a cart. Whether you adopt that approach or round carefully at the end, decide deliberately and test totals against hand calculations. Financial code earns trust through boring, predictable arithmetic.</p>",
+          "code": "const price = 199.99;\nconst quantity = 3;\nconst total = price * quantity;\nconsole.log(\"Total:\", total.toFixed(2));\nconsole.log(\"10 % 3 =\", 10 % 3);\nconsole.log(\"Math.round(4.6) =\", Math.round(4.6));\nconsole.log(\"String trap:\", \"5\" + 3, \"vs\", Number(\"5\") + 3);",
+          "task": "Calculate the cost of 6 items at 145 each, print the total with toFixed(2), and print whether 27 is odd using the % operator.",
+          "quiz": [
+            {
+              "q": "What is \"5\" + 3 in JavaScript?",
+              "options": [
+                "8",
+                "\"53\"",
+                "An error",
+                "5"
+              ],
+              "answer": 1,
+              "why": "With a string on one side, + joins text instead of adding."
+            },
+            {
+              "q": "What does 10 % 3 give?",
+              "options": [
+                "3",
+                "1",
+                "0",
+                "3.33"
+              ],
+              "answer": 1,
+              "why": "% returns the remainder after division."
+            },
+            {
+              "q": "What does (4.567).toFixed(2) return?",
+              "options": [
+                "4.57 as a number",
+                "\"4.57\" as a string",
+                "4.56",
+                "5"
+              ],
+              "answer": 1,
+              "why": "toFixed formats to the given decimals and returns a string."
+            }
+          ]
+        },
+        {
+          "slug": "js-strings",
+          "title": "Strings and template literals",
+          "minutes": 8,
+          "body": "<p>Strings hold text: names, messages, labels, and whole paragraphs. You can write them with single quotes, double quotes, or backticks. Backticks unlock template literals, the modern way to build messages.</p>\n<h3>Template literals</h3>\n<p>Inside backticks, <code>${name}</code> inserts a value directly: <code>`Hello, ${name}!`</code>. Any expression works inside the braces, even calculations like <code>${price * qty}</code>. Template literals can also span multiple lines without special symbols, which keeps long messages readable.</p>\n<h3>Useful properties and methods</h3>\n<ul><li><code>text.length</code> counts characters.</li><li><code>text.toUpperCase()</code> and <code>toLowerCase()</code> change case.</li><li><code>text.trim()</code> removes surrounding spaces from user input.</li><li><code>text.includes(\"cat\")</code> tests whether a part appears.</li><li><code>text.slice(0, 3)</code> extracts a section; the end index is excluded.</li><li><code>text.replace(\"old\", \"new\")</code> swaps the first match.</li></ul>\n<h3>Indexing</h3>\n<p>Characters are numbered from 0, so <code>word[0]</code> is the first letter. Strings are immutable: methods return new strings rather than changing the original, so store the result if you need it. Combining trim, case changes, and includes lets you clean and check real user input — for example, normalising an email address before comparing it. Small text tools like these sit inside almost every web form you have ever used.</p><h3>Normalise before comparing</h3><p>When checking user text, trim it and convert case before comparison so that ' Yes ', 'yes', and 'YES' can match intentionally. Keep the original for display. Decide which differences matter for your purpose: passwords are case-sensitive, but search terms usually are not. Thoughtful normalisation makes interfaces feel forgiving without becoming careless about meaning.</p><p>Try each method on the same sample sentence and predict the output first; prediction turns passive reading into active learning and exposes misunderstandings immediately.</p>",
+          "code": "const name = \"  Yusuf  \";\nconst clean = name.trim();\nconsole.log(`Hello, ${clean}!`);\nconsole.log(\"Length:\", clean.length);\nconsole.log(clean.toUpperCase());\nconsole.log(\"Starts with Y?\", clean.startsWith(\"Y\"));\nconsole.log(`2 + 3 = ${2 + 3}`);",
+          "task": "Store a sentence in a variable. Print it with a template literal, print its length, check if it includes the word 'code', and print it in lowercase.",
+          "quiz": [
+            {
+              "q": "Which quotes create a template literal?",
+              "options": [
+                "Single quotes",
+                "Double quotes",
+                "Backticks",
+                "Brackets"
+              ],
+              "answer": 2,
+              "why": "Template literals use backticks and ${} for inserted values."
+            },
+            {
+              "q": "What does \" hello \".trim() return?",
+              "options": [
+                "\"hello\"",
+                "\" hello\"",
+                "\"hello \"",
+                "An error"
+              ],
+              "answer": 0,
+              "why": "trim removes whitespace from both ends."
+            },
+            {
+              "q": "For word = \"Code\", what is word[0]?",
+              "options": [
+                "C",
+                "o",
+                "e",
+                "Code"
+              ],
+              "answer": 0,
+              "why": "Indexing starts at 0, so index 0 is the first character."
+            }
+          ]
+        },
+        {
+          "slug": "js-arrays",
+          "title": "Arrays — lists of values",
+          "minutes": 8,
+          "body": "<p>An array stores an ordered list of values in square brackets: <code>const fruits = [\"apple\", \"banana\", \"mango\"];</code>. Arrays power shopping carts, search results, photo galleries, and playlists — anywhere a page shows a collection.</p>\n<h3>Accessing and changing</h3>\n<p>Items are numbered from 0, so <code>fruits[0]</code> is the first and <code>fruits[fruits.length - 1]</code> is the last. Assign to an index to replace an item. Reading beyond the end gives <code>undefined</code> rather than an error, so check length when indexes come from calculations.</p>\n<h3>Everyday methods</h3>\n<ul><li><code>push(item)</code> adds to the end; <code>pop()</code> removes and returns the last item.</li><li><code>includes(item)</code> tests membership.</li><li><code>indexOf(item)</code> finds a position, or -1 if absent.</li><li><code>join(\", \")</code> turns the array into one string.</li><li><code>sort()</code> orders items; numbers need a comparison function to sort numerically.</li></ul>\n<h3>Transforming arrays</h3>\n<p>Modern JavaScript favours methods that produce new arrays: <code>map</code> transforms each item, <code>filter</code> keeps items passing a test, and <code>reduce</code> combines items into one value such as a total. These read like descriptions of intent — “double every price”, “keep only passing scores” — and avoid manual index bookkeeping. You will meet the arrow-function syntax they use in the functions lesson; for now, notice how much clearer intent-first code is than counting positions by hand.</p><h3>Avoid mutating surprises</h3><p>Some methods change the original array, such as push and sort, while map and filter return new arrays. Knowing which is which prevents bugs where data changes unexpectedly elsewhere. When in doubt, copy first with the spread syntax, [...items], and modify the copy. Preserving originals makes undo, comparison, and debugging much easier.</p>",
+          "code": "const fruits = [\"apple\", \"banana\", \"mango\"];\nfruits.push(\"orange\");\nconsole.log(fruits);\nconsole.log(\"First:\", fruits[0]);\nconsole.log(\"Count:\", fruits.length);\nconsole.log(fruits.join(\" | \"));\nconst prices = [120, 85, 200];\nconst doubled = prices.map(p => p * 2);\nconsole.log(\"Doubled:\", doubled);",
+          "task": "Create an array of five scores. Print the highest using Math.max(...scores), add a sixth score with push, and print the joined list.",
+          "quiz": [
+            {
+              "q": "What does push do?",
+              "options": [
+                "Removes the last item",
+                "Adds an item to the end",
+                "Sorts the array",
+                "Counts items"
+              ],
+              "answer": 1,
+              "why": "push appends an item as the new last element."
+            },
+            {
+              "q": "What does reading past the end of an array give?",
+              "options": [
+                "An error",
+                "undefined",
+                "null",
+                "0"
+              ],
+              "answer": 1,
+              "why": "Out-of-range access returns undefined in JavaScript."
+            },
+            {
+              "q": "Which method transforms each item into a new array?",
+              "options": [
+                "filter",
+                "map",
+                "pop",
+                "join"
+              ],
+              "answer": 1,
+              "why": "map applies a function to every item and collects the results."
+            }
+          ]
+        },
+        {
+          "slug": "js-objects",
+          "title": "Objects — labelled data",
+          "minutes": 8,
+          "body": "<p>An object groups related facts under labels: <code>const student = { name: \"Maryam\", age: 16, city: \"Riyadh\" };</code>. Where an array answers “what is third?”, an object answers “what is the name?” — exactly how real records are described.</p>\n<h3>Reading and updating</h3>\n<p>Use dot notation for known keys: <code>student.name</code>. Use bracket notation when the key is stored in a variable: <code>student[key]</code>. Assign to add or update a property: <code>student.course = \"JavaScript\";</code>. Reading a missing property gives <code>undefined</code>, so check before using values that might be absent.</p>\n<h3>Objects in the real world</h3>\n<ul><li>A product: name, price, stock.</li><li>A user: name, email, role.</li><li>Settings: theme, language, notifications.</li></ul>\n<p>Arrays of objects model tables: a list of products, orders, or students. This shape is also JSON, the format web services use to send data, so object fluency is essential for working with APIs later. Objects can even hold functions as properties, called methods — <code>console.log</code> itself is a method on the console object. Choosing between array and object is a design decision: order and duplicates suggest an array; named facts about one thing suggest an object. Most real programs combine both, nesting objects inside arrays and arrays inside objects to mirror the structure of the problem.</p><h3>Destructuring shorthand</h3><p>Modern JavaScript can unpack properties in one line: const { name, age } = student; creates two variables from the object. This is convenient when a function receives a record and needs several fields. Use it when it improves readability, not as a puzzle. Clear code that a teammate can follow beats clever code that only its author understands.</p>",
+          "code": "const student = { name: \"Maryam\", age: 16, city: \"Riyadh\" };\nstudent.course = \"JavaScript\";\nconsole.log(student.name, \"is\", student.age);\nconsole.log(student);\nconst key = \"city\";\nconsole.log(\"City via bracket:\", student[key]);",
+          "task": "Create an object for a book with title, author, and pages. Add a rating property, update the pages, and print a sentence using dot notation.",
+          "quiz": [
+            {
+              "q": "How do you read the name property?",
+              "options": [
+                "student(name)",
+                "student.name",
+                "student->name",
+                "name.student"
+              ],
+              "answer": 1,
+              "why": "Dot notation accesses a property by its key name."
+            },
+            {
+              "q": "What does reading a missing property return?",
+              "options": [
+                "An error",
+                "undefined",
+                "null always",
+                "0"
+              ],
+              "answer": 1,
+              "why": "Missing properties evaluate to undefined."
+            },
+            {
+              "q": "When is bracket notation needed?",
+              "options": [
+                "Never",
+                "When the key is in a variable",
+                "For numbers only",
+                "For long names"
+              ],
+              "answer": 1,
+              "why": "Bracket notation lets the key come from a variable or expression."
+            }
+          ]
+        },
+        {
+          "slug": "js-conditionals",
+          "title": "Conditionals — decisions in code",
+          "minutes": 8,
+          "body": "<p>Conditionals let a program choose different actions based on data: show a discount, block an empty form, or award a grade. JavaScript uses <code>if</code>, <code>else if</code>, and <code>else</code>, with the condition in parentheses and the block in curly braces.</p>\n<h3>Comparisons that behave</h3>\n<ul><li>Use <code>===</code> for equality; it checks value and type, so <code>\"5\" === 5</code> is false.</li><li><code>!==</code> means not equal, with the same strictness.</li><li><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> compare sizes; mind the boundary.</li><li>Combine tests with <code>&amp;&amp;</code> (and), <code>||</code> (or), and <code>!</code> (not).</li></ul>\n<p>The loose operator <code>==</code> converts types before comparing, producing surprises like <code>\"\" == 0</code> being true. Professional style guides therefore require <code>===</code> almost everywhere. When you read old code with <code>==</code>, slow down and check what conversions might occur.</p>\n<h3>Truthiness</h3>\n<p>Conditions do not need explicit true/false. Values like <code>0</code>, <code>\"\"</code>, <code>null</code>, and <code>undefined</code> are falsy; most other values are truthy, including the string <code>\"false\"</code>. This makes <code>if (name)</code> a handy check for a non-empty name, but it can hide bugs when 0 is a legitimate value. Order matters too: test the strictest condition first, or broader branches will swallow cases meant for later ones. Testing boundary values — just below, exactly at, and just above each threshold — proves your branches behave as intended.</p><h3>Simplify tangled conditions</h3><p>If a condition grows long, store parts in well-named booleans first, such as const isMember and const hasCoupon. The final if then reads like a sentence. This also makes logging easy when behaviour surprises you. Naming intermediate truths is a small investment that pays back every time the rule changes or a colleague reviews the code.</p>",
+          "code": "const score = 82;\nif (score >= 90) {\n  console.log(\"Grade: A\");\n} else if (score >= 75) {\n  console.log(\"Grade: B\");\n} else if (score >= 60) {\n  console.log(\"Grade: C\");\n} else {\n  console.log(\"Keep practising\");\n}\nconsole.log(\"Strict check:\", \"5\" === 5);",
+          "task": "Write a delivery checker: orders of 2000 or more get free delivery, orders from 1000 get delivery for 150, smaller orders pay 300. Test three amounts.",
+          "quiz": [
+            {
+              "q": "Why prefer === over ==?",
+              "options": [
+                "It is faster to type",
+                "It avoids surprise type conversion",
+                "== is removed",
+                "=== prints results"
+              ],
+              "answer": 1,
+              "why": "Strict equality compares value and type without converting."
+            },
+            {
+              "q": "Which value is falsy?",
+              "options": [
+                "\"false\"",
+                "0",
+                "[]",
+                "\"0\""
+              ],
+              "answer": 1,
+              "why": "0 is falsy; non-empty strings and arrays are truthy."
+            },
+            {
+              "q": "What does && mean?",
+              "options": [
+                "Or",
+                "And — both sides must be true",
+                "Not",
+                "Add"
+              ],
+              "answer": 1,
+              "why": "&& requires both conditions to be true."
+            }
+          ]
+        },
+        {
+          "slug": "js-loops",
+          "title": "Loops — for, while, and for...of",
+          "minutes": 8,
+          "body": "<p>Loops repeat work without copying lines. JavaScript offers several forms, and choosing the clearest one for the job is part of writing readable code.</p>\n<h3>The classic for loop</h3>\n<p><code>for (let i = 0; i &lt; 5; i++)</code> has three parts: start, condition, and step. It runs while the condition holds, so <code>i</code> takes 0 to 4. This form suits counting and index-based work, but the bookkeeping is easy to get wrong by one.</p>\n<h3>for...of for collections</h3>\n<p>When you simply need each item, <code>for (const fruit of fruits)</code> hands you items directly with no index to manage. This is the modern default for arrays and strings. Reach for the classic loop only when you truly need positions or a custom step.</p>\n<h3>while loops</h3>\n<ul><li>Use <code>while (condition)</code> when repetitions depend on changing state.</li><li>Ensure something moves toward ending, or the loop runs forever and freezes the page.</li><li><code>break</code> exits early; <code>continue</code> skips one pass.</li></ul>\n<p>Accumulating a total follows the same pattern as other languages: start at zero before the loop, add inside, use after. When a loop misbehaves, log the loop variable each pass and compare the sequence with what you expected. Off-by-one errors and forgotten increments cause most loop bugs, and both become obvious the moment you watch the actual values instead of guessing.</p><h3>Prefer clarity over cleverness</h3><p>A loop that a reader understands at a glance is better than a compressed one-liner requiring mental gymnastics. Choose for...of for items, a classic for when indexes matter, and while when the end depends on state. Add a brief comment only when the reason for looping is not obvious. Readable loops are easier to test and safer to modify.</p>",
+          "code": "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total += i;\n  console.log(i, \"running total:\", total);\n}\nconsole.log(\"Final:\", total);\n\nconst fruits = [\"apple\", \"mango\", \"orange\"];\nfor (const fruit of fruits) {\n  console.log(\"-\", fruit);\n}",
+          "task": "Use a for loop to print the 6 times table up to 6 x 10. Then loop over an array of three cities with for...of and print each in uppercase.",
+          "quiz": [
+            {
+              "q": "In for (let i = 0; i < 3; i++), what values does i take?",
+              "options": [
+                "1, 2, 3",
+                "0, 1, 2",
+                "0, 1, 2, 3",
+                "3 only"
+              ],
+              "answer": 1,
+              "why": "It starts at 0 and stops before reaching 3."
+            },
+            {
+              "q": "Which loop gives items directly without an index?",
+              "options": [
+                "for...of",
+                "while",
+                "do...while",
+                "for with i"
+              ],
+              "answer": 0,
+              "why": "for...of iterates over the values of a collection."
+            },
+            {
+              "q": "What does break do?",
+              "options": [
+                "Skips one pass",
+                "Exits the loop immediately",
+                "Restarts the loop",
+                "Pauses the page"
+              ],
+              "answer": 1,
+              "why": "break leaves the loop at once."
+            }
+          ]
+        },
+        {
+          "slug": "js-functions",
+          "title": "Functions and arrow functions",
+          "minutes": 9,
+          "body": "<p>Functions package work under a name so it can be reused and tested in isolation. You have used built-ins like <code>console.log</code>; writing your own is how programs gain structure.</p>\n<h3>Declarations and return</h3>\n<p>Declare with <code>function greet(name) { return \"Hello, \" + name; }</code>. Parameters receive the arguments you pass when calling. <code>return</code> sends a value back and ends the function; without it, the function returns <code>undefined</code>. Returning beats printing for reusable code, because callers can store, compare, or transform the result.</p>\n<h3>Arrow functions</h3>\n<p>Modern JavaScript often writes functions as arrows: <code>const double = n =&gt; n * 2;</code>. With one parameter the parentheses are optional, and a single expression is returned automatically. Arrows shine as arguments to array methods: <code>prices.map(p =&gt; p * 2)</code> reads as “for each price, double it”. For multi-line bodies, use braces and an explicit return.</p>\n<ul><li>Default parameters: <code>function greet(name = \"friend\")</code>.</li><li>Variables declared inside a function are local to it.</li><li>Name functions with verbs: <code>calculateTotal</code>, <code>isEven</code>.</li><li>Keep each function focused on one job.</li></ul>\n<p>Small functions with clear names turn a wall of code into a story a reader can follow. When something breaks, you can test each function alone with known inputs, which is far faster than debugging one giant script. This habit is the foundation of every larger program you will write.</p><h3>Pure functions where possible</h3><p>A pure function returns the same result for the same inputs and changes nothing outside itself. Such functions are easy to test and reuse. Not every function can be pure — printing and updating pages are side effects — but separating calculation from display keeps the logic verifiable. Aim for a pure core with a thin layer that presents results.</p>",
+          "code": "function greet(name) {\n  return `Hello, ${name}!`;\n}\nconst double = n => n * 2;\nconst isEven = n => n % 2 === 0;\n\nconsole.log(greet(\"Bilal\"));\nconsole.log(\"Double 21:\", double(21));\nconsole.log(\"Is 10 even?\", isEven(10));\nconsole.log([1, 2, 3].map(double));",
+          "task": "Write an arrow function square that returns n * n, and a function area(width, height). Print square(9) and area(5, 8).",
+          "quiz": [
+            {
+              "q": "What does a function without return give back?",
+              "options": [
+                "0",
+                "undefined",
+                "null",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "Functions return undefined unless a return statement provides a value."
+            },
+            {
+              "q": "In const double = n => n * 2, what is returned?",
+              "options": [
+                "Nothing",
+                "n * 2 automatically",
+                "n",
+                "2"
+              ],
+              "answer": 1,
+              "why": "A single expression after the arrow is returned implicitly."
+            },
+            {
+              "q": "Why return instead of only printing?",
+              "options": [
+                "Printing is banned",
+                "Callers can reuse the value",
+                "Return is faster to type",
+                "No difference"
+              ],
+              "answer": 1,
+              "why": "Returned values can be stored and used in further work."
+            }
+          ]
+        },
+        {
+          "slug": "js-dom-basics",
+          "title": "DOM basics — changing the page",
+          "minutes": 9,
+          "body": "<p>The DOM, or Document Object Model, is the browser's live map of your page. Every heading, paragraph, and button becomes an object JavaScript can find, read, and change. This is how pages update without reloading.</p>\n<h3>Finding elements</h3>\n<ul><li><code>document.querySelector(\"#title\")</code> finds the first element matching a CSS selector.</li><li><code>document.querySelectorAll(\".item\")</code> finds all matches as a list you can loop over.</li><li>Selectors use the same syntax as CSS: <code>#</code> for id, <code>.</code> for class, plain names for tags.</li></ul>\n<h3>Reading and changing content</h3>\n<p><code>element.textContent</code> reads or sets plain text safely. Prefer it over <code>innerHTML</code> for user-provided text, because innerHTML interprets markup and can let injected code run — a real security issue called cross-site scripting. Use innerHTML only with markup you fully control. Styles change through <code>element.style.color = \"teal\"</code>, and classes through <code>element.classList.add(\"active\")</code>, which keeps styling in CSS where it belongs.</p>\n<h3>Creating elements</h3>\n<p><code>document.createElement(\"li\")</code> builds a new element; set its text, then attach it with <code>parent.appendChild(item)</code>. In the CodeMint console there is no visible page, so the starter code simulates element objects to show the pattern safely. In a real page, the same steps update what the visitor sees instantly. Keep DOM changes purposeful: every update should answer a user action or present new information clearly.</p><h3>Cache your lookups</h3><p>Searching the document repeatedly for the same element wastes effort and clutters code. Find each element once, store it in a const, and reuse the reference. Also check that the element exists before changing it, especially when scripts may run on pages lacking that component. Defensive, cached references make interface code sturdier and easier to read.</p>",
+          "code": "// Simulating DOM objects in the console\nconst heading = { textContent: \"Old title\", style: {} };\nheading.textContent = \"Welcome to CodeMint\";\nheading.style.color = \"teal\";\nconsole.log(heading.textContent, heading.style.color);\n\n// In a real page you would write:\n// const el = document.querySelector(\"#title\");\n// el.textContent = \"Welcome to CodeMint\";\nconsole.log(\"DOM pattern ready\");",
+          "task": "Simulate a paragraph object with textContent 'Loading...'. Change its text to 'Ready', set style.fontWeight to 'bold', and log both values.",
+          "quiz": [
+            {
+              "q": "What does document.querySelector(\"#title\") find?",
+              "options": [
+                "All elements",
+                "The first element with id title",
+                "A CSS file",
+                "The page title tag only"
+              ],
+              "answer": 1,
+              "why": "querySelector returns the first match for the CSS selector."
+            },
+            {
+              "q": "Why prefer textContent for user text?",
+              "options": [
+                "It is shorter",
+                "It cannot inject markup or scripts",
+                "It adds styling",
+                "innerHTML is removed"
+              ],
+              "answer": 1,
+              "why": "textContent treats input as plain text, preventing script injection."
+            },
+            {
+              "q": "How do you add a class to an element?",
+              "options": [
+                "element.class = \"x\"",
+                "element.classList.add(\"x\")",
+                "element.addClass(\"x\")",
+                "class(element, \"x\")"
+              ],
+              "answer": 1,
+              "why": "classList.add adds a class while keeping existing ones."
+            }
+          ]
+        },
+        {
+          "slug": "js-events",
+          "title": "Events — responding to users",
+          "minutes": 9,
+          "body": "<p>Events are how pages listen: clicks, key presses, form submissions, and mouse movements. JavaScript registers a handler function, and the browser calls it when the event happens. This turns static pages into applications.</p>\n<h3>addEventListener</h3>\n<p>The pattern is <code>button.addEventListener(\"click\", handler)</code>, where handler is a function. You can pass a named function or an arrow function written inline. The handler receives an event object describing what happened: which element was targeted, which key was pressed, and more.</p>\n<h3>Common events</h3>\n<ul><li><code>click</code> for buttons and links.</li><li><code>input</code> fires as the user types — ideal for live search and counters.</li><li><code>submit</code> for forms; call <code>event.preventDefault()</code> to stop the page reloading so you can validate first.</li><li><code>keydown</code> for keyboard shortcuts and games.</li></ul>\n<h3>Designing good interactions</h3>\n<p>Every action deserves visible feedback: a changed label, a count, a message. Validate input kindly, explaining what to fix rather than silently failing. Remember that not everyone uses a mouse — buttons should work with keyboards, and clickable divs are a common accessibility mistake. In the console starter, a small simulated button shows the registration pattern; on a real page the identical code attaches to an actual element. Thinking in events — “when this happens, do that” — is the core mental model of front-end development.</p><h3>Debounce rapid events</h3><p>Typing and scrolling can fire events many times per second. For expensive work such as searching, wait for a short pause before acting; this is called debouncing. It keeps interfaces responsive and avoids flooding servers with half-finished queries. Even without implementing it today, recognising event frequency helps you design interactions that feel smooth rather than frantic.</p>",
+          "code": "// Simulated button showing the event pattern\nconst button = {\n  label: \"Click me\",\n  handlers: {},\n  addEventListener(type, fn) { this.handlers[type] = fn; },\n  click() { this.handlers.click({ target: this }); }\n};\nlet clicks = 0;\nbutton.addEventListener(\"click\", () => {\n  clicks++;\n  console.log(\"Clicked\", clicks, \"time(s)\");\n});\nbutton.click();\nbutton.click();",
+          "task": "Extend the simulation: after three clicks print 'Goal reached!'. Call click() enough times to trigger the message exactly once.",
+          "quiz": [
+            {
+              "q": "What does addEventListener do?",
+              "options": [
+                "Runs code immediately",
+                "Registers a function to run when an event occurs",
+                "Creates a button",
+                "Styles an element"
+              ],
+              "answer": 1,
+              "why": "It tells the browser which function to call for that event."
+            },
+            {
+              "q": "Why call event.preventDefault() on form submit?",
+              "options": [
+                "To clear the form",
+                "To stop page reload so you can validate",
+                "To submit twice",
+                "It is required syntax"
+              ],
+              "answer": 1,
+              "why": "Preventing the default stops navigation, letting your code handle the data."
+            },
+            {
+              "q": "Which event fires as the user types?",
+              "options": [
+                "click",
+                "input",
+                "submit",
+                "load"
+              ],
+              "answer": 1,
+              "why": "The input event fires on every change to a field's value."
+            }
+          ]
+        },
+        {
+          "slug": "js-mini-project",
+          "title": "Mini project — to-do list logic",
+          "minutes": 10,
+          "body": "<p>This project combines arrays, objects, functions, loops, and conditionals into the logic behind a to-do app. The interface comes later; first, the data engine must be correct, because every screen depends on it.</p>\n<h3>Designing the data</h3>\n<p>Each task is an object with an id, a title, and a done flag. All tasks live in one array. Ids let you target a specific task even when titles repeat. A counter variable supplies fresh ids so they never collide.</p>\n<h3>The operations</h3>\n<ul><li><code>addTask(title)</code> pushes a new task object.</li><li><code>toggleTask(id)</code> flips the done flag for the matching task.</li><li><code>listTasks()</code> prints each task with a clear marker.</li><li><code>remaining()</code> counts unfinished tasks using filter.</li></ul>\n<p>Notice how each function does one job and the data stays in one place. That separation — state in one array, behaviour in small functions — is the seed of how large applications are organised. When you later connect this logic to real buttons and lists in the DOM, the engine barely changes; only the display layer is added.</p>\n<h3>Extending honestly</h3>\n<p>Good extensions include removing completed tasks, editing a title, or saving to localStorage so tasks survive a reload. Add one feature at a time and re-test the basics after each change. A small app you fully understand, extended step by step, teaches more than a large template you cannot explain. That understanding is what employers and clients actually value.</p><h3>Separate logic from display</h3><p>Notice that listTasks only reads state, while addTask and toggleTask change it. Keeping mutation and presentation apart means you can later render tasks as HTML without rewriting the rules. This separation is a foundational architecture idea: one source of truth for data, small functions to change it, and views that merely reflect current state.</p>",
+          "code": "let nextId = 1;\nconst tasks = [];\n\nfunction addTask(title) {\n  tasks.push({ id: nextId++, title: title, done: false });\n}\nfunction toggleTask(id) {\n  const task = tasks.find(t => t.id === id);\n  if (task) task.done = !task.done;\n}\nfunction listTasks() {\n  for (const t of tasks) {\n    console.log(`${t.done ? \"[x]\" : \"[ ]\"} ${t.title}`);\n  }\n}\n\naddTask(\"Learn variables\");\naddTask(\"Build a project\");\naddTask(\"Review notes\");\ntoggleTask(1);\nlistTasks();\nconsole.log(\"Remaining:\", tasks.filter(t => !t.done).length);",
+          "task": "Add a removeDone function that keeps only unfinished tasks, call it, and list the tasks again. Hint: reassign using filter, so declare tasks with let.",
+          "quiz": [
+            {
+              "q": "Why give each task an id?",
+              "options": [
+                "For decoration",
+                "To target one task reliably even with duplicate titles",
+                "Ids sort the list",
+                "Arrays require ids"
+              ],
+              "answer": 1,
+              "why": "A unique id identifies a task unambiguously."
+            },
+            {
+              "q": "What does tasks.filter(t => !t.done) return?",
+              "options": [
+                "All tasks",
+                "Only unfinished tasks",
+                "A count",
+                "Nothing"
+              ],
+              "answer": 1,
+              "why": "filter keeps items where the test is true — here, not done."
+            },
+            {
+              "q": "What does toggleTask do to the done flag?",
+              "options": [
+                "Deletes it",
+                "Flips true to false or false to true",
+                "Sets it to a string",
+                "Counts it"
+              ],
+              "answer": 1,
+              "why": "The ! operator inverts the boolean value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html-css",
+      "title": "HTML & CSS",
+      "tagline": "Build real web pages — semantic structure, forms, colour, Flexbox layout, and responsive design that respects every phone.",
+      "color": "#E34F26",
+      "lessons": [
+        {
+          "slug": "html-structure",
+          "title": "HTML structure — your first page",
+          "minutes": 7,
+          "body": "<p>HTML is the language that structures web pages. It does not style or animate; it labels content so browsers, search engines, and screen readers understand what each part is. Every website you visit begins with HTML.</p>\n<h3>The skeleton of a page</h3>\n<p>A page starts with <code>&lt;!DOCTYPE html&gt;</code>, then an <code>&lt;html&gt;</code> element containing a <code>&lt;head&gt;</code> for information about the page and a <code>&lt;body&gt;</code> for visible content. The head holds the <code>&lt;title&gt;</code> shown in the browser tab and a charset declaration so text in every language displays correctly. The body holds everything the visitor sees.</p>\n<h3>Elements and tags</h3>\n<ul><li>Most elements have an opening tag and a closing tag: <code>&lt;p&gt;Text&lt;/p&gt;</code>.</li><li>Headings run from <code>&lt;h1&gt;</code> (most important, one per page) down to <code>&lt;h6&gt;</code>.</li><li>Attributes add information inside the opening tag, like <code>lang=\"en\"</code>.</li><li>Nest elements properly: close inner tags before outer ones.</li></ul>\n<h3>Semantic landmarks</h3>\n<p>Modern HTML offers meaningful containers: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>. Using them instead of generic boxes helps assistive technology navigate and helps search engines understand your page. Structure first, decoration later: a page that reads well as plain HTML is a strong foundation for any design. Run the starter snippet and then change the heading and paragraph to describe your own page idea.</p><h3>Validate your markup</h3><p>Browsers forgive many HTML mistakes by guessing your intent, which can hide structural problems. Running a page through an HTML validator reveals unclosed tags and invalid nesting before they cause layout surprises. Treat validation like proofreading: quick, routine, and much cheaper than debugging a page whose structure differs from what you believed you wrote.</p>",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <header><h1>Welcome</h1></header>\n  <main>\n    <p>This is my first web page.</p>\n    <h2>About me</h2>\n    <p>I am learning HTML with CodeMint.</p>\n  </main>\n  <footer><p>Made with care.</p></footer>\n</body>\n</html>",
+          "task": "Build a page about your city: one h1, two h2 sections with paragraphs, and a footer with your name.",
+          "quiz": [
+            {
+              "q": "Where does visible content go?",
+              "options": [
+                "In the head",
+                "In the body",
+                "In the title",
+                "After </html>"
+              ],
+              "answer": 1,
+              "why": "The body contains everything the visitor sees."
+            },
+            {
+              "q": "How many h1 headings should a page normally have?",
+              "options": [
+                "As many as possible",
+                "One main heading",
+                "None",
+                "Exactly six"
+              ],
+              "answer": 1,
+              "why": "One h1 states the page's main topic clearly."
+            },
+            {
+              "q": "What is the purpose of semantic tags like main and footer?",
+              "options": [
+                "Decoration",
+                "Meaning that helps browsers and screen readers",
+                "Faster loading only",
+                "They replace CSS"
+              ],
+              "answer": 1,
+              "why": "Semantic elements describe the role of each region."
+            }
+          ]
+        },
+        {
+          "slug": "text-and-links",
+          "title": "Text, emphasis, and links",
+          "minutes": 7,
+          "body": "<p>Most of the web is text, so marking it up well matters. Paragraphs, headings, emphasis, and links carry meaning that styling alone cannot.</p>\n<h3>Paragraphs and emphasis</h3>\n<p>Wrap each paragraph in <code>&lt;p&gt;</code>. Use <code>&lt;strong&gt;</code> for important text and <code>&lt;em&gt;</code> for emphasis; browsers render them bold and italic by default, but their real value is meaning for screen readers. Avoid using headings just to make text big, and avoid empty paragraphs for spacing — CSS handles presentation.</p>\n<h3>Links connect the web</h3>\n<ul><li><code>&lt;a href=\"https://example.com\"&gt;Visit&lt;/a&gt;</code> links to another site.</li><li>Relative links like <code>href=\"about.html\"</code> point within your own site.</li><li><code>href=\"#section\"</code> jumps to an element with that id on the same page.</li><li>Write descriptive link text; “click here” tells nobody where they are going.</li></ul>\n<h3>Opening links responsibly</h3>\n<p>Adding <code>target=\"_blank\"</code> opens a new tab; pair it with <code>rel=\"noopener\"</code> for security. Use new tabs sparingly, since they can disorient visitors, especially on phones. A <code>&lt;blockquote&gt;</code> marks quoted material, and <code>&lt;code&gt;</code> marks code fragments. Honest, descriptive text and links build trust: readers should always know what they are reading and where a link leads before they tap it. That clarity is good design and good manners at once.</p><h3>Write for scanners</h3><p>Visitors skim before they read. Short paragraphs, meaningful headings, and descriptive links let them find the relevant part quickly. Put the important information early in each section rather than burying it after background. Clear writing is part of web craft: structure cannot rescue confusing text, and elegant styling cannot fix a page that says nothing plainly.</p><p>Before publishing, read every link aloud out of context; if its destination is unclear without surrounding sentences, rewrite the link text until it stands alone.</p>",
+          "code": "<h1>Learning Resources</h1>\n<p>Practice <strong>every day</strong>, even for\n<em>fifteen minutes</em>.</p>\n<p>Read the\n<a href=\"https://developer.mozilla.org\">MDN Web Docs</a>\nfor reliable references.</p>\n<p><a href=\"#tips\">Jump to tips</a></p>\n<h2 id=\"tips\">Tips</h2>\n<blockquote>Small steps, done daily, build real skill.</blockquote>",
+          "task": "Write two paragraphs about a hobby, emphasise one important phrase with strong, and add a descriptive link to a site you trust.",
+          "quiz": [
+            {
+              "q": "Which element marks important text?",
+              "options": [
+                "<b> only",
+                "<strong>",
+                "<big>",
+                "<mark> always"
+              ],
+              "answer": 1,
+              "why": "strong conveys importance, not just bold appearance."
+            },
+            {
+              "q": "What makes good link text?",
+              "options": [
+                "Click here",
+                "A description of the destination",
+                "The full URL always",
+                "Here"
+              ],
+              "answer": 1,
+              "why": "Descriptive text tells readers and screen readers where the link goes."
+            },
+            {
+              "q": "What does href=\"#tips\" do?",
+              "options": [
+                "Opens a new site",
+                "Jumps to the element with id tips",
+                "Downloads a file",
+                "Nothing"
+              ],
+              "answer": 1,
+              "why": "Fragment links scroll to the matching id on the same page."
+            }
+          ]
+        },
+        {
+          "slug": "images-and-lists",
+          "title": "Images and lists",
+          "minutes": 7,
+          "body": "<p>Images and lists organise information visually. Used well, they make pages clearer; used carelessly, they slow pages down and exclude visitors who cannot see images.</p>\n<h3>Images with alt text</h3>\n<p>The image element is self-contained: <code>&lt;img src=\"cat.jpg\" alt=\"A cat sleeping in sunlight\"&gt;</code>. The <code>alt</code> attribute describes the image for screen readers and appears if the image fails to load. Write alt text that conveys the image's purpose, not “image of”. Purely decorative images get empty alt, <code>alt=\"\"</code>, so assistive technology skips them. Set width and height attributes when you know them; reserving space prevents the page jumping as images load.</p>\n<h3>Two kinds of lists</h3>\n<ul><li><code>&lt;ul&gt;</code> is an unordered list with bullets, for items where order does not matter.</li><li><code>&lt;ol&gt;</code> is an ordered list with numbers, for steps and rankings.</li><li>Each item is an <code>&lt;li&gt;</code> inside the list.</li><li>Lists can nest: a list item may contain another whole list.</li></ul>\n<h3>Figures and captions</h3>\n<p>Wrap an image with its caption in <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> so the relationship is explicit. Choose image files sensibly: photographs suit JPEG or WebP, logos and diagrams suit SVG or PNG, and every image should be no larger than its display size. Respecting bandwidth respects your visitors, many of whom browse on modest phones and metered data. Clear alt text, honest captions, and right-sized files are marks of professional work.</p><h3>Performance is kindness</h3><p>Large images are the most common cause of slow pages. Resize images to their display dimensions, compress them sensibly, and use modern formats where supported. A page that loads quickly on a modest phone with limited data respects the visitor's time and money. Visual richness should never come at the cost of basic accessibility.</p>",
+          "code": "<h1>Study Plan</h1>\n<figure>\n  <img src=\"https://placehold.co/400x200\" alt=\"A placeholder study desk illustration\" width=\"400\" height=\"200\">\n  <figcaption>A calm desk helps focus.</figcaption>\n</figure>\n<h2>Daily steps</h2>\n<ol>\n  <li>Review yesterday's lesson</li>\n  <li>Practice new exercises</li>\n  <li>Write a short summary</li>\n</ol>\n<h2>Tools</h2>\n<ul>\n  <li>Notebook</li>\n  <li>Browser</li>\n  <li>Timer</li>\n</ul>",
+          "task": "Create an ordered list of your morning routine and an unordered list of three goals. Add an image with meaningful alt text and a caption.",
+          "quiz": [
+            {
+              "q": "What is alt text for?",
+              "options": [
+                "Decoration",
+                "Describing the image for those who cannot see it",
+                "SEO tricks only",
+                "File naming"
+              ],
+              "answer": 1,
+              "why": "Alt text conveys the image's content and purpose to screen readers."
+            },
+            {
+              "q": "When should you use an ordered list?",
+              "options": [
+                "For any list",
+                "When order or ranking matters",
+                "Never",
+                "For navigation only"
+              ],
+              "answer": 1,
+              "why": "Numbered lists suit steps and sequences."
+            },
+            {
+              "q": "Why set width and height on images?",
+              "options": [
+                "To stretch them",
+                "To reserve space and prevent layout jumping",
+                "It is required for alt",
+                "To compress the file"
+              ],
+              "answer": 1,
+              "why": "Known dimensions let the browser reserve space before loading."
+            }
+          ]
+        },
+        {
+          "slug": "forms",
+          "title": "Forms — collecting input",
+          "minutes": 8,
+          "body": "<p>Forms are how visitors talk back: signing up, searching, ordering, and messaging. A good form is clear, forgiving, and honest about what happens to the information submitted.</p>\n<h3>Labels are essential</h3>\n<p>Every input needs a <code>&lt;label&gt;</code> connected by matching <code>for</code> and <code>id</code> attributes. Labels help screen readers announce fields and give mouse and touch users a bigger target, because clicking the label focuses the field. Placeholder text is not a label; it vanishes as soon as typing starts.</p>\n<h3>Choosing input types</h3>\n<ul><li><code>type=\"email\"</code> and <code>type=\"tel\"</code> bring up suitable phone keyboards and basic validation.</li><li><code>type=\"password\"</code> hides typed characters.</li><li><code>type=\"number\"</code>, <code>type=\"date\"</code>, and <code>type=\"checkbox\"</code> suit their data.</li><li><code>&lt;textarea&gt;</code> collects longer messages; <code>&lt;select&gt;</code> offers choices.</li></ul>\n<h3>Validation and submission</h3>\n<p>The <code>required</code> attribute blocks empty submission, and correct types catch malformed emails before sending. Still validate on the server too, because browser checks can be bypassed. Group related fields with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>. Ask only for information you genuinely need, explain why you need it, and never disguise what a button does. Trust is a form's real currency: people share details only when the request is clear, minimal, and respectful.</p><h3>Error messages that help</h3><p>When validation fails, say exactly what is wrong and how to fix it, near the field concerned. 'Invalid input' helps nobody; 'Enter an email like name@example.com' does. Preserve what the user already typed so one mistake does not erase the whole form. Forgiving forms get completed; hostile forms get abandoned.</p><p>Finally, test the form using only a keyboard: tab through fields in order, confirm focus is visible, and submit with Enter to verify the flow.</p>",
+          "code": "<form>\n  <label for=\"name\">Your name</label>\n  <input id=\"name\" name=\"name\" type=\"text\" required>\n\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n\n  <label for=\"level\">Experience</label>\n  <select id=\"level\" name=\"level\">\n    <option>Beginner</option>\n    <option>Intermediate</option>\n    <option>Advanced</option>\n  </select>\n\n  <label for=\"msg\">Message</label>\n  <textarea id=\"msg\" name=\"msg\" rows=\"4\"></textarea>\n\n  <button type=\"submit\">Send</button>\n</form>",
+          "task": "Build a course signup form with labelled name, email, and a select for course choice, plus a submit button. Mark name and email required.",
+          "quiz": [
+            {
+              "q": "Why connect a label to its input?",
+              "options": [
+                "Decoration",
+                "Screen readers announce it and clicking focuses the field",
+                "It submits the form",
+                "Placeholders require it"
+              ],
+              "answer": 1,
+              "why": "Linked labels improve accessibility and usability."
+            },
+            {
+              "q": "What does type=\"email\" provide?",
+              "options": [
+                "A mailbox",
+                "Suitable keyboard and basic format validation",
+                "Encryption",
+                "Autocomplete off"
+              ],
+              "answer": 1,
+              "why": "Email inputs trigger appropriate keyboards and format checks."
+            },
+            {
+              "q": "Is browser validation enough on its own?",
+              "options": [
+                "Yes",
+                "No — also validate on the server",
+                "Only for passwords",
+                "Only on phones"
+              ],
+              "answer": 1,
+              "why": "Browser checks can be bypassed, so the server must verify too."
+            }
+          ]
+        },
+        {
+          "slug": "css-basics",
+          "title": "CSS basics — selectors and the box model",
+          "minutes": 8,
+          "body": "<p>CSS controls presentation: colours, spacing, layout, and typography. HTML says what things are; CSS says how they look. Keeping the two separate means one stylesheet can restyle an entire site.</p>\n<h3>Rules and selectors</h3>\n<p>A CSS rule has a selector choosing elements, then declarations in braces: <code>p { color: navy; }</code>. Select by element name, by class with a dot (<code>.card</code>), or by id with a hash (<code>#header</code>). Classes are the workhorse because they can repeat; ids should be unique. When rules conflict, more specific selectors win, and later rules override earlier ones of equal strength — the cascade that gives CSS its name.</p>\n<h3>The box model</h3>\n<ul><li><code>content</code> is the text or image itself.</li><li><code>padding</code> is space inside the border.</li><li><code>border</code> wraps the padding.</li><li><code>margin</code> is space outside, separating neighbours.</li></ul>\n<p>By default, width applies to content only, so padding adds extra size. Setting <code>box-sizing: border-box</code> makes width include padding and border, which most developers apply everywhere for predictable sizing. Spacing done consistently — a small scale of values reused — is the quiet difference between a page that looks designed and one that looks assembled. Start with structure and spacing before decoration; beauty follows clarity.</p><h3>Organise your stylesheet</h3><p>Group rules logically: base styles first, then components, then utilities. Consistent naming and spacing make a stylesheet navigable as it grows. Avoid overly specific selectors that force later overrides with even stronger ones. A calm, predictable cascade is a gift to your future self when the design inevitably needs changes.</p>",
+          "code": "<style>\n  * { box-sizing: border-box; }\n  body { font-family: sans-serif; margin: 24px; }\n  .card {\n    border: 2px solid teal;\n    padding: 16px;\n    margin-bottom: 16px;\n    border-radius: 12px;\n  }\n  .card h2 { color: teal; margin-top: 0; }\n</style>\n<div class=\"card\">\n  <h2>First Card</h2>\n  <p>Padding gives this text room to breathe.</p>\n</div>\n<div class=\"card\">\n  <h2>Second Card</h2>\n  <p>Margin separates the cards from each other.</p>\n</div>",
+          "task": "Create two cards with a class, give them padding, a border, rounded corners, and space between them. Colour the headings.",
+          "quiz": [
+            {
+              "q": "What does padding control?",
+              "options": [
+                "Space outside the border",
+                "Space inside the border",
+                "Text size",
+                "Page width"
+              ],
+              "answer": 1,
+              "why": "Padding sits between content and border."
+            },
+            {
+              "q": "Which selector targets a class named card?",
+              "options": [
+                "#card",
+                ".card",
+                "card",
+                "*card"
+              ],
+              "answer": 1,
+              "why": "Class selectors begin with a dot."
+            },
+            {
+              "q": "What does box-sizing: border-box do?",
+              "options": [
+                "Removes borders",
+                "Makes width include padding and border",
+                "Centres the box",
+                "Hides overflow"
+              ],
+              "answer": 1,
+              "why": "It makes sizing predictable by including padding and border in width."
+            }
+          ]
+        },
+        {
+          "slug": "colors-and-fonts",
+          "title": "Colours and fonts",
+          "minutes": 7,
+          "body": "<p>Colour and typography set a page's character before a single word is read. They also decide whether text is readable at all, so craft and accessibility go together.</p>\n<h3>Specifying colour</h3>\n<ul><li>Names: <code>teal</code>, <code>navy</code>, <code>coral</code> — quick but limited.</li><li>Hex: <code>#0f766e</code> gives precise red, green, blue values.</li><li><code>rgb()</code> and <code>hsl()</code> express colour in other ways; hsl makes adjusting lightness intuitive.</li></ul>\n<p>Build a small palette: one primary colour, one accent, neutrals for text and backgrounds. Reusing few colours consistently looks intentional; a rainbow of one-off shades looks accidental. Custom properties store palette values once: <code>--brand: #0f766e;</code> then <code>color: var(--brand)</code>, so a rebrand edits one line.</p>\n<h3>Readable typography</h3>\n<p>Set a font stack like <code>font-family: Georgia, serif</code> so fallbacks exist. Body text around 16 to 18 pixels with line-height near 1.6 reads comfortably. Limit line length to roughly 65 characters; very long lines tire the eye. Contrast is non-negotiable: body text should reach a contrast ratio of at least 4.5 to 1 against its background, which rules out pale grey on white. Never convey meaning by colour alone — add labels or icons, because some visitors perceive colour differently. Beautiful and readable are the same goal.</p><h3>Test in real conditions</h3><p>Check your palette on a phone in bright light, not only on a calibrated monitor indoors. Subtle contrasts that look elegant at a desk can vanish outside. Likewise, read a full paragraph at your chosen size before committing. Design decisions should survive the conditions your visitors actually experience, including older screens and tired eyes.</p>",
+          "code": "<style>\n  :root { --brand: #0f766e; --ink: #1f2937; }\n  body {\n    font-family: Georgia, serif;\n    color: var(--ink);\n    line-height: 1.6;\n    max-width: 65ch;\n    margin: 24px auto;\n    padding: 0 16px;\n  }\n  h1 { color: var(--brand); }\n  .highlight { background: #ccfbf1; padding: 2px 6px; }\n</style>\n<h1>Readable by Design</h1>\n<p>Good typography is invisible: the reader thinks about\n<span class=\"highlight\">the message</span>, not the letters.</p>",
+          "task": "Define two colour variables, style a heading with one, set comfortable line-height and max-width, and highlight a phrase.",
+          "quiz": [
+            {
+              "q": "What minimum contrast ratio should body text have?",
+              "options": [
+                "2 to 1",
+                "4.5 to 1",
+                "1 to 1",
+                "No standard"
+              ],
+              "answer": 1,
+              "why": "WCAG guidance asks for at least 4.5:1 for normal text."
+            },
+            {
+              "q": "What do CSS custom properties help with?",
+              "options": [
+                "Animation",
+                "Reusing values like brand colours from one definition",
+                "HTML structure",
+                "Loading fonts"
+              ],
+              "answer": 1,
+              "why": "Variables store values once and reuse them everywhere."
+            },
+            {
+              "q": "Why not convey meaning by colour alone?",
+              "options": [
+                "Colour is expensive",
+                "Some visitors perceive colour differently",
+                "Browsers ignore colour",
+                "It slows pages"
+              ],
+              "answer": 1,
+              "why": "Labels or icons ensure meaning survives colour-vision differences."
+            }
+          ]
+        },
+        {
+          "slug": "layout-flexbox",
+          "title": "Layout with Flexbox",
+          "minutes": 9,
+          "body": "<p>Flexbox arranges items in a row or column and distributes space between them. It solved the old frustrations of centring and equal-height columns, and it remains the everyday layout tool for navigation bars, card rows, and toolbars.</p>\n<h3>The container and its items</h3>\n<p>Set <code>display: flex</code> on a parent; its children become flex items laid out in a row by default. <code>flex-direction: column</code> stacks them vertically. <code>gap</code> adds consistent spacing between items without margin tricks.</p>\n<h3>Aligning and distributing</h3>\n<ul><li><code>justify-content</code> distributes along the main axis: <code>flex-start</code>, <code>center</code>, <code>space-between</code>.</li><li><code>align-items</code> aligns across the axis: <code>center</code> vertically centres in a row.</li><li><code>flex-wrap: wrap</code> lets items flow onto new lines when space runs out.</li><li><code>flex: 1</code> on an item makes it grow to share leftover space equally.</li></ul>\n<p>Centring something perfectly is now two lines: flex on the parent, then center on both axes. A common pattern is a navigation bar with logo left and links right using <code>space-between</code>. Another is a row of cards that wrap gracefully on narrow screens when combined with a minimum width. Flexbox handles one dimension at a time; grid, its sibling, handles rows and columns together. Master flex first — it covers most interface layout you will build this year.</p><h3>Flexbox or grid?</h3><p>Choose flexbox when content should flow in one direction and size itself naturally, like navigation links or button rows. Choose grid when you need deliberate rows and columns, like a photo gallery or dashboard. Many layouts combine both: grid for the page skeleton, flex inside components. Picking the right tool keeps CSS short and intentions clear.</p>",
+          "code": "<style>\n  .nav {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    background: #0f766e;\n    color: white;\n    padding: 12px 20px;\n  }\n  .links { display: flex; gap: 16px; }\n  .cards { display: flex; gap: 16px; flex-wrap: wrap; padding: 20px; }\n  .card { flex: 1; min-width: 160px; border: 1px solid #ccc;\n          border-radius: 12px; padding: 16px; }\n</style>\n<nav class=\"nav\">\n  <strong>CodeMint</strong>\n  <div class=\"links\"><span>Home</span><span>Courses</span><span>About</span></div>\n</nav>\n<div class=\"cards\">\n  <div class=\"card\">Python</div>\n  <div class=\"card\">JavaScript</div>\n  <div class=\"card\">SQL</div>\n</div>",
+          "task": "Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three equal cards below it.",
+          "quiz": [
+            {
+              "q": "What does justify-content: space-between do?",
+              "options": [
+                "Centres everything",
+                "Pushes first and last items to the edges with space between",
+                "Stacks items",
+                "Removes gaps"
+              ],
+              "answer": 1,
+              "why": "Items spread so the ends touch the container edges."
+            },
+            {
+              "q": "How do you centre an item both ways with flex?",
+              "options": [
+                "margin: auto only",
+                "justify-content: center and align-items: center",
+                "text-align: center",
+                "float: center"
+              ],
+              "answer": 1,
+              "why": "Centring on both axes centres the item completely."
+            },
+            {
+              "q": "What does flex-wrap: wrap allow?",
+              "options": [
+                "Text wrapping",
+                "Items flowing onto new lines when space runs out",
+                "Faster rendering",
+                "Borders"
+              ],
+              "answer": 1,
+              "why": "Wrapped items move to the next line instead of overflowing."
+            }
+          ]
+        },
+        {
+          "slug": "responsive-project",
+          "title": "Responsive project — a profile page",
+          "minutes": 10,
+          "body": "<p>Most visitors arrive on phones, so pages must adapt to screen width rather than assume a desktop. Responsive design means one page that rearranges itself gracefully from a small phone to a wide monitor.</p>\n<h3>The viewport and fluid sizing</h3>\n<p>Begin with <code>&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;</code> so phones use their real width. Prefer relative units: percentages for widths, <code>rem</code> for font sizes, and <code>max-width</code> to stop content stretching too far on large screens. Images get <code>max-width: 100%</code> so they never overflow.</p>\n<h3>Media queries</h3>\n<ul><li><code>@media (max-width: 600px)</code> applies rules only on narrow screens.</li><li>Inside, stack flex rows into columns, enlarge tap targets, and simplify navigation.</li><li>Design mobile-first: write the small-screen layout as the base, then enhance for wider screens with <code>min-width</code> queries.</li></ul>\n<h3>Testing honestly</h3>\n<p>Resize the browser slowly and watch for awkward widths, overlapping text, and horizontal scrolling — the classic responsive failure. Test with real content lengths, because a short name in testing becomes a long name in life. Tap targets should be at least about 44 pixels so fingers succeed first time. The starter profile page combines semantic structure, flexbox, and a media query; adapt it into your own profile with your skills and goals. A page that works beautifully on a modest phone respects every visitor, wherever they are.</p><h3>Content decides breakpoints</h3><p>Add breakpoints where the design actually breaks, not at fashionable device widths. Stretch the browser slowly; when lines grow too long or cards crowd, that width earns a query. Content-driven breakpoints age well as new devices appear, because they respond to your layout's needs rather than a catalogue of screen sizes that changes every year.</p>",
+          "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n  body { font-family: sans-serif; margin: 0; color: #1f2937; }\n  .profile { display: flex; gap: 24px; max-width: 800px;\n             margin: 0 auto; padding: 24px; }\n  .avatar { width: 140px; height: 140px; border-radius: 50%;\n            background: #0f766e; color: white; display: flex;\n            align-items: center; justify-content: center;\n            font-size: 48px; flex-shrink: 0; }\n  .skills { display: flex; gap: 8px; flex-wrap: wrap; }\n  .skill { background: #ccfbf1; padding: 4px 12px; border-radius: 999px; }\n  @media (max-width: 600px) {\n    .profile { flex-direction: column; align-items: center;\n               text-align: center; }\n    .skills { justify-content: center; }\n  }\n</style>\n<main class=\"profile\">\n  <div class=\"avatar\">A</div>\n  <div>\n    <h1>Amina — Web Learner</h1>\n    <p>I am building skills in HTML, CSS, and JavaScript,\n    one honest project at a time.</p>\n    <div class=\"skills\">\n      <span class=\"skill\">HTML</span>\n      <span class=\"skill\">CSS</span>\n      <span class=\"skill\">JavaScript</span>\n    </div>\n  </div>\n</main>",
+          "task": "Turn the starter into your own profile: your initial, name, a short honest bio, and four skills. Check it stacks neatly at narrow width.",
+          "quiz": [
+            {
+              "q": "What does the viewport meta tag do?",
+              "options": [
+                "Sets the page title",
+                "Makes phones use their real screen width",
+                "Loads CSS",
+                "Blocks zoom forever"
+              ],
+              "answer": 1,
+              "why": "It tells mobile browsers to match the device width."
+            },
+            {
+              "q": "What does a media query do?",
+              "options": [
+                "Plays video",
+                "Applies styles only when conditions like width match",
+                "Queries a database",
+                "Compresses images"
+              ],
+              "answer": 1,
+              "why": "Media queries conditionally apply CSS based on the device or viewport."
+            },
+            {
+              "q": "What is mobile-first design?",
+              "options": [
+                "Only designing for phones",
+                "Base styles for small screens, enhanced for larger",
+                "Using a phone to code",
+                "Ignoring desktops"
+              ],
+              "answer": 1,
+              "why": "You start with the small-screen layout and add enhancements as width grows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "tagline": "Ask real questions of data — filter, sort, summarise, join, and report on employees and orders like an analyst.",
+      "color": "#336791",
+      "lessons": [
+        {
+          "slug": "sql-select",
+          "title": "SELECT — reading data",
+          "minutes": 7,
+          "body": "<p>SQL is the language for asking questions of structured data. Tables store records in rows and columns, like a spreadsheet with strict rules. Throughout this course you will query two sample tables: <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>\n<h3>Choosing columns</h3>\n<p>A basic query names the columns you want and the table they live in: <code>SELECT name, dept FROM employees;</code>. The semicolon ends the statement. <code>SELECT *</code> returns every column, which is handy for exploring but wasteful in real applications, where you should request only what you display. Column order in the result follows the order you list.</p>\n<h3>Renaming with aliases</h3>\n<ul><li><code>SELECT name AS employee_name FROM employees;</code> labels the output column.</li><li>Aliases make reports readable without changing stored data.</li><li>Keywords like SELECT and FROM are case-insensitive, but uppercase is the readable convention.</li></ul>\n<p>SQL describes <em>what</em> you want, not the steps to fetch it; the database engine plans the fastest route. That declarative style is why the same query works on ten rows or ten million. Start by exploring: select a few columns, then all columns, and notice the shape of the results. Every later lesson adds one idea — filtering, sorting, summarising, joining — onto this simple foundation, so fluency here pays off everywhere.</p><h3>Explore before analysing</h3><p>When meeting a new table, first select a few rows and inspect actual values, spellings, and null patterns. Assumptions about clean data are the root of many wrong reports. A minute of exploration reveals whether departments are abbreviated, dates are complete, and salaries use consistent units. Good analysts look at data before trusting it.</p>",
+          "code": "SELECT name, dept, salary\nFROM employees;\n\nSELECT * FROM orders;",
+          "task": "Select the name and salary of every employee, then select all columns from orders. Notice which columns each table has.",
+          "quiz": [
+            {
+              "q": "What does SELECT * return?",
+              "options": [
+                "One row",
+                "Every column",
+                "Only ids",
+                "An error"
+              ],
+              "answer": 1,
+              "why": "The asterisk means all columns in the table."
+            },
+            {
+              "q": "What does AS do in a query?",
+              "options": [
+                "Filters rows",
+                "Gives an output column a display name",
+                "Sorts results",
+                "Deletes data"
+              ],
+              "answer": 1,
+              "why": "AS creates an alias for display purposes."
+            },
+            {
+              "q": "Which table holds salary in our sample data?",
+              "options": [
+                "orders",
+                "employees",
+                "both",
+                "neither"
+              ],
+              "answer": 1,
+              "why": "Salary is a column of employees(id, name, dept, salary, hired)."
+            }
+          ]
+        },
+        {
+          "slug": "sql-where",
+          "title": "WHERE — filtering rows",
+          "minutes": 8,
+          "body": "<p>Filtering is where SQL becomes powerful: instead of every row, you ask for exactly the rows matching a condition. Our tables remain <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>\n<h3>Comparison conditions</h3>\n<p>Add <code>WHERE</code> after the table name: <code>SELECT name FROM employees WHERE dept = 'Sales';</code>. Text values use single quotes. Numbers compare with <code>=</code>, <code>&lt;&gt;</code> for not equal, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, and <code>&lt;=</code>. Dates compare the same way, so <code>WHERE hired &gt;= '2023-01-01'</code> finds recent joiners.</p>\n<h3>Combining conditions</h3>\n<ul><li><code>AND</code> requires both conditions; <code>OR</code> requires either.</li><li>Use brackets to make grouping explicit when mixing AND and OR.</li><li><code>IN ('Sales', 'Support')</code> matches any value in a list.</li><li><code>BETWEEN 40000 AND 60000</code> includes both ends.</li><li><code>LIKE 'A%'</code> matches text patterns, where % means any characters.</li><li><code>IS NULL</code> finds missing values; <code>= NULL</code> never works.</li></ul>\n<p>Precision matters: a filter slightly too broad leaks rows into a report, and slightly too narrow hides people who should appear. Test boundary values deliberately — an employee earning exactly the threshold should behave as your condition intends. Reading your WHERE clause aloud as a plain sentence is a simple, effective correctness check.</p><h3>Beware silent mismatches</h3><p>A filter with a misspelled department returns zero rows without any error, which can look like a genuine result. If a query unexpectedly returns nothing, remove conditions one at a time to find the culprit. Checking distinct values in a column confirms exact spellings before you build reports on them.</p><p>Keep conditions as simple as the question allows; every extra clause is another place for logic to drift from the business rule it claims to represent.</p>",
+          "code": "SELECT name, dept, salary\nFROM employees\nWHERE dept = 'Sales' AND salary > 50000;\n\nSELECT name, hired\nFROM employees\nWHERE hired >= '2023-01-01';\n\nSELECT * FROM orders\nWHERE amount BETWEEN 100 AND 500;",
+          "task": "Find employees in the Engineering department earning at least 60000. Then find orders with amount over 1000.",
+          "quiz": [
+            {
+              "q": "How are text values written in SQL conditions?",
+              "options": [
+                "Double quotes",
+                "Single quotes",
+                "No quotes",
+                "Brackets"
+              ],
+              "answer": 1,
+              "why": "SQL string literals use single quotes."
+            },
+            {
+              "q": "What does BETWEEN 100 AND 500 include?",
+              "options": [
+                "Only 100 and 500",
+                "Everything from 100 to 500 inclusive",
+                "Only values strictly inside",
+                "Nothing"
+              ],
+              "answer": 1,
+              "why": "BETWEEN includes both endpoints."
+            },
+            {
+              "q": "How do you test for a missing value?",
+              "options": [
+                "= NULL",
+                "IS NULL",
+                "== NULL",
+                "LIKE NULL"
+              ],
+              "answer": 1,
+              "why": "NULL needs IS NULL because comparisons with NULL are never true."
+            }
+          ]
+        },
+        {
+          "slug": "sql-order-limit",
+          "title": "ORDER BY and LIMIT — sorting and top results",
+          "minutes": 7,
+          "body": "<p>Databases make no promise about row order unless you ask. Sorting turns raw results into rankings, leaderboards, and recent-first lists. We continue with <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>\n<h3>Sorting with ORDER BY</h3>\n<p>Add <code>ORDER BY salary DESC</code> for highest first, or <code>ASC</code> for lowest first; ascending is the default. You can sort by several columns: <code>ORDER BY dept ASC, salary DESC</code> groups departments alphabetically and ranks salaries within each. Sorting happens after filtering, so WHERE narrows the rows and ORDER BY arranges what remains.</p>\n<h3>LIMIT for top results</h3>\n<ul><li><code>LIMIT 5</code> returns only the first five rows after sorting — the classic top-five query.</li><li><code>LIMIT 5 OFFSET 5</code> skips five, which powers page two of results.</li><li>Without ORDER BY, LIMIT returns arbitrary rows; always pair them for meaningful tops.</li></ul>\n<p>Pagination deserves care: if data changes between page requests, items can repeat or vanish. Real systems handle this with cursor-based paging, but LIMIT and OFFSET are the right starting point. When you write a ranking query, state the tie behaviour in your head: equal salaries may appear in any order unless you add a secondary sort such as name. Deterministic output makes reports trustworthy and tests stable, which matters more as your queries feed real decisions.</p><h3>Rankings need context</h3><p>A top-five list invites the question: top by what measure, over what period, among whom? State those choices in the report title or a comment. Sorting by salary alone, for example, mixes departments and roles. Clear context prevents readers from drawing conclusions the query never supported, however impressive the ranking looks.</p>",
+          "code": "SELECT name, dept, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 5;\n\nSELECT name, hired\nFROM employees\nORDER BY hired ASC;\n\nSELECT product, amount\nFROM orders\nORDER BY amount DESC\nLIMIT 3;",
+          "task": "List the three most recently hired employees, and the five largest orders by amount.",
+          "quiz": [
+            {
+              "q": "What does ORDER BY salary DESC do?",
+              "options": [
+                "Lowest salary first",
+                "Highest salary first",
+                "Deletes salaries",
+                "Groups by salary"
+              ],
+              "answer": 1,
+              "why": "DESC sorts descending, largest first."
+            },
+            {
+              "q": "Why pair LIMIT with ORDER BY?",
+              "options": [
+                "Syntax requires it",
+                "Otherwise the limited rows are arbitrary",
+                "It runs faster",
+                "LIMIT needs a column"
+              ],
+              "answer": 1,
+              "why": "Without sorting, any rows could be returned."
+            },
+            {
+              "q": "What does OFFSET 5 do?",
+              "options": [
+                "Adds five rows",
+                "Skips the first five rows",
+                "Sorts by five",
+                "Limits to five"
+              ],
+              "answer": 1,
+              "why": "OFFSET skips rows, enabling pagination."
+            }
+          ]
+        },
+        {
+          "slug": "sql-aggregates",
+          "title": "Aggregates — COUNT, SUM, AVG",
+          "minutes": 8,
+          "body": "<p>Aggregate functions summarise many rows into one answer: how many, how much, what average. They power dashboards and reports. Our tables are <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>\n<h3>The core aggregates</h3>\n<ul><li><code>COUNT(*)</code> counts rows; <code>COUNT(dept)</code> counts non-null values in that column.</li><li><code>SUM(amount)</code> totals a numeric column.</li><li><code>AVG(salary)</code> averages, ignoring nulls.</li><li><code>MIN</code> and <code>MAX</code> find extremes, including earliest and latest dates.</li></ul>\n<p>Combine aggregates with WHERE to summarise a slice: the average salary in one department, or total orders above a threshold. Aliases keep output readable: <code>SELECT AVG(salary) AS avg_salary FROM employees;</code>.</p>\n<h3>Watch the details</h3>\n<p>AVG ignores null rows rather than treating them as zero, which can surprise you if missing salaries should count as zero — they usually should not, but know which behaviour you are getting. COUNT(DISTINCT dept) counts unique departments, a frequent reporting need. Rounding for display, such as <code>ROUND(AVG(salary), 2)</code>, keeps money readable without changing stored data. Aggregates answer questions about the whole set; the next lesson splits those answers by group, which is where reporting becomes genuinely insightful.</p><h3>Averages hide distribution</h3><p>An average salary can look healthy while most employees earn far less and a few earn vastly more. Pair averages with minimum, maximum, and count to see the shape of the data. Responsible reporting shows spread, not just a single centre value, so decisions rest on the whole picture rather than a flattering summary.</p><p>Label every aggregate with a clear alias and unit where relevant, so a reader never has to guess whether a number is a count, a sum, or an average.</p>",
+          "code": "SELECT COUNT(*) AS total_employees,\n       AVG(salary) AS avg_salary,\n       MAX(salary) AS top_salary\nFROM employees;\n\nSELECT SUM(amount) AS total_sales,\n       COUNT(*) AS order_count\nFROM orders;\n\nSELECT COUNT(DISTINCT dept) AS departments\nFROM employees;",
+          "task": "Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount rounded to 2 decimals.",
+          "quiz": [
+            {
+              "q": "What does COUNT(*) count?",
+              "options": [
+                "Columns",
+                "Rows",
+                "Tables",
+                "Nulls only"
+              ],
+              "answer": 1,
+              "why": "COUNT(*) counts all rows in the result."
+            },
+            {
+              "q": "How does AVG treat NULL values?",
+              "options": [
+                "As zero",
+                "It ignores them",
+                "It errors",
+                "As one"
+              ],
+              "answer": 1,
+              "why": "Aggregate functions generally ignore NULLs."
+            },
+            {
+              "q": "What does COUNT(DISTINCT dept) give?",
+              "options": [
+                "Total employees",
+                "Number of unique departments",
+                "Duplicate departments",
+                "Null departments"
+              ],
+              "answer": 1,
+              "why": "DISTINCT counts each different value once."
+            }
+          ]
+        },
+        {
+          "slug": "sql-group-by",
+          "title": "GROUP BY and HAVING — summaries per group",
+          "minutes": 9,
+          "body": "<p>Grouping splits rows into buckets and aggregates each bucket separately: headcount per department, sales per product. We use <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code> as before.</p>\n<h3>How GROUP BY works</h3>\n<p><code>SELECT dept, COUNT(*) FROM employees GROUP BY dept;</code> produces one row per department. Every selected column must either be in the GROUP BY list or inside an aggregate; otherwise the database cannot know which row's value to show. This rule confuses beginners, but it protects you from meaningless results.</p>\n<h3>Filtering groups with HAVING</h3>\n<ul><li><code>WHERE</code> filters rows before grouping.</li><li><code>HAVING</code> filters groups after aggregation, such as departments with more than five staff.</li><li>Both can appear together: WHERE narrows rows, GROUP BY buckets them, HAVING keeps qualifying buckets.</li></ul>\n<p>The logical order of a query is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT — remembering this sequence explains most SQL puzzles, including why aliases defined in SELECT may not work inside WHERE. Grouped reports answer management questions directly: which department costs most, which product sells best, where headcount is growing. Add ORDER BY on the aggregate to rank groups, and your query becomes a ready-made chart in text form.</p><h3>Name groups clearly</h3><p>Aliases turn cryptic output into a readable report: headcount, avg_salary, total_cost. Choose names a non-technical reader understands, and order groups by the measure that matters. A grouped query is often shared as a screenshot or export, so its column names carry the explanation when you are not present to interpret.</p><p>Start with one grouping column, verify the result against a simple count, and only then add complexity; layered verification keeps grouped reports trustworthy as questions grow harder.</p>",
+          "code": "SELECT dept,\n       COUNT(*) AS headcount,\n       AVG(salary) AS avg_salary\nFROM employees\nGROUP BY dept\nORDER BY headcount DESC;\n\nSELECT product, SUM(amount) AS revenue\nFROM orders\nGROUP BY product\nHAVING SUM(amount) > 1000\nORDER BY revenue DESC;",
+          "task": "Show each department with its total salary cost, keeping only departments whose total exceeds 200000, ranked highest first.",
+          "quiz": [
+            {
+              "q": "What is the difference between WHERE and HAVING?",
+              "options": [
+                "None",
+                "WHERE filters rows before grouping; HAVING filters groups after",
+                "HAVING is for text",
+                "WHERE runs last"
+              ],
+              "answer": 1,
+              "why": "The timing of the filter is the key distinction."
+            },
+            {
+              "q": "In a GROUP BY query, selected columns must be...?",
+              "options": [
+                "Any column",
+                "Grouped columns or aggregates",
+                "Only the first column",
+                "Text only"
+              ],
+              "answer": 1,
+              "why": "Other columns would be ambiguous across the group's rows."
+            },
+            {
+              "q": "What does GROUP BY dept produce?",
+              "options": [
+                "One row per employee",
+                "One row per department",
+                "Sorted employees",
+                "Deleted duplicates only"
+              ],
+              "answer": 1,
+              "why": "Each distinct dept value becomes one summary row."
+            }
+          ]
+        },
+        {
+          "slug": "sql-joins",
+          "title": "JOINs — combining tables",
+          "minutes": 9,
+          "body": "<p>Real data is split across tables to avoid repetition. Employees live in <code>employees(id, name, dept, salary, hired)</code>, while purchases live in <code>orders(id, employee_id, product, amount)</code>. The orders table refers to employees through <code>employee_id</code>, and a JOIN reconnects them.</p>\n<h3>Inner join</h3>\n<p><code>SELECT employees.name, orders.product FROM employees JOIN orders ON orders.employee_id = employees.id;</code> returns rows where a match exists on both sides. Employees with no orders disappear, and orders pointing nowhere disappear too. Short aliases keep this readable: <code>FROM employees e JOIN orders o ON o.employee_id = e.id</code>.</p>\n<h3>Left join keeps everyone</h3>\n<ul><li><code>LEFT JOIN</code> keeps every row from the left table, filling missing right-side values with NULL.</li><li>That reveals employees who have never placed an order — often the actual business question.</li><li>Combine joins with GROUP BY to total each employee's orders, using COALESCE to show 0 instead of NULL.</li></ul>\n<p>Join conditions deserve respect: forgetting the ON clause multiplies rows into a cross product, silently inflating totals. After writing a join, sanity-check the row count against expectations before trusting aggregates built on it. Understanding keys — the id that identifies a row and the foreign key that references it — is the conceptual heart of relational databases, and joins are where that design pays off.</p><h3>Check for row multiplication</h3><p>If an employee has several orders, joining repeats the employee once per order. That is correct for listing orders but dangerous if you then sum salaries, counting each salary multiple times. Always ask what one output row represents after a join. This single question prevents the most common and costly join mistakes.</p>",
+          "code": "SELECT e.name, o.product, o.amount\nFROM employees e\nJOIN orders o ON o.employee_id = e.id\nORDER BY o.amount DESC;\n\nSELECT e.name, COUNT(o.id) AS order_count,\n       COALESCE(SUM(o.amount), 0) AS total_spent\nFROM employees e\nLEFT JOIN orders o ON o.employee_id = e.id\nGROUP BY e.name\nORDER BY total_spent DESC;",
+          "task": "List each order with the employee name and product, largest amount first. Then find employees with no orders using LEFT JOIN and IS NULL.",
+          "quiz": [
+            {
+              "q": "What does an inner JOIN return?",
+              "options": [
+                "All rows from both tables",
+                "Only rows with matches on both sides",
+                "Only left rows",
+                "Duplicates removed"
+              ],
+              "answer": 1,
+              "why": "Inner joins keep matched pairs only."
+            },
+            {
+              "q": "Why use LEFT JOIN to find employees without orders?",
+              "options": [
+                "It is faster",
+                "It keeps all employees, with NULL where no order matches",
+                "Inner join deletes employees",
+                "LEFT JOIN sorts"
+              ],
+              "answer": 1,
+              "why": "Unmatched employees remain visible with NULL order columns."
+            },
+            {
+              "q": "What does COALESCE(SUM(o.amount), 0) do?",
+              "options": [
+                "Rounds the sum",
+                "Shows 0 instead of NULL when there are no orders",
+                "Counts orders",
+                "Filters groups"
+              ],
+              "answer": 1,
+              "why": "COALESCE returns the first non-null value."
+            }
+          ]
+        },
+        {
+          "slug": "sql-insert-update",
+          "title": "INSERT, UPDATE, DELETE — changing data",
+          "minutes": 8,
+          "body": "<p>Reading data is safe; changing it demands care. This lesson covers adding, modifying, and removing rows in our tables <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>. In the playground you can practise freely; on real systems, these statements deserve a pause before execution.</p>\n<h3>Inserting rows</h3>\n<p><code>INSERT INTO employees (name, dept, salary, hired) VALUES ('Sara', 'Support', 52000, '2024-02-01');</code> adds one row. Listing columns explicitly protects you if the table structure changes. The id is usually generated automatically. Several rows can be inserted with comma-separated value groups.</p>\n<h3>Updating and deleting safely</h3>\n<ul><li><code>UPDATE employees SET salary = salary * 1.05 WHERE dept = 'Sales';</code> raises one department.</li><li>Without WHERE, UPDATE changes every row — the classic production accident.</li><li><code>DELETE FROM orders WHERE amount &lt; 10;</code> removes matching rows; without WHERE it empties the table.</li><li>Run a SELECT with the same WHERE first to preview exactly which rows will change.</li></ul>\n<p>Professional habit: preview, then modify, then verify with a follow-up SELECT. Transactions add a safety net by grouping changes so they succeed together or not at all, which you will meet in deeper database study. Respect for destructive statements is not fear; it is the craftsmanship that keeps data — often a company's most valuable asset — intact.</p><h3>Backups and permissions</h3><p>Real databases restrict who may change data and keep backups so mistakes can be undone. Respect those guardrails rather than treating them as bureaucracy. If you are unsure whether a change is authorised or correct, ask before running it. Protecting other people's data is a professional and ethical responsibility, not merely a technical one.</p>",
+          "code": "INSERT INTO employees (name, dept, salary, hired)\nVALUES ('Sara Khan', 'Support', 52000, '2024-02-01');\n\nSELECT name, salary FROM employees WHERE dept = 'Support';\n\nUPDATE employees\nSET salary = salary * 1.05\nWHERE dept = 'Support';\n\nSELECT name, salary FROM employees WHERE dept = 'Support';",
+          "task": "Insert a new order for employee_id 1 with product 'Notebook' and amount 250, then select it back to verify. Preview with SELECT before any UPDATE you write.",
+          "quiz": [
+            {
+              "q": "What happens if UPDATE has no WHERE clause?",
+              "options": [
+                "It errors",
+                "It updates every row",
+                "It updates one row",
+                "Nothing"
+              ],
+              "answer": 1,
+              "why": "Without WHERE, the change applies to the whole table."
+            },
+            {
+              "q": "Why list columns in INSERT?",
+              "options": [
+                "Decoration",
+                "Clarity and safety if table structure changes",
+                "It is faster",
+                "Required for text"
+              ],
+              "answer": 1,
+              "why": "Explicit columns prevent mismatched values."
+            },
+            {
+              "q": "What is the safe habit before DELETE?",
+              "options": [
+                "Delete quickly",
+                "SELECT with the same WHERE to preview rows",
+                "Drop the table",
+                "Skip WHERE"
+              ],
+              "answer": 1,
+              "why": "Previewing shows exactly which rows will be affected."
+            }
+          ]
+        },
+        {
+          "slug": "sql-project",
+          "title": "Project — reporting queries",
+          "minutes": 10,
+          "body": "<p>Final project: write reporting queries that answer real questions from <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>. You will combine filtering, grouping, joining, sorting, and limiting — the complete toolkit from this course.</p>\n<h3>Questions a manager asks</h3>\n<ul><li>Which department has the highest average salary?</li><li>Who are the top five employees by order value?</li><li>Which products generate the most revenue?</li><li>Who joined recently and in which department?</li></ul>\n<p>Translate each question into clauses in order: choose tables and joins, filter rows, group, filter groups, select with aliases, sort, and limit. Writing the question as a comment above the query keeps intent clear for the next reader.</p>\n<h3>Checking your answers</h3>\n<p>Cross-check totals: department headcounts should sum to the employee count, and product revenues should sum to total order value. If numbers disagree, a join may be duplicating rows or a filter excluding some. This reconciliation habit separates trustworthy reporting from plausible-looking numbers. Present results with clear aliases and sensible rounding. You now hold the core of SQL used daily by analysts and developers worldwide; from here, window functions, subqueries, and database design deepen the same foundation. Keep practising on questions you genuinely care about, and the syntax will become second nature.</p><h3>Present findings honestly</h3><p>A report should state its definitions: which rows were included, what period, and how ties or missing values were handled. Never quietly adjust a query until it shows a preferred answer. Honest numbers, even unwelcome ones, let people make sound decisions. That integrity is the difference between analysis and decoration.</p>",
+          "code": "-- Highest average salary by department\nSELECT dept, ROUND(AVG(salary), 2) AS avg_salary,\n       COUNT(*) AS headcount\nFROM employees\nGROUP BY dept\nORDER BY avg_salary DESC;\n\n-- Top 5 employees by order value\nSELECT e.name, SUM(o.amount) AS total_value\nFROM employees e\nJOIN orders o ON o.employee_id = e.id\nGROUP BY e.name\nORDER BY total_value DESC\nLIMIT 5;\n\n-- Best-selling products\nSELECT product, COUNT(*) AS times_ordered,\n       SUM(amount) AS revenue\nFROM orders\nGROUP BY product\nORDER BY revenue DESC;",
+          "task": "Write three reports: departments ranked by total salary, employees hired since 2023 ordered by hired date, and products with revenue over 500. Reconcile one total by hand.",
+          "quiz": [
+            {
+              "q": "How can you check grouped headcounts are correct?",
+              "options": [
+                "They should sum to the total employee count",
+                "They should all be equal",
+                "Compare with orders",
+                "Trust them"
+              ],
+              "answer": 0,
+              "why": "Reconciling group sums against the overall total catches errors."
+            },
+            {
+              "q": "Which clause order is correct?",
+              "options": [
+                "SELECT, WHERE, FROM",
+                "FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT",
+                "LIMIT first",
+                "ORDER BY before WHERE always"
+              ],
+              "answer": 1,
+              "why": "That is SQL's logical processing order."
+            },
+            {
+              "q": "Why comment each report query?",
+              "options": [
+                "Comments speed execution",
+                "They record the question the query answers",
+                "Required syntax",
+                "They sort results"
+              ],
+              "answer": 1,
+              "why": "Comments preserve intent for future readers."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

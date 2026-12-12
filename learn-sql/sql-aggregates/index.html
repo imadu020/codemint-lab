@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aggregates — COUNT, SUM, AVG — Learn SQL | CodeMint</title><meta name="description" content="Aggregates — COUNT, SUM, AVG: free interactive SQL lesson with runnable code and quiz. Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount ">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-aggregates/">
+<meta property="og:title" content="Aggregates — COUNT, SUM, AVG — Learn SQL | CodeMint"><meta property="og:description" content="Aggregates — COUNT, SUM, AVG: free interactive SQL lesson with runnable code and quiz. Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount ">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-aggregates/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › Aggregates — COUNT, SUM, AVG</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class="on"><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">Aggregates — COUNT, SUM, AVG</h1>
+<p><span class="tag">Lesson 4 of 8</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Aggregate functions summarise many rows into one answer: how many, how much, what average. They power dashboards and reports. Our tables are <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>
+<h3>The core aggregates</h3>
+<ul><li><code>COUNT(*)</code> counts rows; <code>COUNT(dept)</code> counts non-null values in that column.</li><li><code>SUM(amount)</code> totals a numeric column.</li><li><code>AVG(salary)</code> averages, ignoring nulls.</li><li><code>MIN</code> and <code>MAX</code> find extremes, including earliest and latest dates.</li></ul>
+<p>Combine aggregates with WHERE to summarise a slice: the average salary in one department, or total orders above a threshold. Aliases keep output readable: <code>SELECT AVG(salary) AS avg_salary FROM employees;</code>.</p>
+<h3>Watch the details</h3>
+<p>AVG ignores null rows rather than treating them as zero, which can surprise you if missing salaries should count as zero — they usually should not, but know which behaviour you are getting. COUNT(DISTINCT dept) counts unique departments, a frequent reporting need. Rounding for display, such as <code>ROUND(AVG(salary), 2)</code>, keeps money readable without changing stored data. Aggregates answer questions about the whole set; the next lesson splits those answers by group, which is where reporting becomes genuinely insightful.</p><h3>Averages hide distribution</h3><p>An average salary can look healthy while most employees earn far less and a few earn vastly more. Pair averages with minimum, maximum, and count to see the shape of the data. Responsible reporting shows spread, not just a single centre value, so decisions rest on the whole picture rather than a flattering summary.</p><p>Label every aggregate with a clear alias and unit where relevant, so a reader never has to guess whether a number is a count, a sum, or an average.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT COUNT(*) AS total_employees,
+       AVG(salary) AS avg_salary,
+       MAX(salary) AS top_salary
+FROM employees;
+
+SELECT SUM(amount) AS total_sales,
+       COUNT(*) AS order_count
+FROM orders;
+
+SELECT COUNT(DISTINCT dept) AS departments
+FROM employees;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount rounded to 2 decimals.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(*) count?</p><label><input type='radio' name='q138633246556800'> Columns</label><label><input type='radio' name='q138633246556800'> Rows</label><label><input type='radio' name='q138633246556800'> Tables</label><label><input type='radio' name='q138633246556800'> Nulls only</label><p class="why">COUNT(*) counts all rows in the result.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How does AVG treat NULL values?</p><label><input type='radio' name='q138633246556992'> As zero</label><label><input type='radio' name='q138633246556992'> It ignores them</label><label><input type='radio' name='q138633246556992'> It errors</label><label><input type='radio' name='q138633246556992'> As one</label><p class="why">Aggregate functions generally ignore NULLs.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(DISTINCT dept) give?</p><label><input type='radio' name='q138633246557248'> Total employees</label><label><input type='radio' name='q138633246557248'> Number of unique departments</label><label><input type='radio' name='q138633246557248'> Duplicate departments</label><label><input type='radio' name='q138633246557248'> Null departments</label><p class="why">DISTINCT counts each different value once.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-aggregates">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-order-limit/">← ORDER BY and LIMIT — sorting and top results</a><a class="btn small" href="/learn-sql/sql-group-by/">GROUP BY and HAVING — summaries per group →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn HTML &amp; CSS Free — Interactive Course with Runnable Code | CodeMint</title><meta name="description" content="Free HTML &amp; CSS course: 8 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/">
+<meta property="og:title" content="Learn HTML &amp; CSS Free — Interactive Course with Runnable Code | CodeMint"><meta property="og:description" content="Free HTML &amp; CSS course: 8 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › Learn HTML &amp; CSS</p></div><section><div class="wrap">
+<h1 class="page">Learn HTML &amp; CSS free</h1>
+<p class="sub">Build real web pages — semantic structure, forms, colour, Flexbox layout, and responsive design that respects every phone. 8 interactive lessons — every one runs real code in your browser, with a quiz and XP.</p>
+<div id="course-progress"></div>
+<div class="grid"><a class="card" href="/learn-html-css/html-structure/">
+<span class="tag">Lesson 1</span><span class="tag">7 min</span>
+<h3>HTML structure — your first page</h3><p>Build a page about your city: one h1, two h2 sections with paragraphs, and a footer with your name.</p></a><a class="card" href="/learn-html-css/text-and-links/">
+<span class="tag">Lesson 2</span><span class="tag">7 min</span>
+<h3>Text, emphasis, and links</h3><p>Write two paragraphs about a hobby, emphasise one important phrase with strong, and add a descriptive link to </p></a><a class="card" href="/learn-html-css/images-and-lists/">
+<span class="tag">Lesson 3</span><span class="tag">7 min</span>
+<h3>Images and lists</h3><p>Create an ordered list of your morning routine and an unordered list of three goals. Add an image with meaning</p></a><a class="card" href="/learn-html-css/forms/">
+<span class="tag">Lesson 4</span><span class="tag">8 min</span>
+<h3>Forms — collecting input</h3><p>Build a course signup form with labelled name, email, and a select for course choice, plus a submit button. Ma</p></a><a class="card" href="/learn-html-css/css-basics/">
+<span class="tag">Lesson 5</span><span class="tag">8 min</span>
+<h3>CSS basics — selectors and the box model</h3><p>Create two cards with a class, give them padding, a border, rounded corners, and space between them. Colour th</p></a><a class="card" href="/learn-html-css/colors-and-fonts/">
+<span class="tag">Lesson 6</span><span class="tag">7 min</span>
+<h3>Colours and fonts</h3><p>Define two colour variables, style a heading with one, set comfortable line-height and max-width, and highligh</p></a><a class="card" href="/learn-html-css/layout-flexbox/">
+<span class="tag">Lesson 7</span><span class="tag">9 min</span>
+<h3>Layout with Flexbox</h3><p>Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three equal cards</p></a><a class="card" href="/learn-html-css/responsive-project/">
+<span class="tag">Lesson 8</span><span class="tag">10 min</span>
+<h3>Responsive project — a profile page</h3><p>Turn the starter into your own profile: your initial, name, a short honest bio, and four skills. Check it stac</p></a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div id="cert-zone"></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ const total=8;
+ const mine=Object.keys(done).filter(k=>k.startsWith("html-css/")).length;
+ const pct=Math.round(mine/total*100);
+ document.getElementById("course-progress").innerHTML=
+  '<p style="font-weight:800;margin:0">Your progress: '+mine+' / '+total+' lessons ('+pct+'%)</p>'+
+  '<div class="progress"><i style="width:'+pct+'%"></i></div>';
+ if(mine>=total){
+  document.getElementById("cert-zone").innerHTML=
+  '<div class="cert"><p style="letter-spacing:2px;font-weight:800;color:#4A5A51">CERTIFICATE OF COMPLETION</p>'+
+  '<h2>HTML &amp; CSS Course</h2><p>This certifies that</p>'+
+  '<p class="name" id="cert-name">Your Name</p>'+
+  '<p>completed all '+total+' lessons of the CodeMint HTML &amp; CSS course.</p>'+
+  '<p style="color:#4A5A51;font-size:14px">Self-issued by CodeMint on completion of the free course. It records your learning; it is not an accredited qualification.</p>'+
+  '<p><input id="cert-input" placeholder="Type your name" style="padding:11px 15px;border:2px solid #DCE8E0;border-radius:11px;font-size:16px"> '+
+  '<button class="btn small" onclick="document.getElementById(\'cert-name\').textContent=document.getElementById(\'cert-input\').value||\'Your Name\';window.print()">Print certificate</button></p></div>';
+ }
+});
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

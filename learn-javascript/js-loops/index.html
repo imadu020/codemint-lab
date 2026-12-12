@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loops — for, while, and for...of — Learn JavaScript | CodeMint</title><meta name="description" content="Loops — for, while, and for...of: free interactive JavaScript lesson with runnable code and quiz. Use a for loop to print the 6 times table up to 6 x 10. Then loop over an array of three cities with">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-loops/">
+<meta property="og:title" content="Loops — for, while, and for...of — Learn JavaScript | CodeMint"><meta property="og:description" content="Loops — for, while, and for...of: free interactive JavaScript lesson with runnable code and quiz. Use a for loop to print the 6 times table up to 6 x 10. Then loop over an array of three cities with">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-loops/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Loops — for, while, and for...of</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class="on"><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">Loops — for, while, and for...of</h1>
+<p><span class="tag">Lesson 8 of 12</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Loops repeat work without copying lines. JavaScript offers several forms, and choosing the clearest one for the job is part of writing readable code.</p>
+<h3>The classic for loop</h3>
+<p><code>for (let i = 0; i &lt; 5; i++)</code> has three parts: start, condition, and step. It runs while the condition holds, so <code>i</code> takes 0 to 4. This form suits counting and index-based work, but the bookkeeping is easy to get wrong by one.</p>
+<h3>for...of for collections</h3>
+<p>When you simply need each item, <code>for (const fruit of fruits)</code> hands you items directly with no index to manage. This is the modern default for arrays and strings. Reach for the classic loop only when you truly need positions or a custom step.</p>
+<h3>while loops</h3>
+<ul><li>Use <code>while (condition)</code> when repetitions depend on changing state.</li><li>Ensure something moves toward ending, or the loop runs forever and freezes the page.</li><li><code>break</code> exits early; <code>continue</code> skips one pass.</li></ul>
+<p>Accumulating a total follows the same pattern as other languages: start at zero before the loop, add inside, use after. When a loop misbehaves, log the loop variable each pass and compare the sequence with what you expected. Off-by-one errors and forgotten increments cause most loop bugs, and both become obvious the moment you watch the actual values instead of guessing.</p><h3>Prefer clarity over cleverness</h3><p>A loop that a reader understands at a glance is better than a compressed one-liner requiring mental gymnastics. Choose for...of for items, a classic for when indexes matter, and while when the end depends on state. Add a brief comment only when the reason for looping is not obvious. Readable loops are easier to test and safer to modify.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">let total = 0;
+for (let i = 1; i &lt;= 5; i++) {
+  total += i;
+  console.log(i, &quot;running total:&quot;, total);
+}
+console.log(&quot;Final:&quot;, total);
+
+const fruits = [&quot;apple&quot;, &quot;mango&quot;, &quot;orange&quot;];
+for (const fruit of fruits) {
+  console.log(&quot;-&quot;, fruit);
+}</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Use a for loop to print the 6 times table up to 6 x 10. Then loop over an array of three cities with for...of and print each in uppercase.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">In for (let i = 0; i &lt; 3; i++), what values does i take?</p><label><input type='radio' name='q138633246407936'> 1, 2, 3</label><label><input type='radio' name='q138633246407936'> 0, 1, 2</label><label><input type='radio' name='q138633246407936'> 0, 1, 2, 3</label><label><input type='radio' name='q138633246407936'> 3 only</label><p class="why">It starts at 0 and stops before reaching 3.</p></div><div class="q" data-answer="0"><p style="font-weight:800">Which loop gives items directly without an index?</p><label><input type='radio' name='q138633246408128'> for...of</label><label><input type='radio' name='q138633246408128'> while</label><label><input type='radio' name='q138633246408128'> do...while</label><label><input type='radio' name='q138633246408128'> for with i</label><p class="why">for...of iterates over the values of a collection.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does break do?</p><label><input type='radio' name='q138633246408448'> Skips one pass</label><label><input type='radio' name='q138633246408448'> Exits the loop immediately</label><label><input type='radio' name='q138633246408448'> Restarts the loop</label><label><input type='radio' name='q138633246408448'> Pauses the page</label><p class="why">break leaves the loop at once.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-loops">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-conditionals/">← Conditionals — decisions in code</a><a class="btn small" href="/learn-javascript/js-functions/">Functions and arrow functions →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

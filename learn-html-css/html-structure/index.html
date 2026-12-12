@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML structure — your first page — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="HTML structure — your first page: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a page about your city: one h1, two h2 sections with paragraphs, and a footer with your name.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/html-structure/">
+<meta property="og:title" content="HTML structure — your first page — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="HTML structure — your first page: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a page about your city: one h1, two h2 sections with paragraphs, and a footer with your name.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/html-structure/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › HTML structure — your first page</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class="on"><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class=""><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">HTML structure — your first page</h1>
+<p><span class="tag">Lesson 1 of 8</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>HTML is the language that structures web pages. It does not style or animate; it labels content so browsers, search engines, and screen readers understand what each part is. Every website you visit begins with HTML.</p>
+<h3>The skeleton of a page</h3>
+<p>A page starts with <code>&lt;!DOCTYPE html&gt;</code>, then an <code>&lt;html&gt;</code> element containing a <code>&lt;head&gt;</code> for information about the page and a <code>&lt;body&gt;</code> for visible content. The head holds the <code>&lt;title&gt;</code> shown in the browser tab and a charset declaration so text in every language displays correctly. The body holds everything the visitor sees.</p>
+<h3>Elements and tags</h3>
+<ul><li>Most elements have an opening tag and a closing tag: <code>&lt;p&gt;Text&lt;/p&gt;</code>.</li><li>Headings run from <code>&lt;h1&gt;</code> (most important, one per page) down to <code>&lt;h6&gt;</code>.</li><li>Attributes add information inside the opening tag, like <code>lang="en"</code>.</li><li>Nest elements properly: close inner tags before outer ones.</li></ul>
+<h3>Semantic landmarks</h3>
+<p>Modern HTML offers meaningful containers: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>. Using them instead of generic boxes helps assistive technology navigate and helps search engines understand your page. Structure first, decoration later: a page that reads well as plain HTML is a strong foundation for any design. Run the starter snippet and then change the heading and paragraph to describe your own page idea.</p><h3>Validate your markup</h3><p>Browsers forgive many HTML mistakes by guessing your intent, which can hide structural problems. Running a page through an HTML validator reveals unclosed tags and invalid nesting before they cause layout surprises. Treat validation like proofreading: quick, routine, and much cheaper than debugging a page whose structure differs from what you believed you wrote.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Welcome&lt;/h1&gt;&lt;/header&gt;
+  &lt;main&gt;
+    &lt;p&gt;This is my first web page.&lt;/p&gt;
+    &lt;h2&gt;About me&lt;/h2&gt;
+    &lt;p&gt;I am learning HTML with CodeMint.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;&lt;p&gt;Made with care.&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Build a page about your city: one h1, two h2 sections with paragraphs, and a footer with your name.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">Where does visible content go?</p><label><input type='radio' name='q138633246478912'> In the head</label><label><input type='radio' name='q138633246478912'> In the body</label><label><input type='radio' name='q138633246478912'> In the title</label><label><input type='radio' name='q138633246478912'> After &lt;/html&gt;</label><p class="why">The body contains everything the visitor sees.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How many h1 headings should a page normally have?</p><label><input type='radio' name='q138633246479296'> As many as possible</label><label><input type='radio' name='q138633246479296'> One main heading</label><label><input type='radio' name='q138633246479296'> None</label><label><input type='radio' name='q138633246479296'> Exactly six</label><p class="why">One h1 states the page&#x27;s main topic clearly.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What is the purpose of semantic tags like main and footer?</p><label><input type='radio' name='q138633246479616'> Decoration</label><label><input type='radio' name='q138633246479616'> Meaning that helps browsers and screen readers</label><label><input type='radio' name='q138633246479616'> Faster loading only</label><label><input type='radio' name='q138633246479616'> They replace CSS</label><p class="why">Semantic elements describe the role of each region.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="html-structure">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><span></span><a class="btn small" href="/learn-html-css/text-and-links/">Text, emphasis, and links →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

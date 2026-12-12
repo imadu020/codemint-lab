@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Playground — Run SQL Queries Online Free with Sample Data | CodeMint</title><meta name="description" content="Free SQL playground with a real sample database (employees and orders). Practice SELECT, JOIN, GROUP BY and more with instant results. No sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/sql-playground/">
+<meta property="og:title" content="SQL Playground — Run SQL Queries Online Free with Sample Data | CodeMint"><meta property="og:description" content="Free SQL playground with a real sample database (employees and orders). Practice SELECT, JOIN, GROUP BY and more with instant results. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/sql-playground/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which SQL dialect is this?", "acceptedAnswer": {"@type": "Answer", "text": "SQLite, running in your browser via sql.js. Standard SELECT, JOIN, GROUP BY, INSERT and UPDATE syntax works."}}, {"@type": "Question", "name": "What tables can I query?", "acceptedAnswer": {"@type": "Answer", "text": "employees (id, name, dept, salary, hired) and orders (id, employee_id, product, amount), pre-loaded with sample rows."}}, {"@type": "Question", "name": "Can I change the data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 INSERT, UPDATE and DELETE work for your session. Reload the page to reset the sample data."}}]}</script>
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › SQL compiler</p></div><section><div class="wrap"><h1 class="page">SQL Playground</h1>
+<p class="sub">Free SQL playground with a real sample database (employees and orders). Practice SELECT, JOIN, GROUP BY and more with instant results. No sign-up.</p><div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span><select data-examples aria-label="Examples"><option value="">Examples…</option><option value="SELECT * FROM employees;">All employees</option><option value="SELECT name, dept, salary
+FROM employees
+WHERE salary &gt; 70000
+ORDER BY salary DESC;">Top earners</option><option value="SELECT dept, COUNT(*) AS people, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY dept;">Average by department</option><option value="SELECT e.name, o.product, o.amount
+FROM employees e
+JOIN orders o ON o.employee_id = e.id
+ORDER BY o.amount DESC;">Who ordered what</option></select>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT * FROM employees;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<h2 class="sec" style="margin-top:36px">Questions, answered</h2><div class="faq"><details><summary>Which SQL dialect is this?</summary><p>SQLite, running in your browser via sql.js. Standard SELECT, JOIN, GROUP BY, INSERT and UPDATE syntax works.</p></details><details><summary>What tables can I query?</summary><p>employees (id, name, dept, salary, hired) and orders (id, employee_id, product, amount), pre-loaded with sample rows.</p></details><details><summary>Can I change the data?</summary><p>Yes — INSERT, UPDATE and DELETE work for your session. Reload the page to reset the sample data.</p></details></div>
+<p style="margin-top:26px">Ready to learn properly? <a href="/learn-sql/">Start the free SQL course →</a>
+or <a href="/challenges/">solve SQL challenges</a>.</p>
+</div></section>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

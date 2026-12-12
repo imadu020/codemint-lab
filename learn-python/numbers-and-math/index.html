@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers and maths — Learn Python | CodeMint</title><meta name="description" content="Numbers and maths: free interactive Python lesson with runnable code and quiz. A notebook costs 180 and a pen costs 60. Calculate the cost of 4 notebooks and 7 pens, then print th">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/numbers-and-math/">
+<meta property="og:title" content="Numbers and maths — Learn Python | CodeMint"><meta property="og:description" content="Numbers and maths: free interactive Python lesson with runnable code and quiz. A notebook costs 180 and a pen costs 60. Calculate the cost of 4 notebooks and 7 pens, then print th">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/numbers-and-math/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Numbers and maths</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class=""><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class="on"><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class=""><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class=""><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class=""><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class=""><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
+<article>
+<h1 class="page">Numbers and maths</h1>
+<p><span class="tag">Lesson 3 of 12</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Computers are excellent calculators, and Python makes arithmetic feel natural. Numbers come in two main kinds: integers, which are whole numbers like <code>7</code>, and floats, which have decimal points like <code>3.5</code>. Python chooses automatically based on what you write and what an operation produces.</p>
+<h3>The operators</h3>
+<ul><li><code>+</code> add, <code>-</code> subtract, <code>*</code> multiply.</li><li><code>/</code> divide — always gives a float, so <code>10 / 2</code> is <code>5.0</code>.</li><li><code>//</code> floor division discards the remainder: <code>10 // 3</code> is <code>3</code>.</li><li><code>%</code> remainder: <code>10 % 3</code> is <code>1</code>, useful for checking even or odd.</li><li><code>**</code> power: <code>2 ** 3</code> is <code>8</code>.</li></ul>
+<h3>Order of operations</h3>
+<p>Python follows maths rules: brackets first, then powers, then multiplication and division, then addition and subtraction. So <code>2 + 3 * 4</code> is 14, not 20. When in doubt, add brackets — they cost nothing and make your intention clear to readers.</p>
+<h3>Rounding for display</h3>
+<p>Division often creates long decimals. The built-in <code>round(value, 2)</code> rounds to two decimal places, perfect for money. Remember that rounding for display is different from changing the stored value; keep full precision while calculating and round at the end. Try changing the prices and quantities in the starter code and predict each result before you run it. Predicting first, then checking, builds real understanding far faster than only reading output.</p><h3>Estimate before you calculate</h3><p>Professional programmers sanity-check arithmetic with rough mental estimates. If three items near 250 each produce a total near 75, something is wrong before you inspect details. Write your estimate as a comment, run the code, and compare. This habit catches misplaced brackets, wrong operators, and unit mistakes early, especially in pricing, measurement, and budgeting code where silent errors cost real money.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="Python code editor">price = 249.99
+quantity = 3
+total = price * quantity
+print(&quot;Total:&quot;, round(total, 2))
+print(&quot;10 // 3 =&quot;, 10 // 3)
+print(&quot;10 % 3 =&quot;, 10 % 3)
+print(&quot;2 ** 5 =&quot;, 2 ** 5)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> A notebook costs 180 and a pen costs 60. Calculate the cost of 4 notebooks and 7 pens, then print the total and the average cost per item rounded to 2 decimals.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What is 10 % 3?</p><label><input type='radio' name='q138633246325248'> 3</label><label><input type='radio' name='q138633246325248'> 1</label><label><input type='radio' name='q138633246325248'> 0</label><label><input type='radio' name='q138633246325248'> 3.33</label><p class="why">% gives the remainder after division; 10 divided by 3 leaves 1.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What is 2 + 3 * 4 in Python?</p><label><input type='radio' name='q138633246325440'> 20</label><label><input type='radio' name='q138633246325440'> 14</label><label><input type='radio' name='q138633246325440'> 24</label><label><input type='radio' name='q138633246325440'> 9</label><p class="why">Multiplication happens before addition, so 3*4=12, then +2 gives 14.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does 10 / 2 return?</p><label><input type='radio' name='q138633246325568'> 5 as an integer</label><label><input type='radio' name='q138633246325568'> 5.0 as a float</label><label><input type='radio' name='q138633246325568'> An error</label><label><input type='radio' name='q138633246325568'> 2</label><p class="why">The / operator always produces a float in Python 3.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="python" data-slug="numbers-and-math">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/variables/">← Variables — storing values</a><a class="btn small" href="/learn-python/strings/">Strings — working with text →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

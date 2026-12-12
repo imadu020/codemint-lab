@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSERT, UPDATE, DELETE — changing data — Learn SQL | CodeMint</title><meta name="description" content="INSERT, UPDATE, DELETE — changing data: free interactive SQL lesson with runnable code and quiz. Insert a new order for employee_id 1 with product &#x27;Notebook&#x27; and amount 250, then select it back to ">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-insert-update/">
+<meta property="og:title" content="INSERT, UPDATE, DELETE — changing data — Learn SQL | CodeMint"><meta property="og:description" content="INSERT, UPDATE, DELETE — changing data: free interactive SQL lesson with runnable code and quiz. Insert a new order for employee_id 1 with product &#x27;Notebook&#x27; and amount 250, then select it back to ">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-insert-update/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › INSERT, UPDATE, DELETE — changing data</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class="on"><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">INSERT, UPDATE, DELETE — changing data</h1>
+<p><span class="tag">Lesson 7 of 8</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Reading data is safe; changing it demands care. This lesson covers adding, modifying, and removing rows in our tables <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>. In the playground you can practise freely; on real systems, these statements deserve a pause before execution.</p>
+<h3>Inserting rows</h3>
+<p><code>INSERT INTO employees (name, dept, salary, hired) VALUES ('Sara', 'Support', 52000, '2024-02-01');</code> adds one row. Listing columns explicitly protects you if the table structure changes. The id is usually generated automatically. Several rows can be inserted with comma-separated value groups.</p>
+<h3>Updating and deleting safely</h3>
+<ul><li><code>UPDATE employees SET salary = salary * 1.05 WHERE dept = 'Sales';</code> raises one department.</li><li>Without WHERE, UPDATE changes every row — the classic production accident.</li><li><code>DELETE FROM orders WHERE amount &lt; 10;</code> removes matching rows; without WHERE it empties the table.</li><li>Run a SELECT with the same WHERE first to preview exactly which rows will change.</li></ul>
+<p>Professional habit: preview, then modify, then verify with a follow-up SELECT. Transactions add a safety net by grouping changes so they succeed together or not at all, which you will meet in deeper database study. Respect for destructive statements is not fear; it is the craftsmanship that keeps data — often a company's most valuable asset — intact.</p><h3>Backups and permissions</h3><p>Real databases restrict who may change data and keep backups so mistakes can be undone. Respect those guardrails rather than treating them as bureaucracy. If you are unsure whether a change is authorised or correct, ask before running it. Protecting other people's data is a professional and ethical responsibility, not merely a technical one.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">INSERT INTO employees (name, dept, salary, hired)
+VALUES (&#x27;Sara Khan&#x27;, &#x27;Support&#x27;, 52000, &#x27;2024-02-01&#x27;);
+
+SELECT name, salary FROM employees WHERE dept = &#x27;Support&#x27;;
+
+UPDATE employees
+SET salary = salary * 1.05
+WHERE dept = &#x27;Support&#x27;;
+
+SELECT name, salary FROM employees WHERE dept = &#x27;Support&#x27;;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Insert a new order for employee_id 1 with product &#x27;Notebook&#x27; and amount 250, then select it back to verify. Preview with SELECT before any UPDATE you write.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What happens if UPDATE has no WHERE clause?</p><label><input type='radio' name='q138633246560000'> It errors</label><label><input type='radio' name='q138633246560000'> It updates every row</label><label><input type='radio' name='q138633246560000'> It updates one row</label><label><input type='radio' name='q138633246560000'> Nothing</label><p class="why">Without WHERE, the change applies to the whole table.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why list columns in INSERT?</p><label><input type='radio' name='q138633246560320'> Decoration</label><label><input type='radio' name='q138633246560320'> Clarity and safety if table structure changes</label><label><input type='radio' name='q138633246560320'> It is faster</label><label><input type='radio' name='q138633246560320'> Required for text</label><p class="why">Explicit columns prevent mismatched values.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What is the safe habit before DELETE?</p><label><input type='radio' name='q138633246560640'> Delete quickly</label><label><input type='radio' name='q138633246560640'> SELECT with the same WHERE to preview rows</label><label><input type='radio' name='q138633246560640'> Drop the table</label><label><input type='radio' name='q138633246560640'> Skip WHERE</label><p class="why">Previewing shows exactly which rows will be affected.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-insert-update">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-joins/">← JOINs — combining tables</a><a class="btn small" href="/learn-sql/sql-project/">Project — reporting queries →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

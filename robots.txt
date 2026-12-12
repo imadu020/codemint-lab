@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codemint-lab.pages.dev/sitemap.xml

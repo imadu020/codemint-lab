@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Images and lists — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="Images and lists: free interactive HTML &amp; CSS lesson with runnable code and quiz. Create an ordered list of your morning routine and an unordered list of three goals. Add an image wi">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/images-and-lists/">
+<meta property="og:title" content="Images and lists — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="Images and lists: free interactive HTML &amp; CSS lesson with runnable code and quiz. Create an ordered list of your morning routine and an unordered list of three goals. Add an image wi">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/images-and-lists/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › Images and lists</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class="on"><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class=""><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">Images and lists</h1>
+<p><span class="tag">Lesson 3 of 8</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Images and lists organise information visually. Used well, they make pages clearer; used carelessly, they slow pages down and exclude visitors who cannot see images.</p>
+<h3>Images with alt text</h3>
+<p>The image element is self-contained: <code>&lt;img src="cat.jpg" alt="A cat sleeping in sunlight"&gt;</code>. The <code>alt</code> attribute describes the image for screen readers and appears if the image fails to load. Write alt text that conveys the image's purpose, not “image of”. Purely decorative images get empty alt, <code>alt=""</code>, so assistive technology skips them. Set width and height attributes when you know them; reserving space prevents the page jumping as images load.</p>
+<h3>Two kinds of lists</h3>
+<ul><li><code>&lt;ul&gt;</code> is an unordered list with bullets, for items where order does not matter.</li><li><code>&lt;ol&gt;</code> is an ordered list with numbers, for steps and rankings.</li><li>Each item is an <code>&lt;li&gt;</code> inside the list.</li><li>Lists can nest: a list item may contain another whole list.</li></ul>
+<h3>Figures and captions</h3>
+<p>Wrap an image with its caption in <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> so the relationship is explicit. Choose image files sensibly: photographs suit JPEG or WebP, logos and diagrams suit SVG or PNG, and every image should be no larger than its display size. Respecting bandwidth respects your visitors, many of whom browse on modest phones and metered data. Clear alt text, honest captions, and right-sized files are marks of professional work.</p><h3>Performance is kindness</h3><p>Large images are the most common cause of slow pages. Resize images to their display dimensions, compress them sensibly, and use modern formats where supported. A page that loads quickly on a modest phone with limited data respects the visitor's time and money. Visual richness should never come at the cost of basic accessibility.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;h1&gt;Study Plan&lt;/h1&gt;
+&lt;figure&gt;
+  &lt;img src=&quot;https://placehold.co/400x200&quot; alt=&quot;A placeholder study desk illustration&quot; width=&quot;400&quot; height=&quot;200&quot;&gt;
+  &lt;figcaption&gt;A calm desk helps focus.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2&gt;Daily steps&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;Review yesterday&#x27;s lesson&lt;/li&gt;
+  &lt;li&gt;Practice new exercises&lt;/li&gt;
+  &lt;li&gt;Write a short summary&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;Tools&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Notebook&lt;/li&gt;
+  &lt;li&gt;Browser&lt;/li&gt;
+  &lt;li&gt;Timer&lt;/li&gt;
+&lt;/ul&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Create an ordered list of your morning routine and an unordered list of three goals. Add an image with meaningful alt text and a caption.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What is alt text for?</p><label><input type='radio' name='q138633246481216'> Decoration</label><label><input type='radio' name='q138633246481216'> Describing the image for those who cannot see it</label><label><input type='radio' name='q138633246481216'> SEO tricks only</label><label><input type='radio' name='q138633246481216'> File naming</label><p class="why">Alt text conveys the image&#x27;s content and purpose to screen readers.</p></div><div class="q" data-answer="1"><p style="font-weight:800">When should you use an ordered list?</p><label><input type='radio' name='q138633246481600'> For any list</label><label><input type='radio' name='q138633246481600'> When order or ranking matters</label><label><input type='radio' name='q138633246481600'> Never</label><label><input type='radio' name='q138633246481600'> For navigation only</label><p class="why">Numbered lists suit steps and sequences.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why set width and height on images?</p><label><input type='radio' name='q138633246481856'> To stretch them</label><label><input type='radio' name='q138633246481856'> To reserve space and prevent layout jumping</label><label><input type='radio' name='q138633246481856'> It is required for alt</label><label><input type='radio' name='q138633246481856'> To compress the file</label><p class="why">Known dimensions let the browser reserve space before loading.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="images-and-lists">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/text-and-links/">← Text, emphasis, and links</a><a class="btn small" href="/learn-html-css/forms/">Forms — collecting input →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

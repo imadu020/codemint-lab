@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding Challenges — 112 Auto-Graded Python, JavaScript &amp; SQL Problems | CodeMint</title><meta name="description" content="Solve 112 free coding challenges with instant auto-grading in Python, JavaScript and SQL. Hints, solutions and XP — no sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/challenges/">
+<meta property="og:title" content="Coding Challenges — 112 Auto-Graded Python, JavaScript &amp; SQL Problems | CodeMint"><meta property="og:description" content="Solve 112 free coding challenges with instant auto-grading in Python, JavaScript and SQL. Hints, solutions and XP — no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/challenges/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › Challenges</p></div><section><div class="wrap">
+<h1 class="page">Coding challenges</h1>
+<p class="sub">112 auto-graded challenges. Your solution runs against real test cases in your browser — pass them all to earn XP. Hints are free; solutions unlock after your first attempt.</p>
+<div class="tabs" id="ch-filters">
+<button data-f="all" class="on">All</button><button data-f="python">Python</button>
+<button data-f="javascript">JavaScript</button><button data-f="sql">SQL</button>
+<button data-f="Easy">Easy</button><button data-f="Medium">Medium</button><button data-f="Hard">Hard</button>
+</div>
+<div id="ch-list" class="grid"><p>Loading challenges…</p></div>
+<div id="ch-detail" style="display:none"></div>
+<div class="ad-slot" data-ad-ready="true">Advertisement</div></div></section>
+<script>
+window.addEventListener("load",async()=>{
+ const CM=window.CodeMint, list=document.getElementById("ch-list"), det=document.getElementById("ch-detail");
+ const data=await (await fetch("/data/challenges.json")).json();
+ const items=[];
+ data.specs.forEach(s=>{items.push({...s,lang:"python"});items.push({...s,lang:"javascript"})});
+ data.sql.forEach(s=>items.push({...s,lang:"sql"}));
+ const solved=CM.store.get("cm_solved",{});
+ function render(f){
+  list.innerHTML=items.filter(i=>f==="all"||i.lang===f||i.level===f).map((i,idx)=>
+   '<a class="card" href="#" data-open="'+items.indexOf(i)+'"><span class="tag '+i.level.toLowerCase()+'">'+i.level+'</span>'+
+   '<span class="tag">'+i.lang+'</span>'+(i.topic?'<span class="tag">'+CM.esc(i.topic)+'</span>':"")+
+   '<h3>'+CM.esc(i.title)+(solved[i.lang+"/"+i.id]?" ✓":"")+'</h3><p>'+CM.esc(i.prompt.slice(0,110))+'…</p></a>').join("");
+  list.querySelectorAll("[data-open]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(items[+a.dataset.open])}));
+ }
+ document.querySelectorAll("#ch-filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#ch-filters button").forEach(x=>x.classList.toggle("on",x===b));render(b.dataset.f)}));
+ function open(it){
+  det.style.display="";list.style.display="none";
+  const starter=it.lang==="sql"?it.starter:it[it.lang==="python"?"py":"js"].starter;
+  const solution=it.lang==="sql"?it.solution:it[it.lang==="python"?"py":"js"].solution;
+  const fname={python:"solution.py",javascript:"solution.js",sql:"query.sql"}[it.lang];
+  det.innerHTML='<p><a href="#" id="ch-back">← All challenges</a></p><h2 class="sec">'+CM.esc(it.title)+'</h2>'+
+   '<p><span class="tag '+it.level.toLowerCase()+'">'+it.level+'</span><span class="tag">'+it.lang+'</span></p>'+
+   '<p style="font-size:17px">'+CM.esc(it.prompt)+'</p>'+
+   '<div class="ide" data-lang="'+it.lang+'"><div class="ide-bar"><span class="fname">'+fname+'</span>'+
+   '<button type="button" id="ch-hint">Hint</button><button type="button" id="ch-sol" disabled>Solution (try first)</button>'+
+   '<button class="run" type="button" id="ch-grade">✓ Check my solution</button></div>'+
+   '<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>'+
+   '<textarea spellcheck="false" aria-label="Your solution"></textarea></div></div>'+
+   '<div class="out"><div class="lbl">Test results</div><pre>Write your solution, then press Check.</pre></div></div>'+
+   '<div id="ch-extra"></div>';
+  const ed=CM.wireIDE(det.querySelector(".ide"));ed.ta.value=starter;ed.ta.dispatchEvent(new Event("input"));
+  const out=det.querySelector(".out"),extra=document.getElementById("ch-extra");
+  document.getElementById("ch-back").addEventListener("click",e=>{e.preventDefault();det.style.display="none";list.style.display="";render("all")});
+  document.getElementById("ch-hint").addEventListener("click",()=>{
+   extra.innerHTML='<div class="taskbox"><b>Hint:</b> '+CM.esc(it.hint)+'</div>'});
+  document.getElementById("ch-sol").addEventListener("click",()=>{
+   extra.innerHTML='<div class="quiz"><h3>One possible solution</h3><pre style="background:#0D1512;color:#E6F2EA;padding:16px;border-radius:12px;overflow:auto">'+CM.esc(solution)+'</pre></div>'});
+  document.getElementById("ch-grade").addEventListener("click",async ev=>{
+   ev.target.disabled=true;ev.target.textContent="Grading…";
+   document.getElementById("ch-sol").disabled=false;
+   const pre=out.querySelector("pre");pre.className="";pre.textContent="Running tests…";
+   let pass=false,lines=[];
+   if(it.lang==="sql"){
+     const r=await CM.gradeSQL(ed.ta.value,it.expected,out);pass=r.pass;
+     lines=[r.err?("❌ "+r.err):(pass?"✅ Correct — rows match exactly.":"❌ Rows do not match the expected result yet.")];
+     if(r.html)lines.push("Your result is shown in the table below.");
+     pre.textContent=lines.join("\n");if(r.html)pre.innerHTML+=r.html;
+   }else{
+     const res=it.lang==="javascript"?await CM.gradeJS(ed.ta.value,it.tests):await CM.gradePy(ed.ta.value,it.tests,out);
+     pass=res.every(r=>r.pass);
+     lines=res.map((r,i)=>(r.pass?"✅":"❌")+" Test "+(i+1)+": solve("+r.args.map(a=>JSON.stringify(a)).join(", ")+") → "+
+       (r.err?("error: "+r.err):JSON.stringify(r.got))+(r.pass?"":" (expected "+JSON.stringify(r.exp)+")"));
+     pre.textContent=lines.join("\n")+"\n\n"+(pass?"🎉 All tests passed!":"Keep going — fix the failing tests.");
+     if(!pass)pre.className="err";
+   }
+   if(pass&&!solved[it.lang+"/"+it.id]){solved[it.lang+"/"+it.id]=1;CM.store.set("cm_solved",solved);
+     CM.addXP(it.level==="Hard"?50:it.level==="Medium"?30:15)}
+   ev.target.disabled=false;ev.target.textContent="✓ Check my solution";
+   det.scrollIntoView({behavior:"smooth"});
+  });
+  det.scrollIntoView({behavior:"smooth"});
+ }
+ render("all");
+});
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

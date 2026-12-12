@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown Timer Project — Build It in Your Browser | CodeMint</title><meta name="description" content="A visual countdown with start, pause and reset. Guided HTML/CSS project with runnable starter code, free on CodeMint.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/projects/countdown-timer/">
+<meta property="og:title" content="Countdown Timer Project — Build It in Your Browser | CodeMint"><meta property="og:description" content="A visual countdown with start, pause and reset. Guided HTML/CSS project with runnable starter code, free on CodeMint.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/projects/countdown-timer/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/projects/">Projects</a> › Countdown Timer</p></div><section><div class="wrap"><h1 class="page">Countdown Timer</h1>
+<p class="sub">A visual countdown with start, pause and reset.</p>
+<h2 class="sec">Build plan</h2><ol style="font-size:17px"><li>Build the display and controls.</li><li>Use setInterval to tick every second.</li><li>Handle finish state and sound-free alert.</li></ol>
+<h2 class="sec" style="margin-top:34px">Starter code — press Run</h2>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;div style=&quot;font-family:sans-serif;text-align:center;margin:36px auto&quot;&gt;
+&lt;div id=&quot;t&quot; style=&quot;font-size:84px;font-weight:900;color:#0B120E;font-family:monospace&quot;&gt;01:00&lt;/div&gt;
+&lt;button id=&quot;s&quot; style=&quot;background:#00B761;color:#fff;border:0;padding:13px 28px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer&quot;&gt;Start&lt;/button&gt;
+&lt;button id=&quot;r&quot; style=&quot;background:#F2F7F4;border:2px solid #DCE8E0;padding:13px 24px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+&lt;script&gt;
+let left=60,timer=null;const t=document.getElementById(&quot;t&quot;),s=document.getElementById(&quot;s&quot;);
+const fmt=()=&gt;t.textContent=String(Math.floor(left/60)).padStart(2,&quot;0&quot;)+&quot;:&quot;+String(left%60).padStart(2,&quot;0&quot;);
+s.onclick=()=&gt;{if(timer){clearInterval(timer);timer=null;s.textContent=&quot;Resume&quot;;return}
+s.textContent=&quot;Pause&quot;;timer=setInterval(()=&gt;{left--;fmt();
+if(left&lt;=0){clearInterval(timer);timer=null;t.textContent=&quot;Done! 🎉&quot;;s.textContent=&quot;Start&quot;;left=60}},1000)};
+document.getElementById(&quot;r&quot;).onclick=()=&gt;{clearInterval(timer);timer=null;left=60;fmt();s.textContent=&quot;Start&quot;};
+&lt;/script&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<p style="margin-top:22px">Finished? <a href="/challenges/">Sharpen up with challenges →</a></p><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</div></section>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

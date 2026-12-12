@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SELECT — reading data — Learn SQL | CodeMint</title><meta name="description" content="SELECT — reading data: free interactive SQL lesson with runnable code and quiz. Select the name and salary of every employee, then select all columns from orders. Notice which colu">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-select/">
+<meta property="og:title" content="SELECT — reading data — Learn SQL | CodeMint"><meta property="og:description" content="SELECT — reading data: free interactive SQL lesson with runnable code and quiz. Select the name and salary of every employee, then select all columns from orders. Notice which colu">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-select/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › SELECT — reading data</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class="on"><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">SELECT — reading data</h1>
+<p><span class="tag">Lesson 1 of 8</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>SQL is the language for asking questions of structured data. Tables store records in rows and columns, like a spreadsheet with strict rules. Throughout this course you will query two sample tables: <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>
+<h3>Choosing columns</h3>
+<p>A basic query names the columns you want and the table they live in: <code>SELECT name, dept FROM employees;</code>. The semicolon ends the statement. <code>SELECT *</code> returns every column, which is handy for exploring but wasteful in real applications, where you should request only what you display. Column order in the result follows the order you list.</p>
+<h3>Renaming with aliases</h3>
+<ul><li><code>SELECT name AS employee_name FROM employees;</code> labels the output column.</li><li>Aliases make reports readable without changing stored data.</li><li>Keywords like SELECT and FROM are case-insensitive, but uppercase is the readable convention.</li></ul>
+<p>SQL describes <em>what</em> you want, not the steps to fetch it; the database engine plans the fastest route. That declarative style is why the same query works on ten rows or ten million. Start by exploring: select a few columns, then all columns, and notice the shape of the results. Every later lesson adds one idea — filtering, sorting, summarising, joining — onto this simple foundation, so fluency here pays off everywhere.</p><h3>Explore before analysing</h3><p>When meeting a new table, first select a few rows and inspect actual values, spellings, and null patterns. Assumptions about clean data are the root of many wrong reports. A minute of exploration reveals whether departments are abbreviated, dates are complete, and salaries use consistent units. Good analysts look at data before trusting it.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT name, dept, salary
+FROM employees;
+
+SELECT * FROM orders;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Select the name and salary of every employee, then select all columns from orders. Notice which columns each table has.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does SELECT * return?</p><label><input type='radio' name='q138633246487936'> One row</label><label><input type='radio' name='q138633246487936'> Every column</label><label><input type='radio' name='q138633246487936'> Only ids</label><label><input type='radio' name='q138633246487936'> An error</label><p class="why">The asterisk means all columns in the table.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does AS do in a query?</p><label><input type='radio' name='q138633246488256'> Filters rows</label><label><input type='radio' name='q138633246488256'> Gives an output column a display name</label><label><input type='radio' name='q138633246488256'> Sorts results</label><label><input type='radio' name='q138633246488256'> Deletes data</label><p class="why">AS creates an alias for display purposes.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which table holds salary in our sample data?</p><label><input type='radio' name='q138633246488576'> orders</label><label><input type='radio' name='q138633246488576'> employees</label><label><input type='radio' name='q138633246488576'> both</label><label><input type='radio' name='q138633246488576'> neither</label><p class="why">Salary is a column of employees(id, name, dept, salary, hired).</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-select">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><span></span><a class="btn small" href="/learn-sql/sql-where/">WHERE — filtering rows →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

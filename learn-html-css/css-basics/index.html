@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS basics — selectors and the box model — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="CSS basics — selectors and the box model: free interactive HTML &amp; CSS lesson with runnable code and quiz. Create two cards with a class, give them padding, a border, rounded corners, and space between them.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/css-basics/">
+<meta property="og:title" content="CSS basics — selectors and the box model — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="CSS basics — selectors and the box model: free interactive HTML &amp; CSS lesson with runnable code and quiz. Create two cards with a class, give them padding, a border, rounded corners, and space between them.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/css-basics/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › CSS basics — selectors and the box model</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class="on"><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class=""><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">CSS basics — selectors and the box model</h1>
+<p><span class="tag">Lesson 5 of 8</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>CSS controls presentation: colours, spacing, layout, and typography. HTML says what things are; CSS says how they look. Keeping the two separate means one stylesheet can restyle an entire site.</p>
+<h3>Rules and selectors</h3>
+<p>A CSS rule has a selector choosing elements, then declarations in braces: <code>p { color: navy; }</code>. Select by element name, by class with a dot (<code>.card</code>), or by id with a hash (<code>#header</code>). Classes are the workhorse because they can repeat; ids should be unique. When rules conflict, more specific selectors win, and later rules override earlier ones of equal strength — the cascade that gives CSS its name.</p>
+<h3>The box model</h3>
+<ul><li><code>content</code> is the text or image itself.</li><li><code>padding</code> is space inside the border.</li><li><code>border</code> wraps the padding.</li><li><code>margin</code> is space outside, separating neighbours.</li></ul>
+<p>By default, width applies to content only, so padding adds extra size. Setting <code>box-sizing: border-box</code> makes width include padding and border, which most developers apply everywhere for predictable sizing. Spacing done consistently — a small scale of values reused — is the quiet difference between a page that looks designed and one that looks assembled. Start with structure and spacing before decoration; beauty follows clarity.</p><h3>Organise your stylesheet</h3><p>Group rules logically: base styles first, then components, then utilities. Consistent naming and spacing make a stylesheet navigable as it grows. Avoid overly specific selectors that force later overrides with even stronger ones. A calm, predictable cascade is a gift to your future self when the design inevitably needs changes.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;style&gt;
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; margin: 24px; }
+  .card {
+    border: 2px solid teal;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+  .card h2 { color: teal; margin-top: 0; }
+&lt;/style&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;First Card&lt;/h2&gt;
+  &lt;p&gt;Padding gives this text room to breathe.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h2&gt;Second Card&lt;/h2&gt;
+  &lt;p&gt;Margin separates the cards from each other.&lt;/p&gt;
+&lt;/div&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Create two cards with a class, give them padding, a border, rounded corners, and space between them. Colour the headings.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does padding control?</p><label><input type='radio' name='q138633246483392'> Space outside the border</label><label><input type='radio' name='q138633246483392'> Space inside the border</label><label><input type='radio' name='q138633246483392'> Text size</label><label><input type='radio' name='q138633246483392'> Page width</label><p class="why">Padding sits between content and border.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which selector targets a class named card?</p><label><input type='radio' name='q138633246483712'> #card</label><label><input type='radio' name='q138633246483712'> .card</label><label><input type='radio' name='q138633246483712'> card</label><label><input type='radio' name='q138633246483712'> *card</label><p class="why">Class selectors begin with a dot.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does box-sizing: border-box do?</p><label><input type='radio' name='q138633246483840'> Removes borders</label><label><input type='radio' name='q138633246483840'> Makes width include padding and border</label><label><input type='radio' name='q138633246483840'> Centres the box</label><label><input type='radio' name='q138633246483840'> Hides overflow</label><p class="why">It makes sizing predictable by including padding and border in width.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="css-basics">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/forms/">← Forms — collecting input</a><a class="btn small" href="/learn-html-css/colors-and-fonts/">Colours and fonts →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

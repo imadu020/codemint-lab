@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Python Free — Interactive Course with Runnable Code | CodeMint</title><meta name="description" content="Free Python course: 12 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/">
+<meta property="og:title" content="Learn Python Free — Interactive Course with Runnable Code | CodeMint"><meta property="og:description" content="Free Python course: 12 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › Learn Python</p></div><section><div class="wrap">
+<h1 class="page">Learn Python free</h1>
+<p class="sub">Start programming with the world&#x27;s friendliest language — print, decide, loop, and build a real expense tracker. 12 interactive lessons — every one runs real code in your browser, with a quiz and XP.</p>
+<div id="course-progress"></div>
+<div class="grid"><a class="card" href="/learn-python/hello-python/">
+<span class="tag">Lesson 1</span><span class="tag">6 min</span>
+<h3>Hello, Python — print and comments</h3><p>Change the messages to introduce yourself: print your name, your city, and one goal for learning Python, each </p></a><a class="card" href="/learn-python/variables/">
+<span class="tag">Lesson 2</span><span class="tag">7 min</span>
+<h3>Variables — storing values</h3><p>Create variables for a book title, its author, and its page count. Print a sentence using all three, then incr</p></a><a class="card" href="/learn-python/numbers-and-math/">
+<span class="tag">Lesson 3</span><span class="tag">7 min</span>
+<h3>Numbers and maths</h3><p>A notebook costs 180 and a pen costs 60. Calculate the cost of 4 notebooks and 7 pens, then print the total an</p></a><a class="card" href="/learn-python/strings/">
+<span class="tag">Lesson 4</span><span class="tag">8 min</span>
+<h3>Strings — working with text</h3><p>Store a sentence in a variable. Print it in uppercase, print its length, check whether it contains the word &#</p></a><a class="card" href="/learn-python/input-and-types/">
+<span class="tag">Lesson 5</span><span class="tag">7 min</span>
+<h3>Input and types — data from the user</h3><p>Pretend two prices arrive as text: &#x27;450&#x27; and &#x27;275&#x27;. Convert both to numbers, add them, and</p></a><a class="card" href="/learn-python/conditionals/">
+<span class="tag">Lesson 6</span><span class="tag">8 min</span>
+<h3>Conditionals — making decisions</h3><p>Write a ticket pricer: age under 12 pays 200, age 12–59 pays 500, age 60 or over pays 300. Test it with ages 9</p></a><a class="card" href="/learn-python/loops/">
+<span class="tag">Lesson 7</span><span class="tag">8 min</span>
+<h3>Loops — repeating work</h3><p>Print the multiplication table for 7, from 7 x 1 to 7 x 10, using a for loop. Then use a while loop to count d</p></a><a class="card" href="/learn-python/lists/">
+<span class="tag">Lesson 8</span><span class="tag">8 min</span>
+<h3>Lists — ordered collections</h3><p>Create a list of five test scores. Print the highest, lowest, and average. Then append a sixth score and print</p></a><a class="card" href="/learn-python/dictionaries/">
+<span class="tag">Lesson 9</span><span class="tag">8 min</span>
+<h3>Dictionaries — labelled data</h3><p>Create a dictionary for a product with name, price, and stock. Increase the stock by 10, add a category key, t</p></a><a class="card" href="/learn-python/functions/">
+<span class="tag">Lesson 10</span><span class="tag">9 min</span>
+<h3>Functions — reusable building blocks</h3><p>Write a function celsius_to_fahrenheit(c) that returns c * 9 / 5 + 32. Call it for 0, 25, and 100 degrees and </p></a><a class="card" href="/learn-python/errors-and-debugging/">
+<span class="tag">Lesson 11</span><span class="tag">8 min</span>
+<h3>Errors and debugging</h3><p>Write code that tries to convert &#x27;250&#x27; and then &#x27;hello&#x27; to integers inside try/except, pri</p></a><a class="card" href="/learn-python/python-mini-project/">
+<span class="tag">Lesson 12</span><span class="tag">10 min</span>
+<h3>Mini project — expense tracker</h3><p>Extend the tracker: add two more expenses, print the largest single expense, and print a warning if the total </p></a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div id="cert-zone"></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ const total=12;
+ const mine=Object.keys(done).filter(k=>k.startsWith("python/")).length;
+ const pct=Math.round(mine/total*100);
+ document.getElementById("course-progress").innerHTML=
+  '<p style="font-weight:800;margin:0">Your progress: '+mine+' / '+total+' lessons ('+pct+'%)</p>'+
+  '<div class="progress"><i style="width:'+pct+'%"></i></div>';
+ if(mine>=total){
+  document.getElementById("cert-zone").innerHTML=
+  '<div class="cert"><p style="letter-spacing:2px;font-weight:800;color:#4A5A51">CERTIFICATE OF COMPLETION</p>'+
+  '<h2>Python Course</h2><p>This certifies that</p>'+
+  '<p class="name" id="cert-name">Your Name</p>'+
+  '<p>completed all '+total+' lessons of the CodeMint Python course.</p>'+
+  '<p style="color:#4A5A51;font-size:14px">Self-issued by CodeMint on completion of the free course. It records your learning; it is not an accredited qualification.</p>'+
+  '<p><input id="cert-input" placeholder="Type your name" style="padding:11px 15px;border:2px solid #DCE8E0;border-radius:11px;font-size:16px"> '+
+  '<button class="btn small" onclick="document.getElementById(\'cert-name\').textContent=document.getElementById(\'cert-input\').value||\'Your Name\';window.print()">Print certificate</button></p></div>';
+ }
+});
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

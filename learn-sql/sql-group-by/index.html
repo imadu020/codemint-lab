@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GROUP BY and HAVING — summaries per group — Learn SQL | CodeMint</title><meta name="description" content="GROUP BY and HAVING — summaries per group: free interactive SQL lesson with runnable code and quiz. Show each department with its total salary cost, keeping only departments whose total exceeds 200000">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-group-by/">
+<meta property="og:title" content="GROUP BY and HAVING — summaries per group — Learn SQL | CodeMint"><meta property="og:description" content="GROUP BY and HAVING — summaries per group: free interactive SQL lesson with runnable code and quiz. Show each department with its total salary cost, keeping only departments whose total exceeds 200000">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-group-by/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › GROUP BY and HAVING — summaries per group</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class="on"><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">GROUP BY and HAVING — summaries per group</h1>
+<p><span class="tag">Lesson 5 of 8</span><span class="tag">9 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Grouping splits rows into buckets and aggregates each bucket separately: headcount per department, sales per product. We use <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code> as before.</p>
+<h3>How GROUP BY works</h3>
+<p><code>SELECT dept, COUNT(*) FROM employees GROUP BY dept;</code> produces one row per department. Every selected column must either be in the GROUP BY list or inside an aggregate; otherwise the database cannot know which row's value to show. This rule confuses beginners, but it protects you from meaningless results.</p>
+<h3>Filtering groups with HAVING</h3>
+<ul><li><code>WHERE</code> filters rows before grouping.</li><li><code>HAVING</code> filters groups after aggregation, such as departments with more than five staff.</li><li>Both can appear together: WHERE narrows rows, GROUP BY buckets them, HAVING keeps qualifying buckets.</li></ul>
+<p>The logical order of a query is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT — remembering this sequence explains most SQL puzzles, including why aliases defined in SELECT may not work inside WHERE. Grouped reports answer management questions directly: which department costs most, which product sells best, where headcount is growing. Add ORDER BY on the aggregate to rank groups, and your query becomes a ready-made chart in text form.</p><h3>Name groups clearly</h3><p>Aliases turn cryptic output into a readable report: headcount, avg_salary, total_cost. Choose names a non-technical reader understands, and order groups by the measure that matters. A grouped query is often shared as a screenshot or export, so its column names carry the explanation when you are not present to interpret.</p><p>Start with one grouping column, verify the result against a simple count, and only then add complexity; layered verification keeps grouped reports trustworthy as questions grow harder.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT dept,
+       COUNT(*) AS headcount,
+       AVG(salary) AS avg_salary
+FROM employees
+GROUP BY dept
+ORDER BY headcount DESC;
+
+SELECT product, SUM(amount) AS revenue
+FROM orders
+GROUP BY product
+HAVING SUM(amount) &gt; 1000
+ORDER BY revenue DESC;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Show each department with its total salary cost, keeping only departments whose total exceeds 200000, ranked highest first.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What is the difference between WHERE and HAVING?</p><label><input type='radio' name='q138633246557760'> None</label><label><input type='radio' name='q138633246557760'> WHERE filters rows before grouping; HAVING filters groups after</label><label><input type='radio' name='q138633246557760'> HAVING is for text</label><label><input type='radio' name='q138633246557760'> WHERE runs last</label><p class="why">The timing of the filter is the key distinction.</p></div><div class="q" data-answer="1"><p style="font-weight:800">In a GROUP BY query, selected columns must be...?</p><label><input type='radio' name='q138633246558016'> Any column</label><label><input type='radio' name='q138633246558016'> Grouped columns or aggregates</label><label><input type='radio' name='q138633246558016'> Only the first column</label><label><input type='radio' name='q138633246558016'> Text only</label><p class="why">Other columns would be ambiguous across the group&#x27;s rows.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does GROUP BY dept produce?</p><label><input type='radio' name='q138633246558336'> One row per employee</label><label><input type='radio' name='q138633246558336'> One row per department</label><label><input type='radio' name='q138633246558336'> Sorted employees</label><label><input type='radio' name='q138633246558336'> Deleted duplicates only</label><p class="why">Each distinct dept value becomes one summary row.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-group-by">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-aggregates/">← Aggregates — COUNT, SUM, AVG</a><a class="btn small" href="/learn-sql/sql-joins/">JOINs — combining tables →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

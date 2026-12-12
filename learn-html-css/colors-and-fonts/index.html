@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colours and fonts — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="Colours and fonts: free interactive HTML &amp; CSS lesson with runnable code and quiz. Define two colour variables, style a heading with one, set comfortable line-height and max-width, an">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/colors-and-fonts/">
+<meta property="og:title" content="Colours and fonts — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="Colours and fonts: free interactive HTML &amp; CSS lesson with runnable code and quiz. Define two colour variables, style a heading with one, set comfortable line-height and max-width, an">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/colors-and-fonts/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › Colours and fonts</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class="on"><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class=""><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">Colours and fonts</h1>
+<p><span class="tag">Lesson 6 of 8</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Colour and typography set a page's character before a single word is read. They also decide whether text is readable at all, so craft and accessibility go together.</p>
+<h3>Specifying colour</h3>
+<ul><li>Names: <code>teal</code>, <code>navy</code>, <code>coral</code> — quick but limited.</li><li>Hex: <code>#0f766e</code> gives precise red, green, blue values.</li><li><code>rgb()</code> and <code>hsl()</code> express colour in other ways; hsl makes adjusting lightness intuitive.</li></ul>
+<p>Build a small palette: one primary colour, one accent, neutrals for text and backgrounds. Reusing few colours consistently looks intentional; a rainbow of one-off shades looks accidental. Custom properties store palette values once: <code>--brand: #0f766e;</code> then <code>color: var(--brand)</code>, so a rebrand edits one line.</p>
+<h3>Readable typography</h3>
+<p>Set a font stack like <code>font-family: Georgia, serif</code> so fallbacks exist. Body text around 16 to 18 pixels with line-height near 1.6 reads comfortably. Limit line length to roughly 65 characters; very long lines tire the eye. Contrast is non-negotiable: body text should reach a contrast ratio of at least 4.5 to 1 against its background, which rules out pale grey on white. Never convey meaning by colour alone — add labels or icons, because some visitors perceive colour differently. Beautiful and readable are the same goal.</p><h3>Test in real conditions</h3><p>Check your palette on a phone in bright light, not only on a calibrated monitor indoors. Subtle contrasts that look elegant at a desk can vanish outside. Likewise, read a full paragraph at your chosen size before committing. Design decisions should survive the conditions your visitors actually experience, including older screens and tired eyes.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;style&gt;
+  :root { --brand: #0f766e; --ink: #1f2937; }
+  body {
+    font-family: Georgia, serif;
+    color: var(--ink);
+    line-height: 1.6;
+    max-width: 65ch;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  h1 { color: var(--brand); }
+  .highlight { background: #ccfbf1; padding: 2px 6px; }
+&lt;/style&gt;
+&lt;h1&gt;Readable by Design&lt;/h1&gt;
+&lt;p&gt;Good typography is invisible: the reader thinks about
+&lt;span class=&quot;highlight&quot;&gt;the message&lt;/span&gt;, not the letters.&lt;/p&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Define two colour variables, style a heading with one, set comfortable line-height and max-width, and highlight a phrase.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What minimum contrast ratio should body text have?</p><label><input type='radio' name='q138633246484480'> 2 to 1</label><label><input type='radio' name='q138633246484480'> 4.5 to 1</label><label><input type='radio' name='q138633246484480'> 1 to 1</label><label><input type='radio' name='q138633246484480'> No standard</label><p class="why">WCAG guidance asks for at least 4.5:1 for normal text.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What do CSS custom properties help with?</p><label><input type='radio' name='q138633246484736'> Animation</label><label><input type='radio' name='q138633246484736'> Reusing values like brand colours from one definition</label><label><input type='radio' name='q138633246484736'> HTML structure</label><label><input type='radio' name='q138633246484736'> Loading fonts</label><p class="why">Variables store values once and reuse them everywhere.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why not convey meaning by colour alone?</p><label><input type='radio' name='q138633246485056'> Colour is expensive</label><label><input type='radio' name='q138633246485056'> Some visitors perceive colour differently</label><label><input type='radio' name='q138633246485056'> Browsers ignore colour</label><label><input type='radio' name='q138633246485056'> It slows pages</label><p class="why">Labels or icons ensure meaning survives colour-vision differences.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="colors-and-fonts">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/css-basics/">← CSS basics — selectors and the box model</a><a class="btn small" href="/learn-html-css/layout-flexbox/">Layout with Flexbox →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

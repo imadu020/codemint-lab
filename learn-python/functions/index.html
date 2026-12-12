@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functions — reusable building blocks — Learn Python | CodeMint</title><meta name="description" content="Functions — reusable building blocks: free interactive Python lesson with runnable code and quiz. Write a function celsius_to_fahrenheit(c) that returns c * 9 / 5 + 32. Call it for 0, 25, and 100 de">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/functions/">
+<meta property="og:title" content="Functions — reusable building blocks — Learn Python | CodeMint"><meta property="og:description" content="Functions — reusable building blocks: free interactive Python lesson with runnable code and quiz. Write a function celsius_to_fahrenheit(c) that returns c * 9 / 5 + 32. Call it for 0, 25, and 100 de">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/functions/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Functions — reusable building blocks</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class=""><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class=""><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class=""><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class=""><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class="on"><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class=""><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
+<article>
+<h1 class="page">Functions — reusable building blocks</h1>
+<p><span class="tag">Lesson 10 of 12</span><span class="tag">9 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>A function packages a piece of work under a name so you can run it whenever needed without repeating code. You have already used built-in functions like <code>print</code> and <code>len</code>; now you will write your own, which is where programs start to feel designed rather than improvised.</p>
+<h3>Defining and calling</h3>
+<p>Define with <code>def</code>, a name, brackets, and a colon, then indent the body. Defining does not run the code; calling the name with brackets does. Parameters are the inputs listed in the definition, and arguments are the actual values you pass when calling. A function can accept several parameters separated by commas.</p>
+<h3>Returning values</h3>
+<p><code>return</code> sends a result back to the caller and ends the function immediately. This differs from printing: a returned value can be stored, compared, or fed into another calculation, while printed text is only for humans to read. Most useful functions return something. If a function has no return, it returns the special value <code>None</code>.</p>
+<ul><li>Give functions verb names: <code>calculate_total</code>, <code>is_even</code>.</li><li>Keep each function focused on one job.</li><li>Variables created inside a function stay inside it — this is called local scope.</li><li>Default parameter values, like <code>def greet(name="friend")</code>, make arguments optional.</li></ul>
+<p>Breaking a program into small tested functions means when something breaks, you know which piece to inspect. That habit scales from homework scripts to professional systems.</p><h3>Test functions in isolation</h3><p>Call each new function with simple values whose answers you already know, including an edge case such as zero or an empty string. If it passes those, trust grows. If it fails, the small scope makes the fault easy to find. This test-first mindset, even informally, is one of the strongest differences between fragile scripts and dependable software.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="Python code editor">def greet(name):
+    return f&quot;Assalamu alaikum, {name}!&quot;
+
+def rectangle_area(width, height):
+    return width * height
+
+print(greet(&quot;Sara&quot;))
+area = rectangle_area(6, 4)
+print(&quot;Area:&quot;, area)
+print(&quot;Double area:&quot;, rectangle_area(6, 4) * 2)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Write a function celsius_to_fahrenheit(c) that returns c * 9 / 5 + 32. Call it for 0, 25, and 100 degrees and print each result.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does return do?</p><label><input type='radio' name='q138633246397312'> Prints a value</label><label><input type='radio' name='q138633246397312'> Sends a value back and ends the function</label><label><input type='radio' name='q138633246397312'> Restarts the function</label><label><input type='radio' name='q138633246397312'> Defines a parameter</label><p class="why">return hands a result to the caller and exits the function.</p></div><div class="q" data-answer="1"><p style="font-weight:800">When does a function body run?</p><label><input type='radio' name='q138633246397696'> When defined</label><label><input type='radio' name='q138633246397696'> When called</label><label><input type='radio' name='q138633246397696'> At import only</label><label><input type='radio' name='q138633246397696'> Never</label><p class="why">Defining registers the function; calling it executes the body.</p></div><div class="q" data-answer="2"><p style="font-weight:800">What does a function with no return give back?</p><label><input type='radio' name='q138633246398016'> 0</label><label><input type='radio' name='q138633246398016'> An empty string</label><label><input type='radio' name='q138633246398016'> None</label><label><input type='radio' name='q138633246398016'> An error</label><p class="why">Python returns None when there is no return statement.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="python" data-slug="functions">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/dictionaries/">← Dictionaries — labelled data</a><a class="btn small" href="/learn-python/errors-and-debugging/">Errors and debugging →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

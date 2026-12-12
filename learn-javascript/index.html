@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn JavaScript Free — Interactive Course with Runnable Code | CodeMint</title><meta name="description" content="Free JavaScript course: 12 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/">
+<meta property="og:title" content="Learn JavaScript Free — Interactive Course with Runnable Code | CodeMint"><meta property="og:description" content="Free JavaScript course: 12 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › Learn JavaScript</p></div><section><div class="wrap">
+<h1 class="page">Learn JavaScript free</h1>
+<p class="sub">Make web pages interactive — variables, arrays, functions, the DOM, and events, ending with a working to-do engine. 12 interactive lessons — every one runs real code in your browser, with a quiz and XP.</p>
+<div id="course-progress"></div>
+<div class="grid"><a class="card" href="/learn-javascript/hello-javascript/">
+<span class="tag">Lesson 1</span><span class="tag">6 min</span>
+<h3>Hello, JavaScript — console.log</h3><p>Print your name, your favourite subject, and the result of 15 * 4, each with console.log on its own line.</p></a><a class="card" href="/learn-javascript/js-variables/">
+<span class="tag">Lesson 2</span><span class="tag">7 min</span>
+<h3>Variables — let and const</h3><p>Declare a const for your country and a let for your age. Print both, increase the age by 1, and print it again</p></a><a class="card" href="/learn-javascript/js-numbers/">
+<span class="tag">Lesson 3</span><span class="tag">7 min</span>
+<h3>Numbers and maths</h3><p>Calculate the cost of 6 items at 145 each, print the total with toFixed(2), and print whether 27 is odd using </p></a><a class="card" href="/learn-javascript/js-strings/">
+<span class="tag">Lesson 4</span><span class="tag">8 min</span>
+<h3>Strings and template literals</h3><p>Store a sentence in a variable. Print it with a template literal, print its length, check if it includes the w</p></a><a class="card" href="/learn-javascript/js-arrays/">
+<span class="tag">Lesson 5</span><span class="tag">8 min</span>
+<h3>Arrays — lists of values</h3><p>Create an array of five scores. Print the highest using Math.max(...scores), add a sixth score with push, and </p></a><a class="card" href="/learn-javascript/js-objects/">
+<span class="tag">Lesson 6</span><span class="tag">8 min</span>
+<h3>Objects — labelled data</h3><p>Create an object for a book with title, author, and pages. Add a rating property, update the pages, and print </p></a><a class="card" href="/learn-javascript/js-conditionals/">
+<span class="tag">Lesson 7</span><span class="tag">8 min</span>
+<h3>Conditionals — decisions in code</h3><p>Write a delivery checker: orders of 2000 or more get free delivery, orders from 1000 get delivery for 150, sma</p></a><a class="card" href="/learn-javascript/js-loops/">
+<span class="tag">Lesson 8</span><span class="tag">8 min</span>
+<h3>Loops — for, while, and for...of</h3><p>Use a for loop to print the 6 times table up to 6 x 10. Then loop over an array of three cities with for...of </p></a><a class="card" href="/learn-javascript/js-functions/">
+<span class="tag">Lesson 9</span><span class="tag">9 min</span>
+<h3>Functions and arrow functions</h3><p>Write an arrow function square that returns n * n, and a function area(width, height). Print square(9) and are</p></a><a class="card" href="/learn-javascript/js-dom-basics/">
+<span class="tag">Lesson 10</span><span class="tag">9 min</span>
+<h3>DOM basics — changing the page</h3><p>Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set</p></a><a class="card" href="/learn-javascript/js-events/">
+<span class="tag">Lesson 11</span><span class="tag">9 min</span>
+<h3>Events — responding to users</h3><p>Extend the simulation: after three clicks print &#x27;Goal reached!&#x27;. Call click() enough times to trigge</p></a><a class="card" href="/learn-javascript/js-mini-project/">
+<span class="tag">Lesson 12</span><span class="tag">10 min</span>
+<h3>Mini project — to-do list logic</h3><p>Add a removeDone function that keeps only unfinished tasks, call it, and list the tasks again. Hint: reassign </p></a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div id="cert-zone"></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ const total=12;
+ const mine=Object.keys(done).filter(k=>k.startsWith("javascript/")).length;
+ const pct=Math.round(mine/total*100);
+ document.getElementById("course-progress").innerHTML=
+  '<p style="font-weight:800;margin:0">Your progress: '+mine+' / '+total+' lessons ('+pct+'%)</p>'+
+  '<div class="progress"><i style="width:'+pct+'%"></i></div>';
+ if(mine>=total){
+  document.getElementById("cert-zone").innerHTML=
+  '<div class="cert"><p style="letter-spacing:2px;font-weight:800;color:#4A5A51">CERTIFICATE OF COMPLETION</p>'+
+  '<h2>JavaScript Course</h2><p>This certifies that</p>'+
+  '<p class="name" id="cert-name">Your Name</p>'+
+  '<p>completed all '+total+' lessons of the CodeMint JavaScript course.</p>'+
+  '<p style="color:#4A5A51;font-size:14px">Self-issued by CodeMint on completion of the free course. It records your learning; it is not an accredited qualification.</p>'+
+  '<p><input id="cert-input" placeholder="Type your name" style="padding:11px 15px;border:2px solid #DCE8E0;border-radius:11px;font-size:16px"> '+
+  '<button class="btn small" onclick="document.getElementById(\'cert-name\').textContent=document.getElementById(\'cert-input\').value||\'Your Name\';window.print()">Print certificate</button></p></div>';
+ }
+});
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

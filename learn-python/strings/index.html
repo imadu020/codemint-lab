@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strings — working with text — Learn Python | CodeMint</title><meta name="description" content="Strings — working with text: free interactive Python lesson with runnable code and quiz. Store a sentence in a variable. Print it in uppercase, print its length, check whether it contains t">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/strings/">
+<meta property="og:title" content="Strings — working with text — Learn Python | CodeMint"><meta property="og:description" content="Strings — working with text: free interactive Python lesson with runnable code and quiz. Store a sentence in a variable. Print it in uppercase, print its length, check whether it contains t">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/strings/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Strings — working with text</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class=""><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class=""><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class="on"><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class=""><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class=""><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class=""><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
+<article>
+<h1 class="page">Strings — working with text</h1>
+<p><span class="tag">Lesson 4 of 12</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>A string is a sequence of characters: letters, digits, spaces, and punctuation wrapped in quotes. Names, messages, addresses, and whole articles are strings. Python gives you powerful tools to measure, combine, slice, and reshape them.</p>
+<h3>Combining and repeating</h3>
+<p>The <code>+</code> operator joins strings end to end, called concatenation: <code>"Good " + "morning"</code> gives <code>"Good morning"</code>. Notice the space must be included by you. Multiplying a string repeats it: <code>"ha" * 3</code> gives <code>"hahaha"</code>, handy for borders and patterns. Modern Python prefers f-strings for mixing text and values: <code>f"Hello, {name}!"</code> inserts the variable directly inside the braces, which reads far more clearly than joining many pieces.</p>
+<h3>Useful string methods</h3>
+<ul><li><code>len(text)</code> counts characters, including spaces.</li><li><code>text.upper()</code> and <code>text.lower()</code> change case.</li><li><code>text.strip()</code> removes surrounding spaces, vital for user input.</li><li><code>text.replace("old", "new")</code> swaps one part for another.</li><li><code>"cat" in text</code> checks whether a word appears, returning True or False.</li></ul>
+<h3>Indexing and slicing</h3>
+<p>Each character has a position starting at 0, so <code>word[0]</code> is the first letter and <code>word[-1]</code> is the last. A slice such as <code>word[0:3]</code> takes characters from index 0 up to but not including 3. Strings cannot be changed in place; methods return new strings, so store the result if you want to keep it. These small tools combine into text cleaning, formatting reports, and validating input.</p><h3>Cleaning real text</h3><p>User text arrives messy: extra spaces, mixed capitalisation, and inconsistent spelling. A typical cleaning chain strips spaces, normalises case for comparison, and only then checks content. Keep the original for display and the cleaned version for matching. Separating display text from comparison text prevents embarrassing bugs where a correct name is rejected merely because it was typed with a trailing space.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="Python code editor">name = &quot;  Fatima Noor  &quot;
+clean = name.strip()
+print(f&quot;Hello, {clean}!&quot;)
+print(&quot;Letters:&quot;, len(clean))
+print(clean.upper())
+print(&quot;First letter:&quot;, clean[0])
+print(&quot;-&quot; * 20)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Store a sentence in a variable. Print it in uppercase, print its length, check whether it contains the word &#x27;Python&#x27;, and print its first five characters.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does len(&quot;hello&quot;) return?</p><label><input type='radio' name='q138633246326016'> 4</label><label><input type='radio' name='q138633246326016'> 5</label><label><input type='radio' name='q138633246326016'> 6</label><label><input type='radio' name='q138633246326016'> An error</label><p class="why">There are five characters in the word hello.</p></div><div class="q" data-answer="0"><p style="font-weight:800">What is &quot;ab&quot; * 3?</p><label><input type='radio' name='q138633246326208'> ababab</label><label><input type='radio' name='q138633246326208'> ab3</label><label><input type='radio' name='q138633246326208'> aabb</label><label><input type='radio' name='q138633246326208'> An error</label><p class="why">Multiplying a string repeats it that many times.</p></div><div class="q" data-answer="0"><p style="font-weight:800">In word = &quot;Python&quot;, what is word[0]?</p><label><input type='radio' name='q138633246326464'> P</label><label><input type='radio' name='q138633246326464'> y</label><label><input type='radio' name='q138633246326464'> n</label><label><input type='radio' name='q138633246326464'> Python</label><p class="why">Indexing starts at 0, so index 0 is the first character.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="python" data-slug="strings">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/numbers-and-math/">← Numbers and maths</a><a class="btn small" href="/learn-python/input-and-types/">Input and types — data from the user →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn SQL Free — Interactive Course with Runnable Code | CodeMint</title><meta name="description" content="Free SQL course: 8 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/">
+<meta property="og:title" content="Learn SQL Free — Interactive Course with Runnable Code | CodeMint"><meta property="og:description" content="Free SQL course: 8 interactive lessons with in-browser code, quizzes, XP and a completion certificate. No sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › Learn SQL</p></div><section><div class="wrap">
+<h1 class="page">Learn SQL free</h1>
+<p class="sub">Ask real questions of data — filter, sort, summarise, join, and report on employees and orders like an analyst. 8 interactive lessons — every one runs real code in your browser, with a quiz and XP.</p>
+<div id="course-progress"></div>
+<div class="grid"><a class="card" href="/learn-sql/sql-select/">
+<span class="tag">Lesson 1</span><span class="tag">7 min</span>
+<h3>SELECT — reading data</h3><p>Select the name and salary of every employee, then select all columns from orders. Notice which columns each t</p></a><a class="card" href="/learn-sql/sql-where/">
+<span class="tag">Lesson 2</span><span class="tag">8 min</span>
+<h3>WHERE — filtering rows</h3><p>Find employees in the Engineering department earning at least 60000. Then find orders with amount over 1000.</p></a><a class="card" href="/learn-sql/sql-order-limit/">
+<span class="tag">Lesson 3</span><span class="tag">7 min</span>
+<h3>ORDER BY and LIMIT — sorting and top results</h3><p>List the three most recently hired employees, and the five largest orders by amount.</p></a><a class="card" href="/learn-sql/sql-aggregates/">
+<span class="tag">Lesson 4</span><span class="tag">8 min</span>
+<h3>Aggregates — COUNT, SUM, AVG</h3><p>Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount rounded to</p></a><a class="card" href="/learn-sql/sql-group-by/">
+<span class="tag">Lesson 5</span><span class="tag">9 min</span>
+<h3>GROUP BY and HAVING — summaries per group</h3><p>Show each department with its total salary cost, keeping only departments whose total exceeds 200000, ranked h</p></a><a class="card" href="/learn-sql/sql-joins/">
+<span class="tag">Lesson 6</span><span class="tag">9 min</span>
+<h3>JOINs — combining tables</h3><p>List each order with the employee name and product, largest amount first. Then find employees with no orders u</p></a><a class="card" href="/learn-sql/sql-insert-update/">
+<span class="tag">Lesson 7</span><span class="tag">8 min</span>
+<h3>INSERT, UPDATE, DELETE — changing data</h3><p>Insert a new order for employee_id 1 with product &#x27;Notebook&#x27; and amount 250, then select it back to </p></a><a class="card" href="/learn-sql/sql-project/">
+<span class="tag">Lesson 8</span><span class="tag">10 min</span>
+<h3>Project — reporting queries</h3><p>Write three reports: departments ranked by total salary, employees hired since 2023 ordered by hired date, and</p></a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div id="cert-zone"></div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ const total=8;
+ const mine=Object.keys(done).filter(k=>k.startsWith("sql/")).length;
+ const pct=Math.round(mine/total*100);
+ document.getElementById("course-progress").innerHTML=
+  '<p style="font-weight:800;margin:0">Your progress: '+mine+' / '+total+' lessons ('+pct+'%)</p>'+
+  '<div class="progress"><i style="width:'+pct+'%"></i></div>';
+ if(mine>=total){
+  document.getElementById("cert-zone").innerHTML=
+  '<div class="cert"><p style="letter-spacing:2px;font-weight:800;color:#4A5A51">CERTIFICATE OF COMPLETION</p>'+
+  '<h2>SQL Course</h2><p>This certifies that</p>'+
+  '<p class="name" id="cert-name">Your Name</p>'+
+  '<p>completed all '+total+' lessons of the CodeMint SQL course.</p>'+
+  '<p style="color:#4A5A51;font-size:14px">Self-issued by CodeMint on completion of the free course. It records your learning; it is not an accredited qualification.</p>'+
+  '<p><input id="cert-input" placeholder="Type your name" style="padding:11px 15px;border:2px solid #DCE8E0;border-radius:11px;font-size:16px"> '+
+  '<button class="btn small" onclick="document.getElementById(\'cert-name\').textContent=document.getElementById(\'cert-input\').value||\'Your Name\';window.print()">Print certificate</button></p></div>';
+ }
+});
+</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

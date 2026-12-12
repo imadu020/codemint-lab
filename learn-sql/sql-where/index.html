@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHERE — filtering rows — Learn SQL | CodeMint</title><meta name="description" content="WHERE — filtering rows: free interactive SQL lesson with runnable code and quiz. Find employees in the Engineering department earning at least 60000. Then find orders with amount ov">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-where/">
+<meta property="og:title" content="WHERE — filtering rows — Learn SQL | CodeMint"><meta property="og:description" content="WHERE — filtering rows: free interactive SQL lesson with runnable code and quiz. Find employees in the Engineering department earning at least 60000. Then find orders with amount ov">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-where/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › WHERE — filtering rows</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class="on"><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">WHERE — filtering rows</h1>
+<p><span class="tag">Lesson 2 of 8</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Filtering is where SQL becomes powerful: instead of every row, you ask for exactly the rows matching a condition. Our tables remain <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>
+<h3>Comparison conditions</h3>
+<p>Add <code>WHERE</code> after the table name: <code>SELECT name FROM employees WHERE dept = 'Sales';</code>. Text values use single quotes. Numbers compare with <code>=</code>, <code>&lt;&gt;</code> for not equal, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, and <code>&lt;=</code>. Dates compare the same way, so <code>WHERE hired &gt;= '2023-01-01'</code> finds recent joiners.</p>
+<h3>Combining conditions</h3>
+<ul><li><code>AND</code> requires both conditions; <code>OR</code> requires either.</li><li>Use brackets to make grouping explicit when mixing AND and OR.</li><li><code>IN ('Sales', 'Support')</code> matches any value in a list.</li><li><code>BETWEEN 40000 AND 60000</code> includes both ends.</li><li><code>LIKE 'A%'</code> matches text patterns, where % means any characters.</li><li><code>IS NULL</code> finds missing values; <code>= NULL</code> never works.</li></ul>
+<p>Precision matters: a filter slightly too broad leaks rows into a report, and slightly too narrow hides people who should appear. Test boundary values deliberately — an employee earning exactly the threshold should behave as your condition intends. Reading your WHERE clause aloud as a plain sentence is a simple, effective correctness check.</p><h3>Beware silent mismatches</h3><p>A filter with a misspelled department returns zero rows without any error, which can look like a genuine result. If a query unexpectedly returns nothing, remove conditions one at a time to find the culprit. Checking distinct values in a column confirms exact spellings before you build reports on them.</p><p>Keep conditions as simple as the question allows; every extra clause is another place for logic to drift from the business rule it claims to represent.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT name, dept, salary
+FROM employees
+WHERE dept = &#x27;Sales&#x27; AND salary &gt; 50000;
+
+SELECT name, hired
+FROM employees
+WHERE hired &gt;= &#x27;2023-01-01&#x27;;
+
+SELECT * FROM orders
+WHERE amount BETWEEN 100 AND 500;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Find employees in the Engineering department earning at least 60000. Then find orders with amount over 1000.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">How are text values written in SQL conditions?</p><label><input type='radio' name='q138633246488960'> Double quotes</label><label><input type='radio' name='q138633246488960'> Single quotes</label><label><input type='radio' name='q138633246488960'> No quotes</label><label><input type='radio' name='q138633246488960'> Brackets</label><p class="why">SQL string literals use single quotes.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does BETWEEN 100 AND 500 include?</p><label><input type='radio' name='q138633246489344'> Only 100 and 500</label><label><input type='radio' name='q138633246489344'> Everything from 100 to 500 inclusive</label><label><input type='radio' name='q138633246489344'> Only values strictly inside</label><label><input type='radio' name='q138633246489344'> Nothing</label><p class="why">BETWEEN includes both endpoints.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you test for a missing value?</p><label><input type='radio' name='q138633246489536'> = NULL</label><label><input type='radio' name='q138633246489536'> IS NULL</label><label><input type='radio' name='q138633246489536'> == NULL</label><label><input type='radio' name='q138633246489536'> LIKE NULL</label><p class="why">NULL needs IS NULL because comparisons with NULL are never true.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-where">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-select/">← SELECT — reading data</a><a class="btn small" href="/learn-sql/sql-order-limit/">ORDER BY and LIMIT — sorting and top results →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strings and template literals — Learn JavaScript | CodeMint</title><meta name="description" content="Strings and template literals: free interactive JavaScript lesson with runnable code and quiz. Store a sentence in a variable. Print it with a template literal, print its length, check if it incl">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-strings/">
+<meta property="og:title" content="Strings and template literals — Learn JavaScript | CodeMint"><meta property="og:description" content="Strings and template literals: free interactive JavaScript lesson with runnable code and quiz. Store a sentence in a variable. Print it with a template literal, print its length, check if it incl">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-strings/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Strings and template literals</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class="on"><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">Strings and template literals</h1>
+<p><span class="tag">Lesson 4 of 12</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Strings hold text: names, messages, labels, and whole paragraphs. You can write them with single quotes, double quotes, or backticks. Backticks unlock template literals, the modern way to build messages.</p>
+<h3>Template literals</h3>
+<p>Inside backticks, <code>${name}</code> inserts a value directly: <code>`Hello, ${name}!`</code>. Any expression works inside the braces, even calculations like <code>${price * qty}</code>. Template literals can also span multiple lines without special symbols, which keeps long messages readable.</p>
+<h3>Useful properties and methods</h3>
+<ul><li><code>text.length</code> counts characters.</li><li><code>text.toUpperCase()</code> and <code>toLowerCase()</code> change case.</li><li><code>text.trim()</code> removes surrounding spaces from user input.</li><li><code>text.includes("cat")</code> tests whether a part appears.</li><li><code>text.slice(0, 3)</code> extracts a section; the end index is excluded.</li><li><code>text.replace("old", "new")</code> swaps the first match.</li></ul>
+<h3>Indexing</h3>
+<p>Characters are numbered from 0, so <code>word[0]</code> is the first letter. Strings are immutable: methods return new strings rather than changing the original, so store the result if you need it. Combining trim, case changes, and includes lets you clean and check real user input — for example, normalising an email address before comparing it. Small text tools like these sit inside almost every web form you have ever used.</p><h3>Normalise before comparing</h3><p>When checking user text, trim it and convert case before comparison so that ' Yes ', 'yes', and 'YES' can match intentionally. Keep the original for display. Decide which differences matter for your purpose: passwords are case-sensitive, but search terms usually are not. Thoughtful normalisation makes interfaces feel forgiving without becoming careless about meaning.</p><p>Try each method on the same sample sentence and predict the output first; prediction turns passive reading into active learning and exposes misunderstandings immediately.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">const name = &quot;  Yusuf  &quot;;
+const clean = name.trim();
+console.log(`Hello, ${clean}!`);
+console.log(&quot;Length:&quot;, clean.length);
+console.log(clean.toUpperCase());
+console.log(&quot;Starts with Y?&quot;, clean.startsWith(&quot;Y&quot;));
+console.log(`2 + 3 = ${2 + 3}`);</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Store a sentence in a variable. Print it with a template literal, print its length, check if it includes the word &#x27;code&#x27;, and print it in lowercase.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="2"><p style="font-weight:800">Which quotes create a template literal?</p><label><input type='radio' name='q138633246403712'> Single quotes</label><label><input type='radio' name='q138633246403712'> Double quotes</label><label><input type='radio' name='q138633246403712'> Backticks</label><label><input type='radio' name='q138633246403712'> Brackets</label><p class="why">Template literals use backticks and ${} for inserted values.</p></div><div class="q" data-answer="0"><p style="font-weight:800">What does &quot; hello &quot;.trim() return?</p><label><input type='radio' name='q138633246404096'> &quot;hello&quot;</label><label><input type='radio' name='q138633246404096'> &quot; hello&quot;</label><label><input type='radio' name='q138633246404096'> &quot;hello &quot;</label><label><input type='radio' name='q138633246404096'> An error</label><p class="why">trim removes whitespace from both ends.</p></div><div class="q" data-answer="0"><p style="font-weight:800">For word = &quot;Code&quot;, what is word[0]?</p><label><input type='radio' name='q138633246404416'> C</label><label><input type='radio' name='q138633246404416'> o</label><label><input type='radio' name='q138633246404416'> e</label><label><input type='radio' name='q138633246404416'> Code</label><p class="why">Indexing starts at 0, so index 0 is the first character.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-strings">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-numbers/">← Numbers and maths</a><a class="btn small" href="/learn-javascript/js-arrays/">Arrays — lists of values →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

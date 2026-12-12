@@ -1,0 +1,2853 @@
+{
+  "specs": [
+    {
+      "id": "sum-two",
+      "title": "Sum of Two Numbers",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(a, b) that returns the sum of a and b.",
+      "hint": "Use the + operator.",
+      "tests": [
+        [
+          [
+            2,
+            3
+          ],
+          5
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          0
+        ],
+        [
+          [
+            10,
+            -4
+          ],
+          6
+        ]
+      ],
+      "js": {
+        "starter": "function solve(a, b) {\n  // your code\n}",
+        "solution": "function solve(a, b) { return a + b; }"
+      },
+      "py": {
+        "starter": "def solve(a, b):\n    # your code\n    pass",
+        "solution": "def solve(a, b):\n    return a + b"
+      }
+    },
+    {
+      "id": "square-number",
+      "title": "Square a Number",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(n) that returns n multiplied by itself.",
+      "hint": "Multiply n by n.",
+      "tests": [
+        [
+          [
+            3
+          ],
+          9
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ],
+        [
+          [
+            -4
+          ],
+          16
+        ],
+        [
+          [
+            12
+          ],
+          144
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) { return n * n; }"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    return n * n"
+      }
+    },
+    {
+      "id": "is-even",
+      "title": "Is It Even?",
+      "level": "Easy",
+      "topic": "Logic",
+      "prompt": "Write function solve(n) that returns true if n is even, otherwise false.",
+      "hint": "Check the remainder when n is divided by 2.",
+      "tests": [
+        [
+          [
+            4
+          ],
+          true
+        ],
+        [
+          [
+            7
+          ],
+          false
+        ],
+        [
+          [
+            0
+          ],
+          true
+        ],
+        [
+          [
+            -2
+          ],
+          true
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) { return n % 2 === 0; }"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    return n % 2 == 0"
+      }
+    },
+    {
+      "id": "max-of-two",
+      "title": "Larger of Two",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(a, b) that returns the larger of the two numbers.",
+      "hint": "Compare a and b, or use a built-in maximum.",
+      "tests": [
+        [
+          [
+            3,
+            9
+          ],
+          9
+        ],
+        [
+          [
+            10,
+            2
+          ],
+          10
+        ],
+        [
+          [
+            5,
+            5
+          ],
+          5
+        ],
+        [
+          [
+            -1,
+            -8
+          ],
+          -1
+        ]
+      ],
+      "js": {
+        "starter": "function solve(a, b) {\n  // your code\n}",
+        "solution": "function solve(a, b) { return Math.max(a, b); }"
+      },
+      "py": {
+        "starter": "def solve(a, b):\n    # your code\n    pass",
+        "solution": "def solve(a, b):\n    return max(a, b)"
+      }
+    },
+    {
+      "id": "absolute-value",
+      "title": "Absolute Value",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(n) that returns the absolute value of n (its distance from zero).",
+      "hint": "Negative numbers become positive; positive numbers stay the same.",
+      "tests": [
+        [
+          [
+            -7
+          ],
+          7
+        ],
+        [
+          [
+            5
+          ],
+          5
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ],
+        [
+          [
+            -100
+          ],
+          100
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) { return Math.abs(n); }"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    return abs(n)"
+      }
+    },
+    {
+      "id": "count-vowels",
+      "title": "Count the Vowels",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns how many vowels (a, e, i, o, u) are in the string s. Uppercase vowels count too.",
+      "hint": "Lowercase the string first, then check each character.",
+      "tests": [
+        [
+          [
+            "hello"
+          ],
+          2
+        ],
+        [
+          [
+            "AEIOU"
+          ],
+          5
+        ],
+        [
+          [
+            "xyz"
+          ],
+          0
+        ],
+        [
+          [
+            "Programming"
+          ],
+          3
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s.toLowerCase().split('').filter(c => 'aeiou'.includes(c)).length; }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')"
+      }
+    },
+    {
+      "id": "reverse-string",
+      "title": "Reverse a String",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns the string s reversed.",
+      "hint": "Turn the string into a list of characters, reverse it, and join it back.",
+      "tests": [
+        [
+          [
+            "abc"
+          ],
+          "cba"
+        ],
+        [
+          [
+            "hello"
+          ],
+          "olleh"
+        ],
+        [
+          [
+            "a"
+          ],
+          "a"
+        ],
+        [
+          [
+            "12345"
+          ],
+          "54321"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s.split('').reverse().join(''); }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return s[::-1]"
+      }
+    },
+    {
+      "id": "shout",
+      "title": "Shout It",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns s in UPPERCASE with an exclamation mark at the end.",
+      "hint": "Convert to uppercase, then add '!'.",
+      "tests": [
+        [
+          [
+            "hello"
+          ],
+          "HELLO!"
+        ],
+        [
+          [
+            "yes"
+          ],
+          "YES!"
+        ],
+        [
+          [
+            "CodeMint"
+          ],
+          "CODEMINT!"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s.toUpperCase() + '!'; }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return s.upper() + '!'"
+      }
+    },
+    {
+      "id": "repeat-word",
+      "title": "Repeat a Word",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(word, n) that returns the word repeated n times with no spaces between copies.",
+      "hint": "Most languages can repeat a string directly.",
+      "tests": [
+        [
+          [
+            "ha",
+            3
+          ],
+          "hahaha"
+        ],
+        [
+          [
+            "ab",
+            2
+          ],
+          "abab"
+        ],
+        [
+          [
+            "x",
+            1
+          ],
+          "x"
+        ],
+        [
+          [
+            "go",
+            0
+          ],
+          ""
+        ]
+      ],
+      "js": {
+        "starter": "function solve(word, n) {\n  // your code\n}",
+        "solution": "function solve(word, n) { return word.repeat(n); }"
+      },
+      "py": {
+        "starter": "def solve(word, n):\n    # your code\n    pass",
+        "solution": "def solve(word, n):\n    return word * n"
+      }
+    },
+    {
+      "id": "sum-array",
+      "title": "Sum of a List",
+      "level": "Easy",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the sum of all numbers in the list arr. An empty list sums to 0.",
+      "hint": "Start from 0 and add each number.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          6
+        ],
+        [
+          [
+            []
+          ],
+          0
+        ],
+        [
+          [
+            [
+              10,
+              -5,
+              5
+            ]
+          ],
+          10
+        ],
+        [
+          [
+            [
+              7
+            ]
+          ],
+          7
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return arr.reduce((total, x) => total + x, 0); }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return sum(arr)"
+      }
+    },
+    {
+      "id": "largest-in-array",
+      "title": "Largest in a List",
+      "level": "Easy",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the largest number in the non-empty list arr.",
+      "hint": "Track the biggest value seen so far, or use a built-in maximum.",
+      "tests": [
+        [
+          [
+            [
+              3,
+              9,
+              2
+            ]
+          ],
+          9
+        ],
+        [
+          [
+            [
+              -5,
+              -1,
+              -9
+            ]
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              42
+            ]
+          ],
+          42
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          4
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return Math.max(...arr); }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return max(arr)"
+      }
+    },
+    {
+      "id": "count-positive",
+      "title": "Count Positives",
+      "level": "Easy",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns how many numbers in arr are greater than 0.",
+      "hint": "Check each number and count the ones above zero.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              -2,
+              3,
+              0
+            ]
+          ],
+          2
+        ],
+        [
+          [
+            [
+              -1,
+              -2
+            ]
+          ],
+          0
+        ],
+        [
+          [
+            [
+              5,
+              6,
+              7
+            ]
+          ],
+          3
+        ],
+        [
+          [
+            []
+          ],
+          0
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return arr.filter(x => x > 0).length; }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return sum(1 for x in arr if x > 0)"
+      }
+    },
+    {
+      "id": "contains-item",
+      "title": "Does It Contain?",
+      "level": "Easy",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr, target) that returns true if target is in the list arr, otherwise false.",
+      "hint": "Search the list for the target value.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            2
+          ],
+          true
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          false
+        ],
+        [
+          [
+            [
+              "a",
+              "b"
+            ],
+            "b"
+          ],
+          true
+        ],
+        [
+          [
+            [],
+            1
+          ],
+          false
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr, target) {\n  // your code\n}",
+        "solution": "function solve(arr, target) { return arr.includes(target); }"
+      },
+      "py": {
+        "starter": "def solve(arr, target):\n    # your code\n    pass",
+        "solution": "def solve(arr, target):\n    return target in arr"
+      }
+    },
+    {
+      "id": "is-palindrome",
+      "title": "Palindrome Check",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns true if the lowercase string s reads the same forwards and backwards, otherwise false.",
+      "hint": "Compare the string with its reverse.",
+      "tests": [
+        [
+          [
+            "racecar"
+          ],
+          true
+        ],
+        [
+          [
+            "hello"
+          ],
+          false
+        ],
+        [
+          [
+            "madam"
+          ],
+          true
+        ],
+        [
+          [
+            "ab"
+          ],
+          false
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s === s.split('').reverse().join(''); }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return s == s[::-1]"
+      }
+    },
+    {
+      "id": "fizzbuzz-number",
+      "title": "FizzBuzz Number",
+      "level": "Easy",
+      "topic": "Logic",
+      "prompt": "Write function solve(n) that returns 'FizzBuzz' if n is divisible by both 3 and 5, 'Fizz' if only by 3, 'Buzz' if only by 5, and otherwise the number n as a string.",
+      "hint": "Check divisibility by 15 first.",
+      "tests": [
+        [
+          [
+            15
+          ],
+          "FizzBuzz"
+        ],
+        [
+          [
+            9
+          ],
+          "Fizz"
+        ],
+        [
+          [
+            10
+          ],
+          "Buzz"
+        ],
+        [
+          [
+            7
+          ],
+          "7"
+        ],
+        [
+          [
+            30
+          ],
+          "FizzBuzz"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) {\n  if (n % 15 === 0) return 'FizzBuzz';\n  if (n % 3 === 0) return 'Fizz';\n  if (n % 5 === 0) return 'Buzz';\n  return String(n);\n}"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)"
+      }
+    },
+    {
+      "id": "grade-result",
+      "title": "Pass or Fail",
+      "level": "Easy",
+      "topic": "Logic",
+      "prompt": "Write function solve(score) that returns 'Pass' if score is 50 or more, otherwise 'Fail'.",
+      "hint": "One comparison decides it.",
+      "tests": [
+        [
+          [
+            50
+          ],
+          "Pass"
+        ],
+        [
+          [
+            49
+          ],
+          "Fail"
+        ],
+        [
+          [
+            100
+          ],
+          "Pass"
+        ],
+        [
+          [
+            0
+          ],
+          "Fail"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(score) {\n  // your code\n}",
+        "solution": "function solve(score) { return score >= 50 ? 'Pass' : 'Fail'; }"
+      },
+      "py": {
+        "starter": "def solve(score):\n    # your code\n    pass",
+        "solution": "def solve(score):\n    return 'Pass' if score >= 50 else 'Fail'"
+      }
+    },
+    {
+      "id": "minutes-to-seconds",
+      "title": "Minutes to Seconds",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(minutes) that returns how many seconds are in that many minutes.",
+      "hint": "There are 60 seconds in a minute.",
+      "tests": [
+        [
+          [
+            1
+          ],
+          60
+        ],
+        [
+          [
+            5
+          ],
+          300
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ],
+        [
+          [
+            90
+          ],
+          5400
+        ]
+      ],
+      "js": {
+        "starter": "function solve(minutes) {\n  // your code\n}",
+        "solution": "function solve(minutes) { return minutes * 60; }"
+      },
+      "py": {
+        "starter": "def solve(minutes):\n    # your code\n    pass",
+        "solution": "def solve(minutes):\n    return minutes * 60"
+      }
+    },
+    {
+      "id": "rectangle-area",
+      "title": "Rectangle Area",
+      "level": "Easy",
+      "topic": "Math",
+      "prompt": "Write function solve(width, height) that returns the area of a rectangle with the given width and height.",
+      "hint": "Area is width times height.",
+      "tests": [
+        [
+          [
+            4,
+            5
+          ],
+          20
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            10,
+            3
+          ],
+          30
+        ],
+        [
+          [
+            7,
+            0
+          ],
+          0
+        ]
+      ],
+      "js": {
+        "starter": "function solve(width, height) {\n  // your code\n}",
+        "solution": "function solve(width, height) { return width * height; }"
+      },
+      "py": {
+        "starter": "def solve(width, height):\n    # your code\n    pass",
+        "solution": "def solve(width, height):\n    return width * height"
+      }
+    },
+    {
+      "id": "last-element",
+      "title": "Last Element",
+      "level": "Easy",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the last element of the non-empty list arr.",
+      "hint": "The last index is the length minus one.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          3
+        ],
+        [
+          [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "b"
+        ],
+        [
+          [
+            [
+              99
+            ]
+          ],
+          99
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return arr[arr.length - 1]; }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return arr[-1]"
+      }
+    },
+    {
+      "id": "join-words",
+      "title": "Join the Words",
+      "level": "Easy",
+      "topic": "Strings",
+      "prompt": "Write function solve(words) that joins the list of words into one string separated by single spaces.",
+      "hint": "Join with a space as the separator.",
+      "tests": [
+        [
+          [
+            [
+              "hello",
+              "world"
+            ]
+          ],
+          "hello world"
+        ],
+        [
+          [
+            [
+              "one"
+            ]
+          ],
+          "one"
+        ],
+        [
+          [
+            [
+              "a",
+              "b",
+              "c"
+            ]
+          ],
+          "a b c"
+        ],
+        [
+          [
+            []
+          ],
+          ""
+        ]
+      ],
+      "js": {
+        "starter": "function solve(words) {\n  // your code\n}",
+        "solution": "function solve(words) { return words.join(' '); }"
+      },
+      "py": {
+        "starter": "def solve(words):\n    # your code\n    pass",
+        "solution": "def solve(words):\n    return ' '.join(words)"
+      }
+    },
+    {
+      "id": "factorial",
+      "title": "Factorial",
+      "level": "Medium",
+      "topic": "Math",
+      "prompt": "Write function solve(n) that returns n! (n factorial) for a non-negative integer n. 0! is 1.",
+      "hint": "Multiply all numbers from 1 to n.",
+      "tests": [
+        [
+          [
+            5
+          ],
+          120
+        ],
+        [
+          [
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1
+          ],
+          1
+        ],
+        [
+          [
+            6
+          ],
+          720
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) {\n  let result = 1;\n  for (let i = 2; i <= n; i++) result *= i;\n  return result;\n}"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result"
+      }
+    },
+    {
+      "id": "fibonacci",
+      "title": "Fibonacci Number",
+      "level": "Medium",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(n) that returns the n-th Fibonacci number, where solve(0) is 0 and solve(1) is 1.",
+      "hint": "Keep the last two values and step forward n times.",
+      "tests": [
+        [
+          [
+            0
+          ],
+          0
+        ],
+        [
+          [
+            1
+          ],
+          1
+        ],
+        [
+          [
+            6
+          ],
+          8
+        ],
+        [
+          [
+            10
+          ],
+          55
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) { const next = a + b; a = b; b = next; }\n  return a;\n}"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+      }
+    },
+    {
+      "id": "is-prime",
+      "title": "Prime Check",
+      "level": "Medium",
+      "topic": "Math",
+      "prompt": "Write function solve(n) that returns true if n is a prime number, otherwise false.",
+      "hint": "Try dividing n by every number from 2 up to its square root.",
+      "tests": [
+        [
+          [
+            2
+          ],
+          true
+        ],
+        [
+          [
+            7
+          ],
+          true
+        ],
+        [
+          [
+            9
+          ],
+          false
+        ],
+        [
+          [
+            1
+          ],
+          false
+        ],
+        [
+          [
+            29
+          ],
+          true
+        ]
+      ],
+      "js": {
+        "starter": "function solve(n) {\n  // your code\n}",
+        "solution": "function solve(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;\n  return true;\n}"
+      },
+      "py": {
+        "starter": "def solve(n):\n    # your code\n    pass",
+        "solution": "def solve(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True"
+      }
+    },
+    {
+      "id": "gcd",
+      "title": "Greatest Common Divisor",
+      "level": "Medium",
+      "topic": "Math",
+      "prompt": "Write function solve(a, b) that returns the greatest common divisor of a and b.",
+      "hint": "Use the Euclidean algorithm: replace (a, b) with (b, a mod b) until b is 0.",
+      "tests": [
+        [
+          [
+            12,
+            18
+          ],
+          6
+        ],
+        [
+          [
+            7,
+            5
+          ],
+          1
+        ],
+        [
+          [
+            100,
+            10
+          ],
+          10
+        ],
+        [
+          [
+            48,
+            36
+          ],
+          12
+        ]
+      ],
+      "js": {
+        "starter": "function solve(a, b) {\n  // your code\n}",
+        "solution": "function solve(a, b) {\n  a = Math.abs(a); b = Math.abs(b);\n  while (b !== 0) { const r = a % b; a = b; b = r; }\n  return a;\n}"
+      },
+      "py": {
+        "starter": "def solve(a, b):\n    # your code\n    pass",
+        "solution": "def solve(a, b):\n    a, b = abs(a), abs(b)\n    while b != 0:\n        a, b = b, a % b\n    return a"
+      }
+    },
+    {
+      "id": "count-words",
+      "title": "Count the Words",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns how many words are in the string s. Words are separated by spaces; an empty string has 0 words.",
+      "hint": "Split on whitespace and ignore empty pieces.",
+      "tests": [
+        [
+          [
+            "hello world"
+          ],
+          2
+        ],
+        [
+          [
+            "one"
+          ],
+          1
+        ],
+        [
+          [
+            ""
+          ],
+          0
+        ],
+        [
+          [
+            "the quick brown fox"
+          ],
+          4
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s.trim() === '' ? 0 : s.trim().split(/\\s+/).length; }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return len(s.split())"
+      }
+    },
+    {
+      "id": "title-case",
+      "title": "Title Case",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns s with the first letter of every word capitalised and the rest lowercase. Words are separated by single spaces.",
+      "hint": "Handle each word separately, then join them back.",
+      "tests": [
+        [
+          [
+            "hello world"
+          ],
+          "Hello World"
+        ],
+        [
+          [
+            "CODE mint"
+          ],
+          "Code Mint"
+        ],
+        [
+          [
+            "a b c"
+          ],
+          "A B C"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) {\n  return s.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');\n}"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return ' '.join(w.capitalize() for w in s.lower().split(' '))"
+      }
+    },
+    {
+      "id": "remove-vowels",
+      "title": "Remove the Vowels",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that returns s with every vowel (a, e, i, o, u, either case) removed.",
+      "hint": "Keep only the characters that are not vowels.",
+      "tests": [
+        [
+          [
+            "hello"
+          ],
+          "hll"
+        ],
+        [
+          [
+            "AEIOU"
+          ],
+          ""
+        ],
+        [
+          [
+            "Programming"
+          ],
+          "Prgrmmng"
+        ],
+        [
+          [
+            "xyz"
+          ],
+          "xyz"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) { return s.split('').filter(c => !'aeiouAEIOU'.includes(c)).join(''); }"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return ''.join(c for c in s if c not in 'aeiouAEIOU')"
+      }
+    },
+    {
+      "id": "longest-word",
+      "title": "Longest Word",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(words) that returns the longest word in the list words. If several words tie for longest, return the first one.",
+      "hint": "Track the longest word seen so far; only replace it with a strictly longer one.",
+      "tests": [
+        [
+          [
+            [
+              "cat",
+              "elephant",
+              "dog"
+            ]
+          ],
+          "elephant"
+        ],
+        [
+          [
+            [
+              "aa",
+              "bb"
+            ]
+          ],
+          "aa"
+        ],
+        [
+          [
+            [
+              "a",
+              "abcd",
+              "abc"
+            ]
+          ],
+          "abcd"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(words) {\n  // your code\n}",
+        "solution": "function solve(words) {\n  let best = '';\n  for (const w of words) if (w.length > best.length) best = w;\n  return best;\n}"
+      },
+      "py": {
+        "starter": "def solve(words):\n    # your code\n    pass",
+        "solution": "def solve(words):\n    best = ''\n    for w in words:\n        if len(w) > len(best):\n            best = w\n    return best"
+      }
+    },
+    {
+      "id": "second-largest",
+      "title": "Second Largest",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the second largest number in arr. All numbers in arr are different and there are at least two.",
+      "hint": "Sort a copy from largest to smallest and take index 1.",
+      "tests": [
+        [
+          [
+            [
+              3,
+              9,
+              2
+            ]
+          ],
+          3
+        ],
+        [
+          [
+            [
+              10,
+              20,
+              30
+            ]
+          ],
+          20
+        ],
+        [
+          [
+            [
+              -1,
+              -5,
+              -3
+            ]
+          ],
+          -3
+        ],
+        [
+          [
+            [
+              5,
+              1
+            ]
+          ],
+          1
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return [...arr].sort((a, b) => b - a)[1]; }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return sorted(arr, reverse=True)[1]"
+      }
+    },
+    {
+      "id": "remove-duplicates",
+      "title": "Remove Duplicates",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns a new list with duplicate numbers removed, keeping the first occurrence of each number in order.",
+      "hint": "Remember which values you have already kept.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              2,
+              3,
+              1
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              5,
+              5,
+              5
+            ]
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              3,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          [
+            3,
+            1,
+            2
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return [...new Set(arr)]; }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return list(dict.fromkeys(arr))"
+      }
+    },
+    {
+      "id": "rotate-left",
+      "title": "Rotate Left",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr, k) that returns arr rotated left by k positions (the first k elements move to the end, in order). k may be larger than the list length.",
+      "hint": "Rotating by the full length changes nothing, so reduce k first.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            7
+          ],
+          [
+            3,
+            4,
+            5,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              9
+            ],
+            5
+          ],
+          [
+            9
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr, k) {\n  // your code\n}",
+        "solution": "function solve(arr, k) {\n  if (arr.length === 0) return [];\n  k %= arr.length;\n  return arr.slice(k).concat(arr.slice(0, k));\n}"
+      },
+      "py": {
+        "starter": "def solve(arr, k):\n    # your code\n    pass",
+        "solution": "def solve(arr, k):\n    if not arr:\n        return []\n    k %= len(arr)\n    return arr[k:] + arr[:k]"
+      }
+    },
+    {
+      "id": "two-sum",
+      "title": "Two Sum",
+      "level": "Medium",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(arr, target) that returns [i, j] \u2014 the indices of two different elements that add up to target, with i < j. If no pair works, return [-1, -1]. Exactly one pair works when one exists.",
+      "hint": "For each element, check whether target minus that element appears later.",
+      "tests": [
+        [
+          [
+            [
+              2,
+              7,
+              11,
+              15
+            ],
+            9
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            [
+              3,
+              2,
+              4
+            ],
+            6
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            10
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        [
+          [
+            [
+              5,
+              5
+            ],
+            10
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr, target) {\n  // your code\n}",
+        "solution": "function solve(arr, target) {\n  for (let i = 0; i < arr.length; i++)\n    for (let j = i + 1; j < arr.length; j++)\n      if (arr[i] + arr[j] === target) return [i, j];\n  return [-1, -1];\n}"
+      },
+      "py": {
+        "starter": "def solve(arr, target):\n    # your code\n    pass",
+        "solution": "def solve(arr, target):\n    for i in range(len(arr)):\n        for j in range(i + 1, len(arr)):\n            if arr[i] + arr[j] == target:\n                return [i, j]\n    return [-1, -1]"
+      }
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "level": "Medium",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(arr, target) that returns the index of target in the sorted list arr, or -1 if it is not there.",
+      "hint": "Repeatedly check the middle element and discard half the list.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              3,
+              5,
+              7,
+              9
+            ],
+            7
+          ],
+          3
+        ],
+        [
+          [
+            [
+              1,
+              3,
+              5
+            ],
+            4
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              10
+            ],
+            10
+          ],
+          0
+        ],
+        [
+          [
+            [
+              2,
+              4,
+              6,
+              8
+            ],
+            2
+          ],
+          0
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr, target) {\n  // your code\n}",
+        "solution": "function solve(arr, target) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) lo = mid + 1; else hi = mid - 1;\n  }\n  return -1;\n}"
+      },
+      "py": {
+        "starter": "def solve(arr, target):\n    # your code\n    pass",
+        "solution": "def solve(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1"
+      }
+    },
+    {
+      "id": "sort-ascending",
+      "title": "Sort Ascending",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns a new list with the numbers of arr sorted from smallest to largest. Do not change the original list.",
+      "hint": "Sort a copy, comparing numbers numerically \u2014 not as text.",
+      "tests": [
+        [
+          [
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              10,
+              2,
+              1
+            ]
+          ],
+          [
+            1,
+            2,
+            10
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              -3,
+              0,
+              -7
+            ]
+          ],
+          [
+            -7,
+            -3,
+            0
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return [...arr].sort((a, b) => a - b); }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return sorted(arr)"
+      }
+    },
+    {
+      "id": "is-anagram",
+      "title": "Anagram Check",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(a, b) that returns true if a and b are anagrams (same letters, same counts, different order allowed). Both strings are lowercase with no spaces.",
+      "hint": "Sort the letters of each string and compare.",
+      "tests": [
+        [
+          [
+            "listen",
+            "silent"
+          ],
+          true
+        ],
+        [
+          [
+            "hello",
+            "world"
+          ],
+          false
+        ],
+        [
+          [
+            "abc",
+            "cab"
+          ],
+          true
+        ],
+        [
+          [
+            "ab",
+            "aab"
+          ],
+          false
+        ]
+      ],
+      "js": {
+        "starter": "function solve(a, b) {\n  // your code\n}",
+        "solution": "function solve(a, b) {\n  const key = s => s.split('').sort().join('');\n  return key(a) === key(b);\n}"
+      },
+      "py": {
+        "starter": "def solve(a, b):\n    # your code\n    pass",
+        "solution": "def solve(a, b):\n    return sorted(a) == sorted(b)"
+      }
+    },
+    {
+      "id": "count-char",
+      "title": "Count a Character",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(s, ch) that returns how many times the character ch appears in the string s.",
+      "hint": "Walk through the string and count matches.",
+      "tests": [
+        [
+          [
+            "banana",
+            "a"
+          ],
+          3
+        ],
+        [
+          [
+            "hello",
+            "l"
+          ],
+          2
+        ],
+        [
+          [
+            "abc",
+            "z"
+          ],
+          0
+        ],
+        [
+          [
+            "aaa",
+            "a"
+          ],
+          3
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s, ch) {\n  // your code\n}",
+        "solution": "function solve(s, ch) { return s.split('').filter(c => c === ch).length; }"
+      },
+      "py": {
+        "starter": "def solve(s, ch):\n    # your code\n    pass",
+        "solution": "def solve(s, ch):\n    return sum(1 for c in s if c == ch)"
+      }
+    },
+    {
+      "id": "sum-even-numbers",
+      "title": "Sum of Evens",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the sum of the even numbers in arr. If there are none, return 0.",
+      "hint": "Filter to the evens first, then add them up.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          6
+        ],
+        [
+          [
+            [
+              1,
+              3,
+              5
+            ]
+          ],
+          0
+        ],
+        [
+          [
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          12
+        ],
+        [
+          [
+            [
+              -2,
+              3
+            ]
+          ],
+          -2
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return arr.filter(x => x % 2 === 0).reduce((t, x) => t + x, 0); }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return sum(x for x in arr if x % 2 == 0)"
+      }
+    },
+    {
+      "id": "flatten-one-level",
+      "title": "Flatten One Level",
+      "level": "Medium",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that flattens a list of lists into a single list, keeping the order. For example [[1, 2], [3]] becomes [1, 2, 3].",
+      "hint": "Append every element of every inner list in turn.",
+      "tests": [
+        [
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              [],
+              [
+                5
+              ],
+              []
+            ]
+          ],
+          [
+            5
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) { return arr.flat(); }"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    return [x for sub in arr for x in sub]"
+      }
+    },
+    {
+      "id": "caesar-shift-one",
+      "title": "Caesar Shift by One",
+      "level": "Medium",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that shifts every lowercase letter in s one step forward in the alphabet. 'z' wraps around to 'a'. The string contains only lowercase letters.",
+      "hint": "Convert each letter to a number 0-25, add 1, wrap with modulo 26.",
+      "tests": [
+        [
+          [
+            "abc"
+          ],
+          "bcd"
+        ],
+        [
+          [
+            "xyz"
+          ],
+          "yza"
+        ],
+        [
+          [
+            "zoo"
+          ],
+          "app"
+        ],
+        [
+          [
+            "a"
+          ],
+          "b"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) {\n  return s.split('').map(c => String.fromCharCode((c.charCodeAt(0) - 97 + 1) % 26 + 97)).join('');\n}"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    return ''.join(chr((ord(c) - 97 + 1) % 26 + 97) for c in s)"
+      }
+    },
+    {
+      "id": "is-leap-year",
+      "title": "Leap Year Check",
+      "level": "Medium",
+      "topic": "Logic",
+      "prompt": "Write function solve(year) that returns true if year is a leap year: divisible by 4, except century years, which must be divisible by 400.",
+      "hint": "Check divisibility by 400, then 100, then 4 \u2014 in that order.",
+      "tests": [
+        [
+          [
+            2024
+          ],
+          true
+        ],
+        [
+          [
+            2023
+          ],
+          false
+        ],
+        [
+          [
+            2000
+          ],
+          true
+        ],
+        [
+          [
+            1900
+          ],
+          false
+        ]
+      ],
+      "js": {
+        "starter": "function solve(year) {\n  // your code\n}",
+        "solution": "function solve(year) {\n  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\n}"
+      },
+      "py": {
+        "starter": "def solve(year):\n    # your code\n    pass",
+        "solution": "def solve(year):\n    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0"
+      }
+    },
+    {
+      "id": "merge-sorted",
+      "title": "Merge Two Sorted Lists",
+      "level": "Hard",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(a, b) that merges two sorted lists a and b into one sorted list containing all elements of both.",
+      "hint": "Walk both lists with two pointers, always taking the smaller front element.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          [
+            [],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              5
+            ],
+            []
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(a, b) {\n  // your code\n}",
+        "solution": "function solve(a, b) {\n  const out = [];\n  let i = 0, j = 0;\n  while (i < a.length && j < b.length) out.push(a[i] <= b[j] ? a[i++] : b[j++]);\n  return out.concat(a.slice(i), b.slice(j));\n}"
+      },
+      "py": {
+        "starter": "def solve(a, b):\n    # your code\n    pass",
+        "solution": "def solve(a, b):\n    out = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    return out + a[i:] + b[j:]"
+      }
+    },
+    {
+      "id": "longest-common-prefix",
+      "title": "Longest Common Prefix",
+      "level": "Hard",
+      "topic": "Strings",
+      "prompt": "Write function solve(words) that returns the longest prefix shared by every word in the list. Return an empty string if there is none.",
+      "hint": "Grow the prefix one character at a time while every word agrees.",
+      "tests": [
+        [
+          [
+            [
+              "flower",
+              "flow",
+              "flight"
+            ]
+          ],
+          "fl"
+        ],
+        [
+          [
+            [
+              "dog",
+              "cat"
+            ]
+          ],
+          ""
+        ],
+        [
+          [
+            [
+              "abc",
+              "abc"
+            ]
+          ],
+          "abc"
+        ],
+        [
+          [
+            [
+              "alone"
+            ]
+          ],
+          "alone"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(words) {\n  // your code\n}",
+        "solution": "function solve(words) {\n  if (words.length === 0) return '';\n  let prefix = '';\n  for (let i = 0; i < words[0].length; i++) {\n    const ch = words[0][i];\n    if (words.every(w => w[i] === ch)) prefix += ch; else break;\n  }\n  return prefix;\n}"
+      },
+      "py": {
+        "starter": "def solve(words):\n    # your code\n    pass",
+        "solution": "def solve(words):\n    if not words:\n        return ''\n    prefix = ''\n    for i, ch in enumerate(words[0]):\n        if all(i < len(w) and w[i] == ch for w in words):\n            prefix += ch\n        else:\n            break\n    return prefix"
+      }
+    },
+    {
+      "id": "valid-parentheses",
+      "title": "Valid Parentheses",
+      "level": "Hard",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(s) that returns true if the brackets in s are correctly matched and nested. s contains only the characters ( ) [ ] { }.",
+      "hint": "Push opening brackets on a stack; each closing bracket must match the top.",
+      "tests": [
+        [
+          [
+            "()[]{}"
+          ],
+          true
+        ],
+        [
+          [
+            "(]"
+          ],
+          false
+        ],
+        [
+          [
+            "([{}])"
+          ],
+          true
+        ],
+        [
+          [
+            "((("
+          ],
+          false
+        ],
+        [
+          [
+            ""
+          ],
+          true
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) {\n  const pairs = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  for (const ch of s) {\n    if (ch === '(' || ch === '[' || ch === '{') stack.push(ch);\n    else if (stack.pop() !== pairs[ch]) return false;\n  }\n  return stack.length === 0;\n}"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif not stack or stack.pop() != pairs[ch]:\n            return False\n    return len(stack) == 0"
+      }
+    },
+    {
+      "id": "max-subarray",
+      "title": "Maximum Subarray Sum",
+      "level": "Hard",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(arr) that returns the largest sum of any contiguous subarray of the non-empty list arr. The subarray must contain at least one element.",
+      "hint": "Kadane's algorithm: at each step, either extend the current run or start fresh.",
+      "tests": [
+        [
+          [
+            [
+              -2,
+              1,
+              -3,
+              4,
+              -1,
+              2,
+              1,
+              -5,
+              4
+            ]
+          ],
+          6
+        ],
+        [
+          [
+            [
+              1
+            ]
+          ],
+          1
+        ],
+        [
+          [
+            [
+              -3,
+              -1,
+              -2
+            ]
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              5,
+              4,
+              -1,
+              7,
+              8
+            ]
+          ],
+          23
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) {\n  let best = arr[0], current = arr[0];\n  for (let i = 1; i < arr.length; i++) {\n    current = Math.max(arr[i], current + arr[i]);\n    best = Math.max(best, current);\n  }\n  return best;\n}"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    best = current = arr[0]\n    for x in arr[1:]:\n        current = max(x, current + x)\n        best = max(best, current)\n    return best"
+      }
+    },
+    {
+      "id": "min-coins",
+      "title": "Fewest Coins",
+      "level": "Hard",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(coins, amount) that returns the fewest coins needed to make amount, using unlimited coins of the given values. Return -1 if the amount cannot be made.",
+      "hint": "Dynamic programming: build up the best answer for every amount from 0 upwards.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              2,
+              5
+            ],
+            11
+          ],
+          3
+        ],
+        [
+          [
+            [
+              2
+            ],
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              1
+            ],
+            0
+          ],
+          0
+        ],
+        [
+          [
+            [
+              1,
+              3,
+              4
+            ],
+            6
+          ],
+          2
+        ]
+      ],
+      "js": {
+        "starter": "function solve(coins, amount) {\n  // your code\n}",
+        "solution": "function solve(coins, amount) {\n  const dp = new Array(amount + 1).fill(Infinity);\n  dp[0] = 0;\n  for (let a = 1; a <= amount; a++)\n    for (const c of coins)\n      if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);\n  return dp[amount] === Infinity ? -1 : dp[amount];\n}"
+      },
+      "py": {
+        "starter": "def solve(coins, amount):\n    # your code\n    pass",
+        "solution": "def solve(coins, amount):\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return -1 if dp[amount] == float('inf') else dp[amount]"
+      }
+    },
+    {
+      "id": "most-frequent",
+      "title": "Most Frequent Number",
+      "level": "Hard",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(arr) that returns the number that appears most often in the non-empty list arr. If several numbers tie, return the smallest of them.",
+      "hint": "Count occurrences first, then pick the best count with the smallest value on ties.",
+      "tests": [
+        [
+          [
+            [
+              1,
+              3,
+              2,
+              3,
+              3
+            ]
+          ],
+          3
+        ],
+        [
+          [
+            [
+              4,
+              4,
+              2,
+              2
+            ]
+          ],
+          2
+        ],
+        [
+          [
+            [
+              7
+            ]
+          ],
+          7
+        ],
+        [
+          [
+            [
+              5,
+              5,
+              5,
+              1,
+              1
+            ]
+          ],
+          5
+        ]
+      ],
+      "js": {
+        "starter": "function solve(arr) {\n  // your code\n}",
+        "solution": "function solve(arr) {\n  const counts = {};\n  for (const x of arr) counts[x] = (counts[x] || 0) + 1;\n  let best = null, bestCount = -1;\n  for (const x of [...new Set(arr)].sort((a, b) => a - b)) {\n    if (counts[x] > bestCount) { best = x; bestCount = counts[x]; }\n  }\n  return best;\n}"
+      },
+      "py": {
+        "starter": "def solve(arr):\n    # your code\n    pass",
+        "solution": "def solve(arr):\n    counts = {}\n    for x in arr:\n        counts[x] = counts.get(x, 0) + 1\n    best, best_count = None, -1\n    for x in sorted(set(arr)):\n        if counts[x] > best_count:\n            best, best_count = x, counts[x]\n    return best"
+      }
+    },
+    {
+      "id": "matrix-sum",
+      "title": "Sum of a Matrix",
+      "level": "Hard",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(matrix) that returns the sum of all numbers in a list of lists of numbers.",
+      "hint": "Add up each row, then add the row totals.",
+      "tests": [
+        [
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          10
+        ],
+        [
+          [
+            [
+              [
+                5
+              ]
+            ]
+          ],
+          5
+        ],
+        [
+          [
+            []
+          ],
+          0
+        ],
+        [
+          [
+            [
+              [
+                1,
+                -1
+              ],
+              [
+                2,
+                -2
+              ]
+            ]
+          ],
+          0
+        ]
+      ],
+      "js": {
+        "starter": "function solve(matrix) {\n  // your code\n}",
+        "solution": "function solve(matrix) {\n  return matrix.reduce((total, row) => total + row.reduce((t, x) => t + x, 0), 0);\n}"
+      },
+      "py": {
+        "starter": "def solve(matrix):\n    # your code\n    pass",
+        "solution": "def solve(matrix):\n    return sum(sum(row) for row in matrix)"
+      }
+    },
+    {
+      "id": "transpose-matrix",
+      "title": "Transpose a Matrix",
+      "level": "Hard",
+      "topic": "Arrays/Lists",
+      "prompt": "Write function solve(matrix) that returns the transpose of a rectangular matrix: rows become columns and columns become rows.",
+      "hint": "The element at row i, column j moves to row j, column i.",
+      "tests": [
+        [
+          [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              [
+                7
+              ]
+            ]
+          ],
+          [
+            [
+              7
+            ]
+          ]
+        ]
+      ],
+      "js": {
+        "starter": "function solve(matrix) {\n  // your code\n}",
+        "solution": "function solve(matrix) {\n  return matrix[0].map((_, i) => matrix.map(row => row[i]));\n}"
+      },
+      "py": {
+        "starter": "def solve(matrix):\n    # your code\n    pass",
+        "solution": "def solve(matrix):\n    return [[row[i] for row in matrix] for i in range(len(matrix[0]))]"
+      }
+    },
+    {
+      "id": "run-length-encode",
+      "title": "Run-Length Encoding",
+      "level": "Hard",
+      "topic": "Strings",
+      "prompt": "Write function solve(s) that compresses s by replacing each run of the same character with the character followed by the run length. For example 'aaab' becomes 'a3b1'. The string is non-empty and contains only lowercase letters.",
+      "hint": "Walk the string counting how long each run lasts.",
+      "tests": [
+        [
+          [
+            "aaab"
+          ],
+          "a3b1"
+        ],
+        [
+          [
+            "abc"
+          ],
+          "a1b1c1"
+        ],
+        [
+          [
+            "aaaa"
+          ],
+          "a4"
+        ],
+        [
+          [
+            "aabbaa"
+          ],
+          "a2b2a2"
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) {\n  let out = '', count = 1;\n  for (let i = 1; i <= s.length; i++) {\n    if (s[i] === s[i - 1]) count++;\n    else { out += s[i - 1] + count; count = 1; }\n  }\n  return out;\n}"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    out, count = '', 1\n    for i in range(1, len(s) + 1):\n        if i < len(s) and s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    return out"
+      }
+    },
+    {
+      "id": "roman-to-int",
+      "title": "Roman Numerals to Integer",
+      "level": "Hard",
+      "topic": "Algorithms",
+      "prompt": "Write function solve(s) that converts a Roman numeral string (using I, V, X, L, C, D, M) to its integer value. For example 'IV' is 4 and 'MCMXCIV' is 1994.",
+      "hint": "A smaller value before a larger one is subtracted; otherwise values are added.",
+      "tests": [
+        [
+          [
+            "III"
+          ],
+          3
+        ],
+        [
+          [
+            "IV"
+          ],
+          4
+        ],
+        [
+          [
+            "IX"
+          ],
+          9
+        ],
+        [
+          [
+            "LVIII"
+          ],
+          58
+        ],
+        [
+          [
+            "MCMXCIV"
+          ],
+          1994
+        ]
+      ],
+      "js": {
+        "starter": "function solve(s) {\n  // your code\n}",
+        "solution": "function solve(s) {\n  const values = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\n  let total = 0;\n  for (let i = 0; i < s.length; i++) {\n    const current = values[s[i]];\n    const next = values[s[i + 1]] || 0;\n    total += current < next ? -current : current;\n  }\n  return total;\n}"
+      },
+      "py": {
+        "starter": "def solve(s):\n    # your code\n    pass",
+        "solution": "def solve(s):\n    values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    for i, ch in enumerate(s):\n        current = values[ch]\n        nxt = values[s[i + 1]] if i + 1 < len(s) else 0\n        total += -current if current < nxt else current\n    return total"
+      }
+    }
+  ],
+  "sql": [
+    {
+      "id": "sql-high-earners",
+      "title": "High Earners",
+      "level": "Easy",
+      "prompt": "List the name and salary of every employee earning more than 80000, highest salary first. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "Filter with WHERE, then ORDER BY salary DESC.",
+      "starter": "SELECT name, salary FROM employees WHERE ...",
+      "expected": [
+        [
+          "Chen",
+          120000
+        ],
+        [
+          "Priya",
+          95000
+        ],
+        [
+          "Ayesha",
+          90000
+        ]
+      ],
+      "solution": "SELECT name, salary FROM employees WHERE salary > 80000 ORDER BY salary DESC"
+    },
+    {
+      "id": "sql-engineering-team",
+      "title": "The Engineering Team",
+      "level": "Easy",
+      "prompt": "List the names of all employees in the Engineering department, in alphabetical order. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "Filter on dept, then ORDER BY name.",
+      "starter": "SELECT name FROM employees WHERE ...",
+      "expected": [
+        [
+          "Ayesha"
+        ],
+        [
+          "Chen"
+        ],
+        [
+          "Priya"
+        ]
+      ],
+      "solution": "SELECT name FROM employees WHERE dept = 'Engineering' ORDER BY name"
+    },
+    {
+      "id": "sql-count-per-dept",
+      "title": "Headcount per Department",
+      "level": "Easy",
+      "prompt": "Count how many employees work in each department. Show dept and the count, ordered by dept name. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "GROUP BY dept and use COUNT(*).",
+      "starter": "SELECT dept, COUNT(*) FROM employees GROUP BY ...",
+      "expected": [
+        [
+          "Engineering",
+          3
+        ],
+        [
+          "HR",
+          1
+        ],
+        [
+          "Sales",
+          2
+        ]
+      ],
+      "solution": "SELECT dept, COUNT(*) FROM employees GROUP BY dept ORDER BY dept"
+    },
+    {
+      "id": "sql-top-earner",
+      "title": "Top Earner",
+      "level": "Easy",
+      "prompt": "Show the name and salary of the single highest-paid employee. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "Order by salary descending and take only the first row.",
+      "starter": "SELECT name, salary FROM employees ORDER BY ...",
+      "expected": [
+        [
+          "Chen",
+          120000
+        ]
+      ],
+      "solution": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1"
+    },
+    {
+      "id": "sql-recent-hires",
+      "title": "Hired Since 2021",
+      "level": "Easy",
+      "prompt": "List the name and hired date of employees hired after 2021-01-01, earliest hire first. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "Dates in YYYY-MM-DD form compare correctly as text.",
+      "starter": "SELECT name, hired FROM employees WHERE ...",
+      "expected": [
+        [
+          "Ayesha",
+          "2021-03-01"
+        ],
+        [
+          "Priya",
+          "2022-01-17"
+        ],
+        [
+          "Bilal",
+          "2022-06-15"
+        ],
+        [
+          "Dana",
+          "2023-02-10"
+        ]
+      ],
+      "solution": "SELECT name, hired FROM employees WHERE hired > '2021-01-01' ORDER BY hired"
+    },
+    {
+      "id": "sql-salary-band",
+      "title": "Mid Salary Band",
+      "level": "Easy",
+      "prompt": "List the name and salary of employees whose salary is between 60000 and 95000 inclusive, lowest salary first. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "BETWEEN includes both ends.",
+      "starter": "SELECT name, salary FROM employees WHERE salary BETWEEN ...",
+      "expected": [
+        [
+          "Dana",
+          60000
+        ],
+        [
+          "Omar",
+          72000
+        ],
+        [
+          "Ayesha",
+          90000
+        ],
+        [
+          "Priya",
+          95000
+        ]
+      ],
+      "solution": "SELECT name, salary FROM employees WHERE salary BETWEEN 60000 AND 95000 ORDER BY salary ASC"
+    },
+    {
+      "id": "sql-payroll-per-dept",
+      "title": "Payroll per Department",
+      "level": "Medium",
+      "prompt": "Show each department and the total of its employees' salaries, ordered by department name. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "GROUP BY dept and use SUM(salary).",
+      "starter": "SELECT dept, SUM(salary) FROM employees GROUP BY ...",
+      "expected": [
+        [
+          "Engineering",
+          305000
+        ],
+        [
+          "HR",
+          60000
+        ],
+        [
+          "Sales",
+          127000
+        ]
+      ],
+      "solution": "SELECT dept, SUM(salary) FROM employees GROUP BY dept ORDER BY dept"
+    },
+    {
+      "id": "sql-orders-per-employee",
+      "title": "Orders per Employee",
+      "level": "Medium",
+      "prompt": "For each employee who has placed at least one order, show their name and how many orders they placed, ordered by name. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "JOIN employees to orders, then GROUP BY the employee.",
+      "starter": "SELECT e.name, COUNT(*) FROM employees e JOIN orders o ON ...",
+      "expected": [
+        [
+          "Ayesha",
+          2
+        ],
+        [
+          "Bilal",
+          2
+        ],
+        [
+          "Chen",
+          1
+        ],
+        [
+          "Omar",
+          1
+        ]
+      ],
+      "solution": "SELECT e.name, COUNT(*) FROM employees e JOIN orders o ON o.employee_id = e.id GROUP BY e.name ORDER BY e.name"
+    },
+    {
+      "id": "sql-spend-per-employee",
+      "title": "Total Spend per Employee",
+      "level": "Medium",
+      "prompt": "For each employee who has placed at least one order, show their name and the total amount of their orders, biggest spender first. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "JOIN, GROUP BY, SUM the amount, then ORDER BY that sum descending.",
+      "starter": "SELECT e.name, SUM(o.amount) FROM employees e JOIN orders o ON ...",
+      "expected": [
+        [
+          "Ayesha",
+          1500
+        ],
+        [
+          "Chen",
+          1200
+        ],
+        [
+          "Bilal",
+          950
+        ],
+        [
+          "Omar",
+          450
+        ]
+      ],
+      "solution": "SELECT e.name, SUM(o.amount) FROM employees e JOIN orders o ON o.employee_id = e.id GROUP BY e.name ORDER BY SUM(o.amount) DESC"
+    },
+    {
+      "id": "sql-no-orders",
+      "title": "Employees With No Orders",
+      "level": "Medium",
+      "prompt": "List the names of employees who have never placed an order, in alphabetical order. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "LEFT JOIN orders and keep rows where the order side is NULL.",
+      "starter": "SELECT e.name FROM employees e LEFT JOIN orders o ON ...",
+      "expected": [
+        [
+          "Dana"
+        ],
+        [
+          "Priya"
+        ]
+      ],
+      "solution": "SELECT e.name FROM employees e LEFT JOIN orders o ON o.employee_id = e.id WHERE o.id IS NULL ORDER BY e.name"
+    },
+    {
+      "id": "sql-popular-products",
+      "title": "Products Ordered More Than Once",
+      "level": "Medium",
+      "prompt": "List each product that appears in more than one order, with how many times it was ordered. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "GROUP BY product and filter groups with HAVING.",
+      "starter": "SELECT product, COUNT(*) FROM orders GROUP BY product HAVING ...",
+      "expected": [
+        [
+          "Laptop",
+          2
+        ]
+      ],
+      "solution": "SELECT product, COUNT(*) FROM orders GROUP BY product HAVING COUNT(*) > 1 ORDER BY product"
+    },
+    {
+      "id": "sql-second-highest-salary",
+      "title": "Second Highest Salary",
+      "level": "Hard",
+      "prompt": "Show the name and salary of the employee with the second highest salary. Tables: employees(id, name, dept, salary, hired), orders(id, employee_id, product, amount).",
+      "hint": "Order by salary descending, skip one row, take the next.",
+      "starter": "SELECT name, salary FROM employees ORDER BY ...",
+      "expected": [
+        [
+          "Priya",
+          95000
+        ]
+      ],
+      "solution": "SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1"
+    }
+  ]
+}

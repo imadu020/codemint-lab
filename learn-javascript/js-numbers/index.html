@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers and maths — Learn JavaScript | CodeMint</title><meta name="description" content="Numbers and maths: free interactive JavaScript lesson with runnable code and quiz. Calculate the cost of 6 items at 145 each, print the total with toFixed(2), and print whether 27 is ">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-numbers/">
+<meta property="og:title" content="Numbers and maths — Learn JavaScript | CodeMint"><meta property="og:description" content="Numbers and maths: free interactive JavaScript lesson with runnable code and quiz. Calculate the cost of 6 items at 145 each, print the total with toFixed(2), and print whether 27 is ">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-numbers/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Numbers and maths</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class="on"><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">Numbers and maths</h1>
+<p><span class="tag">Lesson 3 of 12</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>JavaScript has one main number type covering whole numbers and decimals alike: <code>7</code> and <code>3.5</code> are both simply numbers. Arithmetic uses familiar symbols, with a few behaviours worth knowing precisely.</p>
+<h3>Operators</h3>
+<ul><li><code>+ - * /</code> add, subtract, multiply, divide.</li><li><code>%</code> gives the remainder: <code>10 % 3</code> is 1, perfect for even/odd checks.</li><li><code>**</code> raises to a power: <code>2 ** 3</code> is 8.</li><li>Brackets control order: <code>(2 + 3) * 4</code> is 20, while <code>2 + 3 * 4</code> is 14.</li></ul>
+<h3>Decimals and rounding</h3>
+<p>Decimal arithmetic can produce long tails — famously, <code>0.1 + 0.2</code> is <code>0.30000000000000004</code> because computers store fractions in binary. For display, <code>value.toFixed(2)</code> formats to two decimals, returning a string. <code>Math.round()</code> rounds to the nearest integer, <code>Math.floor()</code> rounds down, and <code>Math.random()</code> gives a value from 0 up to but not including 1, the basis of dice rolls and shuffling.</p>
+<h3>The plus trap</h3>
+<p>When one side of <code>+</code> is a string, JavaScript joins text instead of adding: <code>"5" + 3</code> is <code>"53"</code>. Values from form inputs are strings, so convert with <code>Number(value)</code> before maths. Predicting results before running them, especially around this trap, builds the careful habits that prevent real bugs in shops, calculators, and booking forms.</p><h3>Money needs care</h3><p>For prices, many systems store whole minor units, such as cents or paisa, as integers and format only for display. This avoids binary decimal surprises accumulating across a cart. Whether you adopt that approach or round carefully at the end, decide deliberately and test totals against hand calculations. Financial code earns trust through boring, predictable arithmetic.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">const price = 199.99;
+const quantity = 3;
+const total = price * quantity;
+console.log(&quot;Total:&quot;, total.toFixed(2));
+console.log(&quot;10 % 3 =&quot;, 10 % 3);
+console.log(&quot;Math.round(4.6) =&quot;, Math.round(4.6));
+console.log(&quot;String trap:&quot;, &quot;5&quot; + 3, &quot;vs&quot;, Number(&quot;5&quot;) + 3);</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Calculate the cost of 6 items at 145 each, print the total with toFixed(2), and print whether 27 is odd using the % operator.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What is &quot;5&quot; + 3 in JavaScript?</p><label><input type='radio' name='q138633246402880'> 8</label><label><input type='radio' name='q138633246402880'> &quot;53&quot;</label><label><input type='radio' name='q138633246402880'> An error</label><label><input type='radio' name='q138633246402880'> 5</label><p class="why">With a string on one side, + joins text instead of adding.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does 10 % 3 give?</p><label><input type='radio' name='q138633246403072'> 3</label><label><input type='radio' name='q138633246403072'> 1</label><label><input type='radio' name='q138633246403072'> 0</label><label><input type='radio' name='q138633246403072'> 3.33</label><p class="why">% returns the remainder after division.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does (4.567).toFixed(2) return?</p><label><input type='radio' name='q138633246403264'> 4.57 as a number</label><label><input type='radio' name='q138633246403264'> &quot;4.57&quot; as a string</label><label><input type='radio' name='q138633246403264'> 4.56</label><label><input type='radio' name='q138633246403264'> 5</label><p class="why">toFixed formats to the given decimals and returns a string.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-numbers">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-variables/">← Variables — let and const</a><a class="btn small" href="/learn-javascript/js-strings/">Strings and template literals →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

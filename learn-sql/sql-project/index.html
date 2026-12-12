@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project — reporting queries — Learn SQL | CodeMint</title><meta name="description" content="Project — reporting queries: free interactive SQL lesson with runnable code and quiz. Write three reports: departments ranked by total salary, employees hired since 2023 ordered by hired">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-project/">
+<meta property="og:title" content="Project — reporting queries — Learn SQL | CodeMint"><meta property="og:description" content="Project — reporting queries: free interactive SQL lesson with runnable code and quiz. Write three reports: departments ranked by total salary, employees hired since 2023 ordered by hired">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-project/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › Project — reporting queries</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class=""><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class="on"><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">Project — reporting queries</h1>
+<p><span class="tag">Lesson 8 of 8</span><span class="tag">10 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Final project: write reporting queries that answer real questions from <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>. You will combine filtering, grouping, joining, sorting, and limiting — the complete toolkit from this course.</p>
+<h3>Questions a manager asks</h3>
+<ul><li>Which department has the highest average salary?</li><li>Who are the top five employees by order value?</li><li>Which products generate the most revenue?</li><li>Who joined recently and in which department?</li></ul>
+<p>Translate each question into clauses in order: choose tables and joins, filter rows, group, filter groups, select with aliases, sort, and limit. Writing the question as a comment above the query keeps intent clear for the next reader.</p>
+<h3>Checking your answers</h3>
+<p>Cross-check totals: department headcounts should sum to the employee count, and product revenues should sum to total order value. If numbers disagree, a join may be duplicating rows or a filter excluding some. This reconciliation habit separates trustworthy reporting from plausible-looking numbers. Present results with clear aliases and sensible rounding. You now hold the core of SQL used daily by analysts and developers worldwide; from here, window functions, subqueries, and database design deepen the same foundation. Keep practising on questions you genuinely care about, and the syntax will become second nature.</p><h3>Present findings honestly</h3><p>A report should state its definitions: which rows were included, what period, and how ties or missing values were handled. Never quietly adjust a query until it shows a preferred answer. Honest numbers, even unwelcome ones, let people make sound decisions. That integrity is the difference between analysis and decoration.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">-- Highest average salary by department
+SELECT dept, ROUND(AVG(salary), 2) AS avg_salary,
+       COUNT(*) AS headcount
+FROM employees
+GROUP BY dept
+ORDER BY avg_salary DESC;
+
+-- Top 5 employees by order value
+SELECT e.name, SUM(o.amount) AS total_value
+FROM employees e
+JOIN orders o ON o.employee_id = e.id
+GROUP BY e.name
+ORDER BY total_value DESC
+LIMIT 5;
+
+-- Best-selling products
+SELECT product, COUNT(*) AS times_ordered,
+       SUM(amount) AS revenue
+FROM orders
+GROUP BY product
+ORDER BY revenue DESC;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Write three reports: departments ranked by total salary, employees hired since 2023 ordered by hired date, and products with revenue over 500. Reconcile one total by hand.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="0"><p style="font-weight:800">How can you check grouped headcounts are correct?</p><label><input type='radio' name='q138633246561152'> They should sum to the total employee count</label><label><input type='radio' name='q138633246561152'> They should all be equal</label><label><input type='radio' name='q138633246561152'> Compare with orders</label><label><input type='radio' name='q138633246561152'> Trust them</label><p class="why">Reconciling group sums against the overall total catches errors.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which clause order is correct?</p><label><input type='radio' name='q138633246561408'> SELECT, WHERE, FROM</label><label><input type='radio' name='q138633246561408'> FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT</label><label><input type='radio' name='q138633246561408'> LIMIT first</label><label><input type='radio' name='q138633246561408'> ORDER BY before WHERE always</label><p class="why">That is SQL&#x27;s logical processing order.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why comment each report query?</p><label><input type='radio' name='q138633246561664'> Comments speed execution</label><label><input type='radio' name='q138633246561664'> They record the question the query answers</label><label><input type='radio' name='q138633246561664'> Required syntax</label><label><input type='radio' name='q138633246561664'> They sort results</label><p class="why">Comments preserve intent for future readers.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-project">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-insert-update/">← INSERT, UPDATE, DELETE — changing data</a><a class="btn small" href="/learn-sql/">Finish course 🎓</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

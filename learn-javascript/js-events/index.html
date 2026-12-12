@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events — responding to users — Learn JavaScript | CodeMint</title><meta name="description" content="Events — responding to users: free interactive JavaScript lesson with runnable code and quiz. Extend the simulation: after three clicks print &#x27;Goal reached!&#x27;. Call click() enough times to trigge">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-events/">
+<meta property="og:title" content="Events — responding to users — Learn JavaScript | CodeMint"><meta property="og:description" content="Events — responding to users: free interactive JavaScript lesson with runnable code and quiz. Extend the simulation: after three clicks print &#x27;Goal reached!&#x27;. Call click() enough times to trigge">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-events/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Events — responding to users</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class="on"><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">Events — responding to users</h1>
+<p><span class="tag">Lesson 11 of 12</span><span class="tag">9 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Events are how pages listen: clicks, key presses, form submissions, and mouse movements. JavaScript registers a handler function, and the browser calls it when the event happens. This turns static pages into applications.</p>
+<h3>addEventListener</h3>
+<p>The pattern is <code>button.addEventListener("click", handler)</code>, where handler is a function. You can pass a named function or an arrow function written inline. The handler receives an event object describing what happened: which element was targeted, which key was pressed, and more.</p>
+<h3>Common events</h3>
+<ul><li><code>click</code> for buttons and links.</li><li><code>input</code> fires as the user types — ideal for live search and counters.</li><li><code>submit</code> for forms; call <code>event.preventDefault()</code> to stop the page reloading so you can validate first.</li><li><code>keydown</code> for keyboard shortcuts and games.</li></ul>
+<h3>Designing good interactions</h3>
+<p>Every action deserves visible feedback: a changed label, a count, a message. Validate input kindly, explaining what to fix rather than silently failing. Remember that not everyone uses a mouse — buttons should work with keyboards, and clickable divs are a common accessibility mistake. In the console starter, a small simulated button shows the registration pattern; on a real page the identical code attaches to an actual element. Thinking in events — “when this happens, do that” — is the core mental model of front-end development.</p><h3>Debounce rapid events</h3><p>Typing and scrolling can fire events many times per second. For expensive work such as searching, wait for a short pause before acting; this is called debouncing. It keeps interfaces responsive and avoids flooding servers with half-finished queries. Even without implementing it today, recognising event frequency helps you design interactions that feel smooth rather than frantic.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">// Simulated button showing the event pattern
+const button = {
+  label: &quot;Click me&quot;,
+  handlers: {},
+  addEventListener(type, fn) { this.handlers[type] = fn; },
+  click() { this.handlers.click({ target: this }); }
+};
+let clicks = 0;
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  clicks++;
+  console.log(&quot;Clicked&quot;, clicks, &quot;time(s)&quot;);
+});
+button.click();
+button.click();</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Extend the simulation: after three clicks print &#x27;Goal reached!&#x27;. Call click() enough times to trigger the message exactly once.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does addEventListener do?</p><label><input type='radio' name='q138633246476608'> Runs code immediately</label><label><input type='radio' name='q138633246476608'> Registers a function to run when an event occurs</label><label><input type='radio' name='q138633246476608'> Creates a button</label><label><input type='radio' name='q138633246476608'> Styles an element</label><p class="why">It tells the browser which function to call for that event.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why call event.preventDefault() on form submit?</p><label><input type='radio' name='q138633246476928'> To clear the form</label><label><input type='radio' name='q138633246476928'> To stop page reload so you can validate</label><label><input type='radio' name='q138633246476928'> To submit twice</label><label><input type='radio' name='q138633246476928'> It is required syntax</label><p class="why">Preventing the default stops navigation, letting your code handle the data.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which event fires as the user types?</p><label><input type='radio' name='q138633246477248'> click</label><label><input type='radio' name='q138633246477248'> input</label><label><input type='radio' name='q138633246477248'> submit</label><label><input type='radio' name='q138633246477248'> load</label><p class="why">The input event fires on every change to a field&#x27;s value.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-events">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-dom-basics/">← DOM basics — changing the page</a><a class="btn small" href="/learn-javascript/js-mini-project/">Mini project — to-do list logic →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

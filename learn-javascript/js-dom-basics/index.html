@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOM basics — changing the page — Learn JavaScript | CodeMint</title><meta name="description" content="DOM basics — changing the page: free interactive JavaScript lesson with runnable code and quiz. Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fon">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-dom-basics/">
+<meta property="og:title" content="DOM basics — changing the page — Learn JavaScript | CodeMint"><meta property="og:description" content="DOM basics — changing the page: free interactive JavaScript lesson with runnable code and quiz. Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fon">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-dom-basics/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › DOM basics — changing the page</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class=""><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class="on"><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">DOM basics — changing the page</h1>
+<p><span class="tag">Lesson 10 of 12</span><span class="tag">9 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>The DOM, or Document Object Model, is the browser's live map of your page. Every heading, paragraph, and button becomes an object JavaScript can find, read, and change. This is how pages update without reloading.</p>
+<h3>Finding elements</h3>
+<ul><li><code>document.querySelector("#title")</code> finds the first element matching a CSS selector.</li><li><code>document.querySelectorAll(".item")</code> finds all matches as a list you can loop over.</li><li>Selectors use the same syntax as CSS: <code>#</code> for id, <code>.</code> for class, plain names for tags.</li></ul>
+<h3>Reading and changing content</h3>
+<p><code>element.textContent</code> reads or sets plain text safely. Prefer it over <code>innerHTML</code> for user-provided text, because innerHTML interprets markup and can let injected code run — a real security issue called cross-site scripting. Use innerHTML only with markup you fully control. Styles change through <code>element.style.color = "teal"</code>, and classes through <code>element.classList.add("active")</code>, which keeps styling in CSS where it belongs.</p>
+<h3>Creating elements</h3>
+<p><code>document.createElement("li")</code> builds a new element; set its text, then attach it with <code>parent.appendChild(item)</code>. In the CodeMint console there is no visible page, so the starter code simulates element objects to show the pattern safely. In a real page, the same steps update what the visitor sees instantly. Keep DOM changes purposeful: every update should answer a user action or present new information clearly.</p><h3>Cache your lookups</h3><p>Searching the document repeatedly for the same element wastes effort and clutters code. Find each element once, store it in a const, and reuse the reference. Also check that the element exists before changing it, especially when scripts may run on pages lacking that component. Defensive, cached references make interface code sturdier and easier to read.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">// Simulating DOM objects in the console
+const heading = { textContent: &quot;Old title&quot;, style: {} };
+heading.textContent = &quot;Welcome to CodeMint&quot;;
+heading.style.color = &quot;teal&quot;;
+console.log(heading.textContent, heading.style.color);
+
+// In a real page you would write:
+// const el = document.querySelector(&quot;#title&quot;);
+// el.textContent = &quot;Welcome to CodeMint&quot;;
+console.log(&quot;DOM pattern ready&quot;);</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fontWeight to &#x27;bold&#x27;, and log both values.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does document.querySelector(&quot;#title&quot;) find?</p><label><input type='radio' name='q138633246475456'> All elements</label><label><input type='radio' name='q138633246475456'> The first element with id title</label><label><input type='radio' name='q138633246475456'> A CSS file</label><label><input type='radio' name='q138633246475456'> The page title tag only</label><p class="why">querySelector returns the first match for the CSS selector.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why prefer textContent for user text?</p><label><input type='radio' name='q138633246475776'> It is shorter</label><label><input type='radio' name='q138633246475776'> It cannot inject markup or scripts</label><label><input type='radio' name='q138633246475776'> It adds styling</label><label><input type='radio' name='q138633246475776'> innerHTML is removed</label><p class="why">textContent treats input as plain text, preventing script injection.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you add a class to an element?</p><label><input type='radio' name='q138633246476096'> element.class = &quot;x&quot;</label><label><input type='radio' name='q138633246476096'> element.classList.add(&quot;x&quot;)</label><label><input type='radio' name='q138633246476096'> element.addClass(&quot;x&quot;)</label><label><input type='radio' name='q138633246476096'> class(element, &quot;x&quot;)</label><p class="why">classList.add adds a class while keeping existing ones.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-dom-basics">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-functions/">← Functions and arrow functions</a><a class="btn small" href="/learn-javascript/js-events/">Events — responding to users →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

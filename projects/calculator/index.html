@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculator App Project — Build It in Your Browser | CodeMint</title><meta name="description" content="Build a working calculator with buttons, display and keyboard support. Guided HTML/CSS project with runnable starter code, free on CodeMint.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/projects/calculator/">
+<meta property="og:title" content="Calculator App Project — Build It in Your Browser | CodeMint"><meta property="og:description" content="Build a working calculator with buttons, display and keyboard support. Guided HTML/CSS project with runnable starter code, free on CodeMint.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/projects/calculator/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/projects/">Projects</a> › Calculator App</p></div><section><div class="wrap"><h1 class="page">Calculator App</h1>
+<p class="sub">Build a working calculator with buttons, display and keyboard support.</p>
+<h2 class="sec">Build plan</h2><ol style="font-size:17px"><li>Create the display and button grid with HTML.</li><li>Style it with CSS grid so every button lines up.</li><li>Wire clicks in JavaScript and evaluate safely.</li></ol>
+<h2 class="sec" style="margin-top:34px">Starter code — press Run</h2>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;div style=&quot;font-family:sans-serif;max-width:300px;margin:24px auto;background:#0B120E;padding:20px;border-radius:20px&quot;&gt;
+&lt;div id=&quot;d&quot; style=&quot;background:#122019;color:#8FE3B4;font-size:34px;text-align:right;padding:16px;border-radius:12px;min-height:74px;font-family:monospace&quot;&gt;0&lt;/div&gt;
+&lt;div id=&quot;g&quot; style=&quot;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;script&gt;
+let cur=&quot;0&quot;;const d=document.getElementById(&quot;d&quot;),g=document.getElementById(&quot;g&quot;);
+&quot;789/456*123-0.=+C&quot;.split(&quot;&quot;).forEach(k=&gt;{const b=document.createElement(&quot;button&quot;);b.textContent=k;
+b.style.cssText=&quot;padding:16px 0;font-size:19px;font-weight:700;border:0;border-radius:11px;cursor:pointer;background:&quot;+(k===&quot;=&quot;?&quot;#00B761;color:#fff&quot;:&quot;#1B2B21;color:#DFF2E6&quot;);
+b.onclick=()=&gt;{if(k===&quot;C&quot;)cur=&quot;0&quot;;else if(k===&quot;=&quot;){try{cur=String(Function(&quot;return &quot;+cur)())}catch(e){cur=&quot;Error&quot;}}
+else cur=cur===&quot;0&quot;||cur===&quot;Error&quot;?k:cur+k;d.textContent=cur};g.appendChild(b)});
+&lt;/script&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<p style="margin-top:22px">Finished? <a href="/challenges/">Sharpen up with challenges →</a></p><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</div></section>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

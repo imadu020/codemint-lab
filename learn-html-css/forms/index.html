@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forms — collecting input — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="Forms — collecting input: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a course signup form with labelled name, email, and a select for course choice, plus a submit ">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/forms/">
+<meta property="og:title" content="Forms — collecting input — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="Forms — collecting input: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a course signup form with labelled name, email, and a select for course choice, plus a submit ">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/forms/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › Forms — collecting input</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class="on"><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class=""><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">Forms — collecting input</h1>
+<p><span class="tag">Lesson 4 of 8</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Forms are how visitors talk back: signing up, searching, ordering, and messaging. A good form is clear, forgiving, and honest about what happens to the information submitted.</p>
+<h3>Labels are essential</h3>
+<p>Every input needs a <code>&lt;label&gt;</code> connected by matching <code>for</code> and <code>id</code> attributes. Labels help screen readers announce fields and give mouse and touch users a bigger target, because clicking the label focuses the field. Placeholder text is not a label; it vanishes as soon as typing starts.</p>
+<h3>Choosing input types</h3>
+<ul><li><code>type="email"</code> and <code>type="tel"</code> bring up suitable phone keyboards and basic validation.</li><li><code>type="password"</code> hides typed characters.</li><li><code>type="number"</code>, <code>type="date"</code>, and <code>type="checkbox"</code> suit their data.</li><li><code>&lt;textarea&gt;</code> collects longer messages; <code>&lt;select&gt;</code> offers choices.</li></ul>
+<h3>Validation and submission</h3>
+<p>The <code>required</code> attribute blocks empty submission, and correct types catch malformed emails before sending. Still validate on the server too, because browser checks can be bypassed. Group related fields with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>. Ask only for information you genuinely need, explain why you need it, and never disguise what a button does. Trust is a form's real currency: people share details only when the request is clear, minimal, and respectful.</p><h3>Error messages that help</h3><p>When validation fails, say exactly what is wrong and how to fix it, near the field concerned. 'Invalid input' helps nobody; 'Enter an email like name@example.com' does. Preserve what the user already typed so one mistake does not erase the whole form. Forgiving forms get completed; hostile forms get abandoned.</p><p>Finally, test the form using only a keyboard: tab through fields in order, confirm focus is visible, and submit with Enter to verify the flow.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;form&gt;
+  &lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;
+  &lt;input id=&quot;name&quot; name=&quot;name&quot; type=&quot;text&quot; required&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;level&quot;&gt;Experience&lt;/label&gt;
+  &lt;select id=&quot;level&quot; name=&quot;level&quot;&gt;
+    &lt;option&gt;Beginner&lt;/option&gt;
+    &lt;option&gt;Intermediate&lt;/option&gt;
+    &lt;option&gt;Advanced&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for=&quot;msg&quot;&gt;Message&lt;/label&gt;
+  &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+&lt;/form&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Build a course signup form with labelled name, email, and a select for course choice, plus a submit button. Mark name and email required.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">Why connect a label to its input?</p><label><input type='radio' name='q138633246482304'> Decoration</label><label><input type='radio' name='q138633246482304'> Screen readers announce it and clicking focuses the field</label><label><input type='radio' name='q138633246482304'> It submits the form</label><label><input type='radio' name='q138633246482304'> Placeholders require it</label><p class="why">Linked labels improve accessibility and usability.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does type=&quot;email&quot; provide?</p><label><input type='radio' name='q138633246482624'> A mailbox</label><label><input type='radio' name='q138633246482624'> Suitable keyboard and basic format validation</label><label><input type='radio' name='q138633246482624'> Encryption</label><label><input type='radio' name='q138633246482624'> Autocomplete off</label><p class="why">Email inputs trigger appropriate keyboards and format checks.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Is browser validation enough on its own?</p><label><input type='radio' name='q138633246482944'> Yes</label><label><input type='radio' name='q138633246482944'> No — also validate on the server</label><label><input type='radio' name='q138633246482944'> Only for passwords</label><label><input type='radio' name='q138633246482944'> Only on phones</label><p class="why">Browser checks can be bypassed, so the server must verify too.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="forms">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/images-and-lists/">← Images and lists</a><a class="btn small" href="/learn-html-css/css-basics/">CSS basics — selectors and the box model →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

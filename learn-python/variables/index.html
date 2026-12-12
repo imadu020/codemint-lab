@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variables — storing values — Learn Python | CodeMint</title><meta name="description" content="Variables — storing values: free interactive Python lesson with runnable code and quiz. Create variables for a book title, its author, and its page count. Print a sentence using all three,">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/variables/">
+<meta property="og:title" content="Variables — storing values — Learn Python | CodeMint"><meta property="og:description" content="Variables — storing values: free interactive Python lesson with runnable code and quiz. Create variables for a book title, its author, and its page count. Print a sentence using all three,">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/variables/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Variables — storing values</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class="on"><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class=""><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class=""><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class=""><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class=""><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class=""><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
+<article>
+<h1 class="page">Variables — storing values</h1>
+<p><span class="tag">Lesson 2 of 12</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>A variable is a named box that stores a value so you can reuse it later. Instead of typing a name or number many times, you store it once and refer to the label. When the value changes, you update one place and every use follows.</p>
+<h3>Creating a variable</h3>
+<p>Use a single equals sign: <code>city = "Lahore"</code>. Read it as “city gets Lahore”, not as a maths equation. The name goes on the left, the value on the right. Later, <code>print(city)</code> shows the stored value, while <code>print("city")</code> shows the literal word city — a difference beginners must watch carefully.</p>
+<h3>Good names</h3>
+<ul><li>Use lowercase words joined by underscores: <code>total_price</code>, <code>user_name</code>.</li><li>Names cannot start with a digit or contain spaces.</li><li>Choose names that describe the value; <code>x</code> explains nothing.</li><li>Python is case-sensitive: <code>Score</code> and <code>score</code> are different variables.</li></ul>
+<h3>Values can change</h3>
+<p>Assigning again replaces the old value: <code>score = 10</code> then <code>score = 25</code> leaves 25. You can also build on the current value with <code>score = score + 5</code>, which Python evaluates on the right first, then stores. The shortcut <code>score += 5</code> means the same thing. Variables can hold text, numbers, and later lists or dictionaries. Keeping data in clearly named variables is what turns a fixed script into a program that can adapt to new information, which is exactly where we go next.</p><h3>A quick self-check</h3><p>Before running code, say each variable's current value aloud after every assignment. This mental tracing catches the common mistake of assuming an old value survives reassignment. If a result surprises you, print the variable at several points rather than guessing. Clear names plus visible values make small programs easy to reason about and larger ones far easier to maintain.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="Python code editor">name = &quot;Aisha&quot;
+city = &quot;Karachi&quot;
+score = 10
+score += 5
+print(name, &quot;lives in&quot;, city)
+print(&quot;Score:&quot;, score)</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Create variables for a book title, its author, and its page count. Print a sentence using all three, then increase the page count by 20 and print it again.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does score = 10 mean?</p><label><input type='radio' name='q138633246324224'> Score equals 10 forever</label><label><input type='radio' name='q138633246324224'> Store 10 in the variable score</label><label><input type='radio' name='q138633246324224'> Compare score with 10</label><label><input type='radio' name='q138633246324224'> Print 10</label><p class="why">A single = assigns the value on the right to the name on the left.</p></div><div class="q" data-answer="2"><p style="font-weight:800">Which is a valid variable name?</p><label><input type='radio' name='q138633246324480'> 2nd_place</label><label><input type='radio' name='q138633246324480'> my score</label><label><input type='radio' name='q138633246324480'> total_price</label><label><input type='radio' name='q138633246324480'> total-price</label><p class="why">Names may contain letters, digits, and underscores, but not start with a digit or contain spaces or hyphens.</p></div><div class="q" data-answer="2"><p style="font-weight:800">After x = 4 then x += 3, what is x?</p><label><input type='radio' name='q138633246324864'> 4</label><label><input type='radio' name='q138633246324864'> 3</label><label><input type='radio' name='q138633246324864'> 7</label><label><input type='radio' name='q138633246324864'> 43</label><p class="why">+= adds 3 to the current value 4, giving 7.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="python" data-slug="variables">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/hello-python/">← Hello, Python — print and comments</a><a class="btn small" href="/learn-python/numbers-and-math/">Numbers and maths →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

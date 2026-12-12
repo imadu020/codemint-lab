@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditionals — decisions in code — Learn JavaScript | CodeMint</title><meta name="description" content="Conditionals — decisions in code: free interactive JavaScript lesson with runnable code and quiz. Write a delivery checker: orders of 2000 or more get free delivery, orders from 1000 get delivery fo">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-conditionals/">
+<meta property="og:title" content="Conditionals — decisions in code — Learn JavaScript | CodeMint"><meta property="og:description" content="Conditionals — decisions in code: free interactive JavaScript lesson with runnable code and quiz. Write a delivery checker: orders of 2000 or more get free delivery, orders from 1000 get delivery fo">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-conditionals/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-javascript/">Learn JavaScript</a> › Conditionals — decisions in code</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>JavaScript course</h4><a href="/learn-javascript/hello-javascript/" class=""><span data-done-mark="javascript/hello-javascript"></span>1. Hello, JavaScript — console.log</a><a href="/learn-javascript/js-variables/" class=""><span data-done-mark="javascript/js-variables"></span>2. Variables — let and const</a><a href="/learn-javascript/js-numbers/" class=""><span data-done-mark="javascript/js-numbers"></span>3. Numbers and maths</a><a href="/learn-javascript/js-strings/" class=""><span data-done-mark="javascript/js-strings"></span>4. Strings and template literals</a><a href="/learn-javascript/js-arrays/" class=""><span data-done-mark="javascript/js-arrays"></span>5. Arrays — lists of values</a><a href="/learn-javascript/js-objects/" class=""><span data-done-mark="javascript/js-objects"></span>6. Objects — labelled data</a><a href="/learn-javascript/js-conditionals/" class="on"><span data-done-mark="javascript/js-conditionals"></span>7. Conditionals — decisions in code</a><a href="/learn-javascript/js-loops/" class=""><span data-done-mark="javascript/js-loops"></span>8. Loops — for, while, and for...of</a><a href="/learn-javascript/js-functions/" class=""><span data-done-mark="javascript/js-functions"></span>9. Functions and arrow functions</a><a href="/learn-javascript/js-dom-basics/" class=""><span data-done-mark="javascript/js-dom-basics"></span>10. DOM basics — changing the page</a><a href="/learn-javascript/js-events/" class=""><span data-done-mark="javascript/js-events"></span>11. Events — responding to users</a><a href="/learn-javascript/js-mini-project/" class=""><span data-done-mark="javascript/js-mini-project"></span>12. Mini project — to-do list logic</a></aside>
+<article>
+<h1 class="page">Conditionals — decisions in code</h1>
+<p><span class="tag">Lesson 7 of 12</span><span class="tag">8 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Conditionals let a program choose different actions based on data: show a discount, block an empty form, or award a grade. JavaScript uses <code>if</code>, <code>else if</code>, and <code>else</code>, with the condition in parentheses and the block in curly braces.</p>
+<h3>Comparisons that behave</h3>
+<ul><li>Use <code>===</code> for equality; it checks value and type, so <code>"5" === 5</code> is false.</li><li><code>!==</code> means not equal, with the same strictness.</li><li><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> compare sizes; mind the boundary.</li><li>Combine tests with <code>&amp;&amp;</code> (and), <code>||</code> (or), and <code>!</code> (not).</li></ul>
+<p>The loose operator <code>==</code> converts types before comparing, producing surprises like <code>"" == 0</code> being true. Professional style guides therefore require <code>===</code> almost everywhere. When you read old code with <code>==</code>, slow down and check what conversions might occur.</p>
+<h3>Truthiness</h3>
+<p>Conditions do not need explicit true/false. Values like <code>0</code>, <code>""</code>, <code>null</code>, and <code>undefined</code> are falsy; most other values are truthy, including the string <code>"false"</code>. This makes <code>if (name)</code> a handy check for a non-empty name, but it can hide bugs when 0 is a legitimate value. Order matters too: test the strictest condition first, or broader branches will swallow cases meant for later ones. Testing boundary values — just below, exactly at, and just above each threshold — proves your branches behave as intended.</p><h3>Simplify tangled conditions</h3><p>If a condition grows long, store parts in well-named booleans first, such as const isMember and const hasCoupon. The final if then reads like a sentence. This also makes logging easy when behaviour surprises you. Naming intermediate truths is a small investment that pays back every time the rule changes or a colleague reviews the code.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="javascript">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.js</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="JavaScript code editor">const score = 82;
+if (score &gt;= 90) {
+  console.log(&quot;Grade: A&quot;);
+} else if (score &gt;= 75) {
+  console.log(&quot;Grade: B&quot;);
+} else if (score &gt;= 60) {
+  console.log(&quot;Grade: C&quot;);
+} else {
+  console.log(&quot;Keep practising&quot;);
+}
+console.log(&quot;Strict check:&quot;, &quot;5&quot; === 5);</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Write a delivery checker: orders of 2000 or more get free delivery, orders from 1000 get delivery for 150, smaller orders pay 300. Test three amounts.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">Why prefer === over ==?</p><label><input type='radio' name='q138633246406976'> It is faster to type</label><label><input type='radio' name='q138633246406976'> It avoids surprise type conversion</label><label><input type='radio' name='q138633246406976'> == is removed</label><label><input type='radio' name='q138633246406976'> === prints results</label><p class="why">Strict equality compares value and type without converting.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which value is falsy?</p><label><input type='radio' name='q138633246407360'> &quot;false&quot;</label><label><input type='radio' name='q138633246407360'> 0</label><label><input type='radio' name='q138633246407360'> []</label><label><input type='radio' name='q138633246407360'> &quot;0&quot;</label><p class="why">0 is falsy; non-empty strings and arrays are truthy.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does &amp;&amp; mean?</p><label><input type='radio' name='q138633246407552'> Or</label><label><input type='radio' name='q138633246407552'> And — both sides must be true</label><label><input type='radio' name='q138633246407552'> Not</label><label><input type='radio' name='q138633246407552'> Add</label><p class="why">&amp;&amp; requires both conditions to be true.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-conditionals">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-objects/">← Objects — labelled data</a><a class="btn small" href="/learn-javascript/js-loops/">Loops — for, while, and for...of →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

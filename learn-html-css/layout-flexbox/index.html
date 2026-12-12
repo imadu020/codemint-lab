@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Layout with Flexbox — Learn HTML &amp; CSS | CodeMint</title><meta name="description" content="Layout with Flexbox: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three e">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-html-css/layout-flexbox/">
+<meta property="og:title" content="Layout with Flexbox — Learn HTML &amp; CSS | CodeMint"><meta property="og:description" content="Layout with Flexbox: free interactive HTML &amp; CSS lesson with runnable code and quiz. Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three e">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-html-css/layout-flexbox/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-html-css/">Learn HTML &amp; CSS</a> › Layout with Flexbox</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>HTML &amp; CSS course</h4><a href="/learn-html-css/html-structure/" class=""><span data-done-mark="html-css/html-structure"></span>1. HTML structure — your first page</a><a href="/learn-html-css/text-and-links/" class=""><span data-done-mark="html-css/text-and-links"></span>2. Text, emphasis, and links</a><a href="/learn-html-css/images-and-lists/" class=""><span data-done-mark="html-css/images-and-lists"></span>3. Images and lists</a><a href="/learn-html-css/forms/" class=""><span data-done-mark="html-css/forms"></span>4. Forms — collecting input</a><a href="/learn-html-css/css-basics/" class=""><span data-done-mark="html-css/css-basics"></span>5. CSS basics — selectors and the box model</a><a href="/learn-html-css/colors-and-fonts/" class=""><span data-done-mark="html-css/colors-and-fonts"></span>6. Colours and fonts</a><a href="/learn-html-css/layout-flexbox/" class="on"><span data-done-mark="html-css/layout-flexbox"></span>7. Layout with Flexbox</a><a href="/learn-html-css/responsive-project/" class=""><span data-done-mark="html-css/responsive-project"></span>8. Responsive project — a profile page</a></aside>
+<article>
+<h1 class="page">Layout with Flexbox</h1>
+<p><span class="tag">Lesson 7 of 8</span><span class="tag">9 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Flexbox arranges items in a row or column and distributes space between them. It solved the old frustrations of centring and equal-height columns, and it remains the everyday layout tool for navigation bars, card rows, and toolbars.</p>
+<h3>The container and its items</h3>
+<p>Set <code>display: flex</code> on a parent; its children become flex items laid out in a row by default. <code>flex-direction: column</code> stacks them vertically. <code>gap</code> adds consistent spacing between items without margin tricks.</p>
+<h3>Aligning and distributing</h3>
+<ul><li><code>justify-content</code> distributes along the main axis: <code>flex-start</code>, <code>center</code>, <code>space-between</code>.</li><li><code>align-items</code> aligns across the axis: <code>center</code> vertically centres in a row.</li><li><code>flex-wrap: wrap</code> lets items flow onto new lines when space runs out.</li><li><code>flex: 1</code> on an item makes it grow to share leftover space equally.</li></ul>
+<p>Centring something perfectly is now two lines: flex on the parent, then center on both axes. A common pattern is a navigation bar with logo left and links right using <code>space-between</code>. Another is a row of cards that wrap gracefully on narrow screens when combined with a minimum width. Flexbox handles one dimension at a time; grid, its sibling, handles rows and columns together. Master flex first — it covers most interface layout you will build this year.</p><h3>Flexbox or grid?</h3><p>Choose flexbox when content should flow in one direction and size itself naturally, like navigation links or button rows. Choose grid when you need deliberate rows and columns, like a photo gallery or dashboard. Many layouts combine both: grid for the page skeleton, flex inside components. Picking the right tool keeps CSS short and intentions clear.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="html">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">index.html</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="HTML/CSS code editor">&lt;style&gt;
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f766e;
+    color: white;
+    padding: 12px 20px;
+  }
+  .links { display: flex; gap: 16px; }
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; padding: 20px; }
+  .card { flex: 1; min-width: 160px; border: 1px solid #ccc;
+          border-radius: 12px; padding: 16px; }
+&lt;/style&gt;
+&lt;nav class=&quot;nav&quot;&gt;
+  &lt;strong&gt;CodeMint&lt;/strong&gt;
+  &lt;div class=&quot;links&quot;&gt;&lt;span&gt;Home&lt;/span&gt;&lt;span&gt;Courses&lt;/span&gt;&lt;span&gt;About&lt;/span&gt;&lt;/div&gt;
+&lt;/nav&gt;
+&lt;div class=&quot;cards&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;Python&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;JavaScript&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;SQL&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div>
+<iframe class="preview" title="Live preview" sandbox="allow-scripts"></iframe>
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your HTML/CSS code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three equal cards below it.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does justify-content: space-between do?</p><label><input type='radio' name='q138633246485632'> Centres everything</label><label><input type='radio' name='q138633246485632'> Pushes first and last items to the edges with space between</label><label><input type='radio' name='q138633246485632'> Stacks items</label><label><input type='radio' name='q138633246485632'> Removes gaps</label><p class="why">Items spread so the ends touch the container edges.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you centre an item both ways with flex?</p><label><input type='radio' name='q138633246485952'> margin: auto only</label><label><input type='radio' name='q138633246485952'> justify-content: center and align-items: center</label><label><input type='radio' name='q138633246485952'> text-align: center</label><label><input type='radio' name='q138633246485952'> float: center</label><p class="why">Centring on both axes centres the item completely.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does flex-wrap: wrap allow?</p><label><input type='radio' name='q138633246486272'> Text wrapping</label><label><input type='radio' name='q138633246486272'> Items flowing onto new lines when space runs out</label><label><input type='radio' name='q138633246486272'> Faster rendering</label><label><input type='radio' name='q138633246486272'> Borders</label><p class="why">Wrapped items move to the next line instead of overflowing.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="html-css" data-slug="layout-flexbox">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/colors-and-fonts/">← Colours and fonts</a><a class="btn small" href="/learn-html-css/responsive-project/">Responsive project — a profile page →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

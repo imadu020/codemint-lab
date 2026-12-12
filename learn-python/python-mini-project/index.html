@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini project — expense tracker — Learn Python | CodeMint</title><meta name="description" content="Mini project — expense tracker: free interactive Python lesson with runnable code and quiz. Extend the tracker: add two more expenses, print the largest single expense, and print a warning if ">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-python/python-mini-project/">
+<meta property="og:title" content="Mini project — expense tracker — Learn Python | CodeMint"><meta property="og:description" content="Mini project — expense tracker: free interactive Python lesson with runnable code and quiz. Extend the tracker: add two more expenses, print the largest single expense, and print a warning if ">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-python/python-mini-project/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-python/">Learn Python</a> › Mini project — expense tracker</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>Python course</h4><a href="/learn-python/hello-python/" class=""><span data-done-mark="python/hello-python"></span>1. Hello, Python — print and comments</a><a href="/learn-python/variables/" class=""><span data-done-mark="python/variables"></span>2. Variables — storing values</a><a href="/learn-python/numbers-and-math/" class=""><span data-done-mark="python/numbers-and-math"></span>3. Numbers and maths</a><a href="/learn-python/strings/" class=""><span data-done-mark="python/strings"></span>4. Strings — working with text</a><a href="/learn-python/input-and-types/" class=""><span data-done-mark="python/input-and-types"></span>5. Input and types — data from the user</a><a href="/learn-python/conditionals/" class=""><span data-done-mark="python/conditionals"></span>6. Conditionals — making decisions</a><a href="/learn-python/loops/" class=""><span data-done-mark="python/loops"></span>7. Loops — repeating work</a><a href="/learn-python/lists/" class=""><span data-done-mark="python/lists"></span>8. Lists — ordered collections</a><a href="/learn-python/dictionaries/" class=""><span data-done-mark="python/dictionaries"></span>9. Dictionaries — labelled data</a><a href="/learn-python/functions/" class=""><span data-done-mark="python/functions"></span>10. Functions — reusable building blocks</a><a href="/learn-python/errors-and-debugging/" class=""><span data-done-mark="python/errors-and-debugging"></span>11. Errors and debugging</a><a href="/learn-python/python-mini-project/" class="on"><span data-done-mark="python/python-mini-project"></span>12. Mini project — expense tracker</a></aside>
+<article>
+<h1 class="page">Mini project — expense tracker</h1>
+<p><span class="tag">Lesson 12 of 12</span><span class="tag">10 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Projects turn separate skills into one working program. Here you will build a small expense tracker combining lists, dictionaries, loops, functions, and formatted output — the same ingredients used in real budgeting tools, just smaller.</p>
+<h3>Planning before coding</h3>
+<p>Write down what the program must do: store expenses with a name and amount, list them neatly, total them, find the largest, and show how much of a monthly budget remains. Planning in plain words first prevents tangled code later. Each expense is naturally a dictionary, and all expenses together form a list of dictionaries — the record-table pattern from the dictionary lesson.</p>
+<h3>Building in pieces</h3>
+<ul><li>Write <code>add_expense</code> to append a new record.</li><li>Write <code>show_expenses</code> to loop and print each line.</li><li>Write <code>total_spent</code> to accumulate amounts and return the sum.</li><li>Test each function as soon as it exists, before writing the next.</li></ul>
+<h3>Making output readable</h3>
+<p>Use f-strings to align labels and amounts, and round money to two decimals. A clear report earns trust: users should see exactly what was recorded and how the total was reached, with no hidden steps. When your version works, extend it honestly: add categories, filter by category, or warn when spending passes the budget. Small finished projects you understand completely teach more than large copied ones, and this tracker is a genuine foundation you can keep growing.</p><h3>Review like a user</h3><p>Run the tracker and read its output as if someone else wrote it. Is every amount labelled? Is the total obviously correct? What happens with no expenses, or one very large expense? Testing empty and extreme cases reveals assumptions hidden by friendly sample data. Polishing these edges is what turns a classroom exercise into a tool people can trust.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="python">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">main.py</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="Python code editor">expenses = []
+
+def add_expense(name, amount):
+    expenses.append({&quot;name&quot;: name, &quot;amount&quot;: amount})
+
+def total_spent():
+    total = 0
+    for item in expenses:
+        total += item[&quot;amount&quot;]
+    return total
+
+add_expense(&quot;Groceries&quot;, 4500)
+add_expense(&quot;Bus fare&quot;, 600)
+add_expense(&quot;Notebook&quot;, 350)
+
+for item in expenses:
+    print(f&quot;{item[&#x27;name&#x27;]}: {item[&#x27;amount&#x27;]}&quot;)
+print(&quot;Total:&quot;, total_spent())
+print(&quot;Budget left:&quot;, 10000 - total_spent())</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your Python code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> Extend the tracker: add two more expenses, print the largest single expense, and print a warning if the total passes 8000.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">Why store each expense as a dictionary?</p><label><input type='radio' name='q138633246399744'> It is faster to type</label><label><input type='radio' name='q138633246399744'> Name and amount stay labelled together</label><label><input type='radio' name='q138633246399744'> Lists cannot hold numbers</label><label><input type='radio' name='q138633246399744'> Dictionaries sort themselves</label><p class="why">A dictionary keeps the labelled facts of one record together.</p></div><div class="q" data-answer="0"><p style="font-weight:800">What shape is the whole collection?</p><label><input type='radio' name='q138633246399936'> A list of dictionaries</label><label><input type='radio' name='q138633246399936'> A dictionary of lists only</label><label><input type='radio' name='q138633246399936'> A single string</label><label><input type='radio' name='q138633246399936'> A number</label><p class="why">Each record is a dictionary, and the collection is a list of them.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What is the best way to build a project?</p><label><input type='radio' name='q138633246400256'> Write everything, then test once</label><label><input type='radio' name='q138633246400256'> Build and test one function at a time</label><label><input type='radio' name='q138633246400256'> Copy a large program</label><label><input type='radio' name='q138633246400256'> Skip planning</label><p class="why">Small tested pieces make errors easy to locate.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="python" data-slug="python-mini-project">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/errors-and-debugging/">← Errors and debugging</a><a class="btn small" href="/learn-python/">Finish course 🎓</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>

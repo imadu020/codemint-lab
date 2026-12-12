@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORDER BY and LIMIT — sorting and top results — Learn SQL | CodeMint</title><meta name="description" content="ORDER BY and LIMIT — sorting and top results: free interactive SQL lesson with runnable code and quiz. List the three most recently hired employees, and the five largest orders by amount.">
+<link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-order-limit/">
+<meta property="og:title" content="ORDER BY and LIMIT — sorting and top results — Learn SQL | CodeMint"><meta property="og:description" content="ORDER BY and LIMIT — sorting and top results: free interactive SQL lesson with runnable code and quiz. List the three most recently hired employees, and the five largest orders by amount.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-order-limit/">
+<meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/app.css">
+<!-- GA-ready: add gtag.js measurement ID here when property is created -->
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<nav class="main"><a href="/playground/">Playground</a><a href="/learn-python/">Python</a>
+<a href="/learn-javascript/">JavaScript</a><a href="/learn-html-css/">HTML/CSS</a>
+<a href="/learn-sql/">SQL</a><a href="/challenges/">Challenges</a><a href="/projects/">Projects</a></nav>
+<span class="xp-pill">⚡ 0 XP</span></div></header>
+<div class="wrap"><p class="crumb"><a href="/">Home</a> › <a href="/learn-sql/">Learn SQL</a> › ORDER BY and LIMIT — sorting and top results</p></div><section><div class="wrap"><div class="lesson">
+<aside class="side"><h4>SQL course</h4><a href="/learn-sql/sql-select/" class=""><span data-done-mark="sql/sql-select"></span>1. SELECT — reading data</a><a href="/learn-sql/sql-where/" class=""><span data-done-mark="sql/sql-where"></span>2. WHERE — filtering rows</a><a href="/learn-sql/sql-order-limit/" class="on"><span data-done-mark="sql/sql-order-limit"></span>3. ORDER BY and LIMIT — sorting and top results</a><a href="/learn-sql/sql-aggregates/" class=""><span data-done-mark="sql/sql-aggregates"></span>4. Aggregates — COUNT, SUM, AVG</a><a href="/learn-sql/sql-group-by/" class=""><span data-done-mark="sql/sql-group-by"></span>5. GROUP BY and HAVING — summaries per group</a><a href="/learn-sql/sql-joins/" class=""><span data-done-mark="sql/sql-joins"></span>6. JOINs — combining tables</a><a href="/learn-sql/sql-insert-update/" class=""><span data-done-mark="sql/sql-insert-update"></span>7. INSERT, UPDATE, DELETE — changing data</a><a href="/learn-sql/sql-project/" class=""><span data-done-mark="sql/sql-project"></span>8. Project — reporting queries</a></aside>
+<article>
+<h1 class="page">ORDER BY and LIMIT — sorting and top results</h1>
+<p><span class="tag">Lesson 3 of 8</span><span class="tag">7 min</span><span class="tag">+20 XP</span></p>
+<div class="prose"><p>Databases make no promise about row order unless you ask. Sorting turns raw results into rankings, leaderboards, and recent-first lists. We continue with <code>employees(id, name, dept, salary, hired)</code> and <code>orders(id, employee_id, product, amount)</code>.</p>
+<h3>Sorting with ORDER BY</h3>
+<p>Add <code>ORDER BY salary DESC</code> for highest first, or <code>ASC</code> for lowest first; ascending is the default. You can sort by several columns: <code>ORDER BY dept ASC, salary DESC</code> groups departments alphabetically and ranks salaries within each. Sorting happens after filtering, so WHERE narrows the rows and ORDER BY arranges what remains.</p>
+<h3>LIMIT for top results</h3>
+<ul><li><code>LIMIT 5</code> returns only the first five rows after sorting — the classic top-five query.</li><li><code>LIMIT 5 OFFSET 5</code> skips five, which powers page two of results.</li><li>Without ORDER BY, LIMIT returns arbitrary rows; always pair them for meaningful tops.</li></ul>
+<p>Pagination deserves care: if data changes between page requests, items can repeat or vanish. Real systems handle this with cursor-based paging, but LIMIT and OFFSET are the right starting point. When you write a ranking query, state the tie behaviour in your head: equal salaries may appear in any order unless you add a secondary sort such as name. Deterministic output makes reports trustworthy and tests stable, which matters more as your queries feed real decisions.</p><h3>Rankings need context</h3><p>A top-five list invites the question: top by what measure, over what period, among whom? State those choices in the report title or a comment. Sorting by salary alone, for example, mixes departments and roles. Clear context prevents readers from drawing conclusions the query never supported, however impressive the ranking looks.</p></div>
+<h3 style="margin-top:30px">Try it yourself</h3>
+<div class="ide" data-lang="sql">
+<div class="ide-bar"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span>
+<span class="fname">query.sql</span>
+<button data-copy type="button">Copy</button><button data-share type="button">Share</button>
+<button data-download type="button">Download</button>
+<button class="run" data-run type="button">▶ Run</button></div>
+<div class="ed"><div class="gutter">1</div><div class="codewrap"><pre aria-hidden="true"></pre>
+<textarea spellcheck="false" aria-label="SQL code editor">SELECT name, dept, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 5;
+
+SELECT name, hired
+FROM employees
+ORDER BY hired ASC;
+
+SELECT product, amount
+FROM orders
+ORDER BY amount DESC
+LIMIT 3;</textarea></div></div>
+
+<div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
+</div>
+<div class="taskbox"><b>Your task:</b> List the three most recently hired employees, and the five largest orders by amount.</div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does ORDER BY salary DESC do?</p><label><input type='radio' name='q138633246489920'> Lowest salary first</label><label><input type='radio' name='q138633246489920'> Highest salary first</label><label><input type='radio' name='q138633246489920'> Deletes salaries</label><label><input type='radio' name='q138633246489920'> Groups by salary</label><p class="why">DESC sorts descending, largest first.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why pair LIMIT with ORDER BY?</p><label><input type='radio' name='q138633246490304'> Syntax requires it</label><label><input type='radio' name='q138633246490304'> Otherwise the limited rows are arbitrary</label><label><input type='radio' name='q138633246490304'> It runs faster</label><label><input type='radio' name='q138633246490304'> LIMIT needs a column</label><p class="why">Without sorting, any rows could be returned.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does OFFSET 5 do?</p><label><input type='radio' name='q138633246556224'> Adds five rows</label><label><input type='radio' name='q138633246556224'> Skips the first five rows</label><label><input type='radio' name='q138633246556224'> Sorts by five</label><label><input type='radio' name='q138633246556224'> Limits to five</label><p class="why">OFFSET skips rows, enabling pagination.</p></div></div>
+<p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-order-limit">Mark lesson complete</button></p>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-where/">← WHERE — filtering rows</a><a class="btn small" href="/learn-sql/sql-aggregates/">Aggregates — COUNT, SUM, AVG →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+</article></div></div></section>
+<script>document.addEventListener("DOMContentLoaded",()=>{
+ const done=JSON.parse(localStorage.getItem("cm_done")||"{}");
+ document.querySelectorAll("[data-done-mark]").forEach(el=>{
+  if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
+});</script>
+<footer><div class="wrap"><div class="cols">
+<div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
+<p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
+<div><h4>Run code</h4><ul><li><a href="/python-online-compiler/">Python online compiler</a></li>
+<li><a href="/javascript-playground/">JavaScript playground</a></li>
+<li><a href="/html-editor/">HTML editor</a></li><li><a href="/sql-playground/">SQL playground</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="/learn-python/">Learn Python free</a></li>
+<li><a href="/learn-javascript/">Learn JavaScript</a></li><li><a href="/learn-html-css/">Learn HTML &amp; CSS</a></li>
+<li><a href="/learn-sql/">Learn SQL</a></li></ul></div>
+<div><h4>Practice</h4><ul><li><a href="/challenges/">Coding challenges</a></li>
+<li><a href="/projects/">Guided projects</a></li><li><a href="/learn-coding-free/">Learn coding free</a></li>
+<li><a href="/about/">About</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div><p style="margin-top:30px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
+</div></footer>
+<script src="/assets/app.js"></script>
+</body></html>
