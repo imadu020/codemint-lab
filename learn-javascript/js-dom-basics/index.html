@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <title>DOM basics — changing the page — Learn JavaScript | CodeMint</title><meta name="description" content="DOM basics — changing the page: free interactive JavaScript lesson with runnable code and quiz. Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fon">
 <link rel="canonical" href="https://codemint-lab.pages.dev/learn-javascript/js-dom-basics/">
@@ -8,17 +9,13 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-javascript/js-dom-basics/">
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="CodeMint">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CodeMint","url":"https://codemint-lab.pages.dev/","publisher":{"@type":"Organization","name":"CodeMint","logo":{"@type":"ImageObject","url":"https://codemint-lab.pages.dev/logo.png"}}}</script>
-<!-- brand-fix-13dec --></head><body>
+</head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
@@ -59,7 +56,7 @@ console.log(&quot;DOM pattern ready&quot;);</textarea></div></div>
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your JavaScript code.</pre></div>
 </div>
 <div class="taskbox"><b>Your task:</b> Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fontWeight to &#x27;bold&#x27;, and log both values.</div>
-<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does document.querySelector(&quot;#title&quot;) find?</p><label><input type='radio' name='q136801553893568'> All elements</label><label><input type='radio' name='q136801553893568'> The first element with id title</label><label><input type='radio' name='q136801553893568'> A CSS file</label><label><input type='radio' name='q136801553893568'> The page title tag only</label><p class="why">querySelector returns the first match for the CSS selector.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why prefer textContent for user text?</p><label><input type='radio' name='q136801553893888'> It is shorter</label><label><input type='radio' name='q136801553893888'> It cannot inject markup or scripts</label><label><input type='radio' name='q136801553893888'> It adds styling</label><label><input type='radio' name='q136801553893888'> innerHTML is removed</label><p class="why">textContent treats input as plain text, preventing script injection.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you add a class to an element?</p><label><input type='radio' name='q136801553894208'> element.class = &quot;x&quot;</label><label><input type='radio' name='q136801553894208'> element.classList.add(&quot;x&quot;)</label><label><input type='radio' name='q136801553894208'> element.addClass(&quot;x&quot;)</label><label><input type='radio' name='q136801553894208'> class(element, &quot;x&quot;)</label><p class="why">classList.add adds a class while keeping existing ones.</p></div></div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does document.querySelector(&quot;#title&quot;) find?</p><label><input type='radio' name='q124869306928384'> All elements</label><label><input type='radio' name='q124869306928384'> The first element with id title</label><label><input type='radio' name='q124869306928384'> A CSS file</label><label><input type='radio' name='q124869306928384'> The page title tag only</label><p class="why">querySelector returns the first match for the CSS selector.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why prefer textContent for user text?</p><label><input type='radio' name='q124869306928704'> It is shorter</label><label><input type='radio' name='q124869306928704'> It cannot inject markup or scripts</label><label><input type='radio' name='q124869306928704'> It adds styling</label><label><input type='radio' name='q124869306928704'> innerHTML is removed</label><p class="why">textContent treats input as plain text, preventing script injection.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you add a class to an element?</p><label><input type='radio' name='q124869306929024'> element.class = &quot;x&quot;</label><label><input type='radio' name='q124869306929024'> element.classList.add(&quot;x&quot;)</label><label><input type='radio' name='q124869306929024'> element.addClass(&quot;x&quot;)</label><label><input type='radio' name='q124869306929024'> class(element, &quot;x&quot;)</label><p class="why">classList.add adds a class while keeping existing ones.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-dom-basics">Mark lesson complete</button></p>
 <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-functions/">← Functions and arrow functions</a><a class="btn small" href="/learn-javascript/js-events/">Events — responding to users →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </article></div></div></section>

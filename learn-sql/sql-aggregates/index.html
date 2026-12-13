@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <title>Aggregates — COUNT, SUM, AVG — Learn SQL | CodeMint</title><meta name="description" content="Aggregates — COUNT, SUM, AVG: free interactive SQL lesson with runnable code and quiz. Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount ">
 <link rel="canonical" href="https://codemint-lab.pages.dev/learn-sql/sql-aggregates/">
@@ -8,17 +9,13 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://codemint-lab.pages.dev/learn-sql/sql-aggregates/">
 <meta property="og:image" content="https://codemint-lab.pages.dev/assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#00B761">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="CodeMint">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CodeMint","url":"https://codemint-lab.pages.dev/","publisher":{"@type":"Organization","name":"CodeMint","logo":{"@type":"ImageObject","url":"https://codemint-lab.pages.dev/logo.png"}}}</script>
-<!-- brand-fix-13dec --></head><body>
+</head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
@@ -59,7 +56,7 @@ FROM employees;</textarea></div></div>
 <div class="out"><div class="lbl">Output</div><pre>Press ▶ Run to execute your SQL code.</pre></div>
 </div>
 <div class="taskbox"><b>Your task:</b> Find the total salary bill with SUM, the earliest hired date with MIN, and the average order amount rounded to 2 decimals.</div>
-<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(*) count?</p><label><input type='radio' name='q136801553925760'> Columns</label><label><input type='radio' name='q136801553925760'> Rows</label><label><input type='radio' name='q136801553925760'> Tables</label><label><input type='radio' name='q136801553925760'> Nulls only</label><p class="why">COUNT(*) counts all rows in the result.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How does AVG treat NULL values?</p><label><input type='radio' name='q136801553925952'> As zero</label><label><input type='radio' name='q136801553925952'> It ignores them</label><label><input type='radio' name='q136801553925952'> It errors</label><label><input type='radio' name='q136801553925952'> As one</label><p class="why">Aggregate functions generally ignore NULLs.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(DISTINCT dept) give?</p><label><input type='radio' name='q136801553926208'> Total employees</label><label><input type='radio' name='q136801553926208'> Number of unique departments</label><label><input type='radio' name='q136801553926208'> Duplicate departments</label><label><input type='radio' name='q136801553926208'> Null departments</label><p class="why">DISTINCT counts each different value once.</p></div></div>
+<div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(*) count?</p><label><input type='radio' name='q124869306960576'> Columns</label><label><input type='radio' name='q124869306960576'> Rows</label><label><input type='radio' name='q124869306960576'> Tables</label><label><input type='radio' name='q124869306960576'> Nulls only</label><p class="why">COUNT(*) counts all rows in the result.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How does AVG treat NULL values?</p><label><input type='radio' name='q124869306960768'> As zero</label><label><input type='radio' name='q124869306960768'> It ignores them</label><label><input type='radio' name='q124869306960768'> It errors</label><label><input type='radio' name='q124869306960768'> As one</label><p class="why">Aggregate functions generally ignore NULLs.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does COUNT(DISTINCT dept) give?</p><label><input type='radio' name='q124869306961024'> Total employees</label><label><input type='radio' name='q124869306961024'> Number of unique departments</label><label><input type='radio' name='q124869306961024'> Duplicate departments</label><label><input type='radio' name='q124869306961024'> Null departments</label><p class="why">DISTINCT counts each different value once.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-aggregates">Mark lesson complete</button></p>
 <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-order-limit/">← ORDER BY and LIMIT — sorting and top results</a><a class="btn small" href="/learn-sql/sql-group-by/">GROUP BY and HAVING — summaries per group →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
 </article></div></div></section>
