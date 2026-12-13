@@ -1,0 +1,23 @@
+# CodeMint
+
+> Learn coding free in your browser, on phone or desktop: run Python, JavaScript, HTML/CSS and SQL online with no sign-up, follow short lessons, and get errors explained in plain language (English, Roman Urdu and Hindi). https://codemint-lab.pages.dev/
+
+## Run code online
+- Playground: https://codemint-lab.pages.dev/playground/
+- Python online compiler: https://codemint-lab.pages.dev/python-online-compiler/
+- JavaScript playground: https://codemint-lab.pages.dev/javascript-playground/
+- HTML editor: https://codemint-lab.pages.dev/html-editor/
+- SQL playground: https://codemint-lab.pages.dev/sql-playground/
+
+## Lessons
+- Learn Python: https://codemint-lab.pages.dev/learn-python/
+- Learn JavaScript: https://codemint-lab.pages.dev/learn-javascript/
+- Learn HTML & CSS: https://codemint-lab.pages.dev/learn-html-css/
+- Learn SQL: https://codemint-lab.pages.dev/learn-sql/
+- Projects: https://codemint-lab.pages.dev/projects/
+- Python in Urdu: https://codemint-lab.pages.dev/python-in-urdu/
+- Python in Hindi: https://codemint-lab.pages.dev/python-in-hindi/
+
+## Notes
+- Full page list: https://codemint-lab.pages.dev/sitemap.xml
+- Free, no account needed; code runs in the browser.
