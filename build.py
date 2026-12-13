@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """CodeMint static site generator."""
-import json, os, html, shutil, datetime
+import json, os, html, shutil, datetime, hashlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://codemint-lab.pages.dev"
@@ -80,15 +80,19 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.svg">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#00B761">
-<link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="stylesheet" href="/assets/app.css">{sch}
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
-</head><body>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="CodeMint">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"CodeMint","url":"https://codemint-lab.pages.dev/","publisher":{{"@type":"Organization","name":"CodeMint","logo":{{"@type":"ImageObject","url":"https://codemint-lab.pages.dev/logo.png"}}}}}}</script>
+<!-- brand-fix-13dec --></head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <nav class="main"><a href="/playground/" data-i18n="playground">Playground</a><a href="/learn-python/">Python</a>
@@ -195,7 +199,7 @@ home = f'''
 '''
 page("/", "CodeMint — Learn Coding Free: Run Python, JavaScript, HTML & SQL Online",
      "Free in-browser coding platform: run Python, JavaScript, HTML/CSS and SQL instantly, take interactive courses, solve auto-graded challenges and build projects. No sign-up.",
-     home, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE + "/"})
+     home)
 
 # ---------------- playground ----------------
 tabs = "".join(f'<button data-tab="{l}" class="{"on" if l=="python" else ""}">{LANG_META[l][0]}</button>'
@@ -378,7 +382,7 @@ document.addEventListener("DOMContentLoaded",()=>{{
             for j, l in enumerate(c["lessons"], 1))
         quiz = ""
         for q in les.get("quiz", []):
-            opts = "".join(f"<label><input type='radio' name='q{id(q)}'> {esc(o)}</label>" for o in q["options"])
+            opts = "".join(f"<label><input type='radio' name='q{hashlib.md5(q["q"].encode()).hexdigest()[:12]}'> {esc(o)}</label>" for o in q["options"])
             quiz += f'<div class="q" data-answer="{q["answer"]}"><p style="font-weight:800">{esc(q["q"])}</p>{opts}<p class="why">{esc(q.get("why",""))}</p></div>'
         prev = c["lessons"][i-1] if i > 0 else None
         nxt = c["lessons"][i+1] if i+1 < len(c["lessons"]) else None
@@ -932,7 +936,17 @@ open(f"{ROOT}/sw.js", "w").write(
 
 # 404 + assets + sitemap
 open(f"{ROOT}/404.html", "w").write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<title>Page not found — CodeMint</title><link rel="stylesheet" href="/assets/app.css"></head>
+<title>Page not found — CodeMint</title><link rel="stylesheet" href="/assets/app.css"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="CodeMint">
+<meta property="og:image" content="https://codemint-lab.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codemint-lab.pages.dev/og-image.png">
+<meta name="theme-color" content="#00b761">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"CodeMint","url":"https://codemint-lab.pages.dev/","publisher":{{"@type":"Organization","name":"CodeMint","logo":{{"@type":"ImageObject","url":"https://codemint-lab.pages.dev/logo.png"}}}}}}</script>
+<!-- brand-fix-13dec --></head>
 <body><section><div class="wrap" style="text-align:center;padding:70px 0">
 <h1 class="page">404 — this page didn't compile</h1>
 <p class="sub" style="margin:0 auto 26px">The page you wanted does not exist. The playground does.</p>
