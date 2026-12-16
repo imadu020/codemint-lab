@@ -70,7 +70,7 @@
 <div class="taskbox"><b>Your task:</b> Create two cards with a class, give them padding, a border, rounded corners, and space between them. Colour the headings.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does padding control?</p><label><input type='radio' name='q4441934b8245'> Space outside the border</label><label><input type='radio' name='q4441934b8245'> Space inside the border</label><label><input type='radio' name='q4441934b8245'> Text size</label><label><input type='radio' name='q4441934b8245'> Page width</label><p class="why">Padding sits between content and border.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which selector targets a class named card?</p><label><input type='radio' name='q60faced2e5bc'> #card</label><label><input type='radio' name='q60faced2e5bc'> .card</label><label><input type='radio' name='q60faced2e5bc'> card</label><label><input type='radio' name='q60faced2e5bc'> *card</label><p class="why">Class selectors begin with a dot.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does box-sizing: border-box do?</p><label><input type='radio' name='qc9f66f134e4a'> Removes borders</label><label><input type='radio' name='qc9f66f134e4a'> Makes width include padding and border</label><label><input type='radio' name='qc9f66f134e4a'> Centres the box</label><label><input type='radio' name='qc9f66f134e4a'> Hides overflow</label><p class="why">It makes sizing predictable by including padding and border in width.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="html-css" data-slug="css-basics">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/forms/">← Forms — collecting input</a><a class="btn small" href="/learn-html-css/colors-and-fonts/">Colours and fonts →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/forms/">← Forms — collecting input</a><a class="btn small" href="/learn-html-css/colors-and-fonts/">Colours and fonts →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -78,6 +78,7 @@
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -101,4 +102,5 @@
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

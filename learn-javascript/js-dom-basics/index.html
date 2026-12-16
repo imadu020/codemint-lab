@@ -62,7 +62,7 @@ console.log(&quot;DOM pattern ready&quot;);</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> Simulate a paragraph object with textContent &#x27;Loading...&#x27;. Change its text to &#x27;Ready&#x27;, set style.fontWeight to &#x27;bold&#x27;, and log both values.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does document.querySelector(&quot;#title&quot;) find?</p><label><input type='radio' name='q1aec139f0c1d'> All elements</label><label><input type='radio' name='q1aec139f0c1d'> The first element with id title</label><label><input type='radio' name='q1aec139f0c1d'> A CSS file</label><label><input type='radio' name='q1aec139f0c1d'> The page title tag only</label><p class="why">querySelector returns the first match for the CSS selector.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why prefer textContent for user text?</p><label><input type='radio' name='q495994c92fa6'> It is shorter</label><label><input type='radio' name='q495994c92fa6'> It cannot inject markup or scripts</label><label><input type='radio' name='q495994c92fa6'> It adds styling</label><label><input type='radio' name='q495994c92fa6'> innerHTML is removed</label><p class="why">textContent treats input as plain text, preventing script injection.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you add a class to an element?</p><label><input type='radio' name='q29d6014ecae5'> element.class = &quot;x&quot;</label><label><input type='radio' name='q29d6014ecae5'> element.classList.add(&quot;x&quot;)</label><label><input type='radio' name='q29d6014ecae5'> element.addClass(&quot;x&quot;)</label><label><input type='radio' name='q29d6014ecae5'> class(element, &quot;x&quot;)</label><p class="why">classList.add adds a class while keeping existing ones.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-dom-basics">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-functions/">← Functions and arrow functions</a><a class="btn small" href="/learn-javascript/js-events/">Events — responding to users →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-functions/">← Functions and arrow functions</a><a class="btn small" href="/learn-javascript/js-events/">Events — responding to users →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -70,6 +70,7 @@ console.log(&quot;DOM pattern ready&quot;);</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -93,4 +94,5 @@ console.log(&quot;DOM pattern ready&quot;);</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

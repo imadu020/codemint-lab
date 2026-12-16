@@ -82,7 +82,7 @@
 <div class="taskbox"><b>Your task:</b> Turn the starter into your own profile: your initial, name, a short honest bio, and four skills. Check it stacks neatly at narrow width.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does the viewport meta tag do?</p><label><input type='radio' name='qfaabd405048e'> Sets the page title</label><label><input type='radio' name='qfaabd405048e'> Makes phones use their real screen width</label><label><input type='radio' name='qfaabd405048e'> Loads CSS</label><label><input type='radio' name='qfaabd405048e'> Blocks zoom forever</label><p class="why">It tells mobile browsers to match the device width.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does a media query do?</p><label><input type='radio' name='q81ba8f42a3e9'> Plays video</label><label><input type='radio' name='q81ba8f42a3e9'> Applies styles only when conditions like width match</label><label><input type='radio' name='q81ba8f42a3e9'> Queries a database</label><label><input type='radio' name='q81ba8f42a3e9'> Compresses images</label><p class="why">Media queries conditionally apply CSS based on the device or viewport.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What is mobile-first design?</p><label><input type='radio' name='q917be474eb45'> Only designing for phones</label><label><input type='radio' name='q917be474eb45'> Base styles for small screens, enhanced for larger</label><label><input type='radio' name='q917be474eb45'> Using a phone to code</label><label><input type='radio' name='q917be474eb45'> Ignoring desktops</label><p class="why">You start with the small-screen layout and add enhancements as width grows.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="html-css" data-slug="responsive-project">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/layout-flexbox/">← Layout with Flexbox</a><a class="btn small" href="/learn-html-css/">Finish course 🎓</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/layout-flexbox/">← Layout with Flexbox</a><a class="btn small" href="/learn-html-css/">Finish course 🎓</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -90,6 +90,7 @@
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -113,4 +114,5 @@
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

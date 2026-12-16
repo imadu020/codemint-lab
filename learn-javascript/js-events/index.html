@@ -66,7 +66,7 @@ button.click();</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> Extend the simulation: after three clicks print &#x27;Goal reached!&#x27;. Call click() enough times to trigger the message exactly once.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does addEventListener do?</p><label><input type='radio' name='q5c456a69ada0'> Runs code immediately</label><label><input type='radio' name='q5c456a69ada0'> Registers a function to run when an event occurs</label><label><input type='radio' name='q5c456a69ada0'> Creates a button</label><label><input type='radio' name='q5c456a69ada0'> Styles an element</label><p class="why">It tells the browser which function to call for that event.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why call event.preventDefault() on form submit?</p><label><input type='radio' name='q8359462ac014'> To clear the form</label><label><input type='radio' name='q8359462ac014'> To stop page reload so you can validate</label><label><input type='radio' name='q8359462ac014'> To submit twice</label><label><input type='radio' name='q8359462ac014'> It is required syntax</label><p class="why">Preventing the default stops navigation, letting your code handle the data.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which event fires as the user types?</p><label><input type='radio' name='q94f04b3c153d'> click</label><label><input type='radio' name='q94f04b3c153d'> input</label><label><input type='radio' name='q94f04b3c153d'> submit</label><label><input type='radio' name='q94f04b3c153d'> load</label><p class="why">The input event fires on every change to a field&#x27;s value.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-events">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-dom-basics/">← DOM basics — changing the page</a><a class="btn small" href="/learn-javascript/js-mini-project/">Mini project — to-do list logic →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-dom-basics/">← DOM basics — changing the page</a><a class="btn small" href="/learn-javascript/js-mini-project/">Mini project — to-do list logic →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -74,6 +74,7 @@ button.click();</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -97,4 +98,5 @@ button.click();</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

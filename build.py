@@ -100,6 +100,7 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <a href="/learn-sql/">SQL</a><a href="/challenges/" data-i18n="challenges">Challenges</a><a href="/projects/" data-i18n="projects">Projects</a><a href="/exam-packs/" data-i18n="exams">Exam packs</a></nav>
 <span class="xp-pill">⚡ 0 XP</span></div></header>
 {cr}{body}
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -123,6 +124,7 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>'''
     out = os.path.join(ROOT, path.lstrip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -137,7 +139,7 @@ def faq_html(pairs):
     return '<div class="faq">' + "".join(
         f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in pairs) + "</div>"
 
-AD = '<div class="ad-slot" data-ad-ready="true">Advertisement</div>'
+AD = '<div class="ad-slot" data-slot="tool-bottom"></div>'  # Native below tool/result (16 Dec ads audit)
 
 # ---------------- homepage ----------------
 course_cards = ""

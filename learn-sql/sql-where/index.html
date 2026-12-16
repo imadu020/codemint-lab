@@ -61,7 +61,7 @@ WHERE amount BETWEEN 100 AND 500;</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> Find employees in the Engineering department earning at least 60000. Then find orders with amount over 1000.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">How are text values written in SQL conditions?</p><label><input type='radio' name='q8dd5ea699a7c'> Double quotes</label><label><input type='radio' name='q8dd5ea699a7c'> Single quotes</label><label><input type='radio' name='q8dd5ea699a7c'> No quotes</label><label><input type='radio' name='q8dd5ea699a7c'> Brackets</label><p class="why">SQL string literals use single quotes.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does BETWEEN 100 AND 500 include?</p><label><input type='radio' name='qd904fa5b2976'> Only 100 and 500</label><label><input type='radio' name='qd904fa5b2976'> Everything from 100 to 500 inclusive</label><label><input type='radio' name='qd904fa5b2976'> Only values strictly inside</label><label><input type='radio' name='qd904fa5b2976'> Nothing</label><p class="why">BETWEEN includes both endpoints.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you test for a missing value?</p><label><input type='radio' name='q9cdfb5bc2b33'> = NULL</label><label><input type='radio' name='q9cdfb5bc2b33'> IS NULL</label><label><input type='radio' name='q9cdfb5bc2b33'> == NULL</label><label><input type='radio' name='q9cdfb5bc2b33'> LIKE NULL</label><p class="why">NULL needs IS NULL because comparisons with NULL are never true.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-where">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-select/">← SELECT — reading data</a><a class="btn small" href="/learn-sql/sql-order-limit/">ORDER BY and LIMIT — sorting and top results →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-select/">← SELECT — reading data</a><a class="btn small" href="/learn-sql/sql-order-limit/">ORDER BY and LIMIT — sorting and top results →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -69,6 +69,7 @@ WHERE amount BETWEEN 100 AND 500;</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -92,4 +93,5 @@ WHERE amount BETWEEN 100 AND 500;</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

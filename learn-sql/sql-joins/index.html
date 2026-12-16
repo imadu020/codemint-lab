@@ -62,7 +62,7 @@ ORDER BY total_spent DESC;</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> List each order with the employee name and product, largest amount first. Then find employees with no orders using LEFT JOIN and IS NULL.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does an inner JOIN return?</p><label><input type='radio' name='qddeb4edbd220'> All rows from both tables</label><label><input type='radio' name='qddeb4edbd220'> Only rows with matches on both sides</label><label><input type='radio' name='qddeb4edbd220'> Only left rows</label><label><input type='radio' name='qddeb4edbd220'> Duplicates removed</label><p class="why">Inner joins keep matched pairs only.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why use LEFT JOIN to find employees without orders?</p><label><input type='radio' name='q4632e6d7a337'> It is faster</label><label><input type='radio' name='q4632e6d7a337'> It keeps all employees, with NULL where no order matches</label><label><input type='radio' name='q4632e6d7a337'> Inner join deletes employees</label><label><input type='radio' name='q4632e6d7a337'> LEFT JOIN sorts</label><p class="why">Unmatched employees remain visible with NULL order columns.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does COALESCE(SUM(o.amount), 0) do?</p><label><input type='radio' name='qbbfb55adfe9c'> Rounds the sum</label><label><input type='radio' name='qbbfb55adfe9c'> Shows 0 instead of NULL when there are no orders</label><label><input type='radio' name='qbbfb55adfe9c'> Counts orders</label><label><input type='radio' name='qbbfb55adfe9c'> Filters groups</label><p class="why">COALESCE returns the first non-null value.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-joins">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-group-by/">← GROUP BY and HAVING — summaries per group</a><a class="btn small" href="/learn-sql/sql-insert-update/">INSERT, UPDATE, DELETE — changing data →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-group-by/">← GROUP BY and HAVING — summaries per group</a><a class="btn small" href="/learn-sql/sql-insert-update/">INSERT, UPDATE, DELETE — changing data →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -70,6 +70,7 @@ ORDER BY total_spent DESC;</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -93,4 +94,5 @@ ORDER BY total_spent DESC;</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

@@ -62,7 +62,7 @@ console.log([1, 2, 3].map(double));</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> Write an arrow function square that returns n * n, and a function area(width, height). Print square(9) and area(5, 8).</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does a function without return give back?</p><label><input type='radio' name='q3520bcdaa3f1'> 0</label><label><input type='radio' name='q3520bcdaa3f1'> undefined</label><label><input type='radio' name='q3520bcdaa3f1'> null</label><label><input type='radio' name='q3520bcdaa3f1'> An error</label><p class="why">Functions return undefined unless a return statement provides a value.</p></div><div class="q" data-answer="1"><p style="font-weight:800">In const double = n =&gt; n * 2, what is returned?</p><label><input type='radio' name='q9b450668de5a'> Nothing</label><label><input type='radio' name='q9b450668de5a'> n * 2 automatically</label><label><input type='radio' name='q9b450668de5a'> n</label><label><input type='radio' name='q9b450668de5a'> 2</label><p class="why">A single expression after the arrow is returned implicitly.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why return instead of only printing?</p><label><input type='radio' name='q37d78b30c707'> Printing is banned</label><label><input type='radio' name='q37d78b30c707'> Callers can reuse the value</label><label><input type='radio' name='q37d78b30c707'> Return is faster to type</label><label><input type='radio' name='q37d78b30c707'> No difference</label><p class="why">Returned values can be stored and used in further work.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="javascript" data-slug="js-functions">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-loops/">← Loops — for, while, and for...of</a><a class="btn small" href="/learn-javascript/js-dom-basics/">DOM basics — changing the page →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-javascript/js-loops/">← Loops — for, while, and for...of</a><a class="btn small" href="/learn-javascript/js-dom-basics/">DOM basics — changing the page →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -70,6 +70,7 @@ console.log([1, 2, 3].map(double));</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -93,4 +94,5 @@ console.log([1, 2, 3].map(double));</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

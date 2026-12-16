@@ -63,7 +63,7 @@ ORDER BY revenue DESC;</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> Show each department with its total salary cost, keeping only departments whose total exceeds 200000, ranked highest first.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What is the difference between WHERE and HAVING?</p><label><input type='radio' name='q3dc9573a142f'> None</label><label><input type='radio' name='q3dc9573a142f'> WHERE filters rows before grouping; HAVING filters groups after</label><label><input type='radio' name='q3dc9573a142f'> HAVING is for text</label><label><input type='radio' name='q3dc9573a142f'> WHERE runs last</label><p class="why">The timing of the filter is the key distinction.</p></div><div class="q" data-answer="1"><p style="font-weight:800">In a GROUP BY query, selected columns must be...?</p><label><input type='radio' name='qb8e5a74f06fe'> Any column</label><label><input type='radio' name='qb8e5a74f06fe'> Grouped columns or aggregates</label><label><input type='radio' name='qb8e5a74f06fe'> Only the first column</label><label><input type='radio' name='qb8e5a74f06fe'> Text only</label><p class="why">Other columns would be ambiguous across the group&#x27;s rows.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does GROUP BY dept produce?</p><label><input type='radio' name='q0147cd933ee7'> One row per employee</label><label><input type='radio' name='q0147cd933ee7'> One row per department</label><label><input type='radio' name='q0147cd933ee7'> Sorted employees</label><label><input type='radio' name='q0147cd933ee7'> Deleted duplicates only</label><p class="why">Each distinct dept value becomes one summary row.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-group-by">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-aggregates/">← Aggregates — COUNT, SUM, AVG</a><a class="btn small" href="/learn-sql/sql-joins/">JOINs — combining tables →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-aggregates/">← Aggregates — COUNT, SUM, AVG</a><a class="btn small" href="/learn-sql/sql-joins/">JOINs — combining tables →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -71,6 +71,7 @@ ORDER BY revenue DESC;</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -94,4 +95,5 @@ ORDER BY revenue DESC;</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

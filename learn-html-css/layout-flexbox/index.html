@@ -74,7 +74,7 @@
 <div class="taskbox"><b>Your task:</b> Build a nav bar with a logo left and three links right using flexbox, then a wrapping row of three equal cards below it.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does justify-content: space-between do?</p><label><input type='radio' name='q8e0f918a3dd7'> Centres everything</label><label><input type='radio' name='q8e0f918a3dd7'> Pushes first and last items to the edges with space between</label><label><input type='radio' name='q8e0f918a3dd7'> Stacks items</label><label><input type='radio' name='q8e0f918a3dd7'> Removes gaps</label><p class="why">Items spread so the ends touch the container edges.</p></div><div class="q" data-answer="1"><p style="font-weight:800">How do you centre an item both ways with flex?</p><label><input type='radio' name='q0c83000ba02d'> margin: auto only</label><label><input type='radio' name='q0c83000ba02d'> justify-content: center and align-items: center</label><label><input type='radio' name='q0c83000ba02d'> text-align: center</label><label><input type='radio' name='q0c83000ba02d'> float: center</label><p class="why">Centring on both axes centres the item completely.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does flex-wrap: wrap allow?</p><label><input type='radio' name='qc2e437ba115c'> Text wrapping</label><label><input type='radio' name='qc2e437ba115c'> Items flowing onto new lines when space runs out</label><label><input type='radio' name='qc2e437ba115c'> Faster rendering</label><label><input type='radio' name='qc2e437ba115c'> Borders</label><p class="why">Wrapped items move to the next line instead of overflowing.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="html-css" data-slug="layout-flexbox">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/colors-and-fonts/">← Colours and fonts</a><a class="btn small" href="/learn-html-css/responsive-project/">Responsive project — a profile page →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-html-css/colors-and-fonts/">← Colours and fonts</a><a class="btn small" href="/learn-html-css/responsive-project/">Responsive project — a profile page →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -82,6 +82,7 @@
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -105,4 +106,5 @@
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

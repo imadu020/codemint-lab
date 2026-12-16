@@ -57,7 +57,7 @@ for key, value in student.items():
 <div class="taskbox"><b>Your task:</b> Create a dictionary for a product with name, price, and stock. Increase the stock by 10, add a category key, then print every key and value.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">How do you read the age from student?</p><label><input type='radio' name='qcfa743d72e7a'> student.age</label><label><input type='radio' name='qcfa743d72e7a'> student[&quot;age&quot;]</label><label><input type='radio' name='qcfa743d72e7a'> student(age)</label><label><input type='radio' name='qcfa743d72e7a'> age(student)</label><p class="why">Dictionary values are accessed by key in square brackets.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does .get(&quot;phone&quot;, &quot;none&quot;) do if phone is missing?</p><label><input type='radio' name='qa236421389aa'> Crashes</label><label><input type='radio' name='qa236421389aa'> Returns &quot;none&quot;</label><label><input type='radio' name='qa236421389aa'> Adds phone</label><label><input type='radio' name='qa236421389aa'> Returns the whole dictionary</label><p class="why">get returns the fallback value instead of raising KeyError.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Which method gives key-value pairs for looping?</p><label><input type='radio' name='qc58a917b4297'> .pairs()</label><label><input type='radio' name='qc58a917b4297'> .items()</label><label><input type='radio' name='qc58a917b4297'> .all()</label><label><input type='radio' name='qc58a917b4297'> .entries()</label><p class="why">items() yields each key together with its value.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="python" data-slug="dictionaries">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/lists/">← Lists — ordered collections</a><a class="btn small" href="/learn-python/functions/">Functions — reusable building blocks →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-python/lists/">← Lists — ordered collections</a><a class="btn small" href="/learn-python/functions/">Functions — reusable building blocks →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 <script>window.CM_LESSON_I18N={"en": {"title": "Dictionaries — labelled data", "task": "Create a dictionary for a product with name, price, and stock. Increase the stock by 10, add a category key, then print every key and value."}, "ur": {"title": "Dictionaries — naam wali maloomat", "intro": "Dictionary mein har value ka ek naam (key) hota hai: product = {\"name\": \"Pen\", \"price\": 60}. Value key se milti hai: product[\"price\"]. Nayi key kabhi bhi add ho sakti hai.", "task": "Product ki dictionary banao: name, price, stock. Stock 10 barhao, category key add karo, phir har key aur value print karo."}, "hi": {"title": "Dictionaries — naam wali jaankari", "intro": "Dictionary mein har value ka ek naam (key) hota hai: product = {\"name\": \"Pen\", \"price\": 60}. Value key se milti hai: product[\"price\"]. Nayi key kabhi bhi add ho sakti hai.", "task": "Product ki dictionary banao: name, price, stock. Stock 10 badhao, category key add karo, phir har key aur value print karo."}};</script>
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -65,6 +65,7 @@ for key, value in student.items():
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -88,4 +89,5 @@ for key, value in student.items():
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>

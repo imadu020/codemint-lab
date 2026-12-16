@@ -64,7 +64,7 @@ LIMIT 3;</textarea></div></div>
 <div class="taskbox"><b>Your task:</b> List the three most recently hired employees, and the five largest orders by amount.</div>
 <div class="quiz"><h3>Quick check</h3><div class="q" data-answer="1"><p style="font-weight:800">What does ORDER BY salary DESC do?</p><label><input type='radio' name='q79c7a842704a'> Lowest salary first</label><label><input type='radio' name='q79c7a842704a'> Highest salary first</label><label><input type='radio' name='q79c7a842704a'> Deletes salaries</label><label><input type='radio' name='q79c7a842704a'> Groups by salary</label><p class="why">DESC sorts descending, largest first.</p></div><div class="q" data-answer="1"><p style="font-weight:800">Why pair LIMIT with ORDER BY?</p><label><input type='radio' name='qe04ca9c87ea4'> Syntax requires it</label><label><input type='radio' name='qe04ca9c87ea4'> Otherwise the limited rows are arbitrary</label><label><input type='radio' name='qe04ca9c87ea4'> It runs faster</label><label><input type='radio' name='qe04ca9c87ea4'> LIMIT needs a column</label><p class="why">Without sorting, any rows could be returned.</p></div><div class="q" data-answer="1"><p style="font-weight:800">What does OFFSET 5 do?</p><label><input type='radio' name='qed679668c685'> Adds five rows</label><label><input type='radio' name='qed679668c685'> Skips the first five rows</label><label><input type='radio' name='qed679668c685'> Sorts by five</label><label><input type='radio' name='qed679668c685'> Limits to five</label><p class="why">OFFSET skips rows, enabling pagination.</p></div></div>
 <p><button class="btn" data-lesson-done data-course="sql" data-slug="sql-order-limit">Mark lesson complete</button></p>
-<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-where/">← WHERE — filtering rows</a><a class="btn small" href="/learn-sql/sql-aggregates/">Aggregates — COUNT, SUM, AVG →</a></div><div class="ad-slot" data-ad-ready="true">Advertisement</div>
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px"><a class="btn ghost small" href="/learn-sql/sql-where/">← WHERE — filtering rows</a><a class="btn small" href="/learn-sql/sql-aggregates/">Aggregates — COUNT, SUM, AVG →</a></div><div class="ad-slot" data-slot="tool-bottom"></div>
 </article></div></div></section>
 
 <script>document.addEventListener("DOMContentLoaded",()=>{
@@ -72,6 +72,7 @@ LIMIT 3;</textarea></div></div>
  document.querySelectorAll("[data-done-mark]").forEach(el=>{
   if(done[el.dataset.doneMark])el.innerHTML='<span class="done">✓</span> ';});
 });</script>
+<div class="wrap"><div class="ad-slot" data-slot="page-bottom"></div></div>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/" style="color:#fff"><span class="mark">&lt;/&gt;</span>Code<em>Mint</em></a>
 <p>Real code, running in your browser. Free courses, challenges and projects — no sign-up, nothing to install.</p></div>
@@ -95,4 +96,5 @@ LIMIT 3;</textarea></div></div>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
 <script src="/assets/app.js"></script>
+<script src="/assets/js/ads.js" defer></script>
 </body></html>
