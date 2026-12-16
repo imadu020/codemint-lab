@@ -139,3 +139,21 @@ nav.main{margin-left:0}
  .grid{grid-template-columns:1fr}
  section{padding:36px 0}
 }
+/* --- 16 Dec design pass (frontend-design-fleet skill): subject motif, CTA hierarchy, compact stats --- */
+.hero-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:#34D399;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);border-radius:10px;padding:8px 14px;display:inline-block;margin:0 0 20px}
+.hero-code .res{color:#C9D8CE}
+.hero-dark .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-dark .btn{font-size:18px;padding:16px 30px;border-radius:14px}
+.hero-dark .btn.ghost{background:rgba(255,255,255,.06);color:#E6F2EA;border:1.5px solid rgba(255,255,255,.28);font-size:15px;padding:12px 20px;box-shadow:none}
+.hero-dark .btn.ghost:hover{border-color:#34D399;color:#fff}
+.hero-dark .stats{display:grid;grid-template-columns:repeat(4,auto);gap:18px 44px;justify-content:start}
+.hero-dark .stats b{color:#fff}.hero-dark .stats span{color:#9DB8A9}
+a:focus-visible,button:focus-visible{outline:3px solid #34D399;outline-offset:2px}
+@media(max-width:860px){
+ .hero-dark{padding:44px 0 38px}
+ .hero-dark .btn{width:100%;justify-content:center}
+ .hero-dark .btn.ghost{width:auto;flex:1 1 44%;justify-content:center;text-align:center}
+ .hero-dark .stats{grid-template-columns:1fr 1fr;gap:16px 20px}
+ .hero-dark .stats b{font-size:26px}
+ .hero-dark p.lead{font-size:18px}
+}
