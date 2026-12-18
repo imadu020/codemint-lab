@@ -84,7 +84,7 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#00B761">
-<link rel="stylesheet" href="/assets/app.css">{sch}
+<link rel="stylesheet" href="/assets/app.css?v=rounded18">{sch}
 <!-- GA-ready: add gtag.js measurement ID here when property is created -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -925,10 +925,10 @@ CORE = ["/", "/playground/", "/python-online-compiler/", "/javascript-playground
         "/exam-packs/", "/cbse-class-11-python-practicals/",
         "/cbse-class-12-python-sql-practicals/", "/pakistan-ics-computer-science/",
         "/python-in-urdu/", "/python-in-hindi/", "/learn-coding-free/",
-        "/assets/app.css", "/assets/app.js", "/assets/logo.svg",
+        "/assets/app.css?v=rounded18", "/assets/app.js", "/assets/logo.svg",
         "/assets/icon-192.png", "/manifest.webmanifest", "/data/challenges.json"]
 open(f"{ROOT}/sw.js", "w").write(
- "const CACHE='codemint-v2';const CORE=" + json.dumps(CORE) + ";\n"
+ "const CACHE='codemint-v3-rounded18';const CORE=" + json.dumps(CORE) + ";\n"
  "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});\n"
  "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});\n"
  "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;"
@@ -938,7 +938,7 @@ open(f"{ROOT}/sw.js", "w").write(
 
 # 404 + assets + sitemap
 open(f"{ROOT}/404.html", "w").write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<title>Page not found — CodeMint</title><link rel="stylesheet" href="/assets/app.css"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<title>Page not found — CodeMint</title><link rel="stylesheet" href="/assets/app.css?v=rounded18"><link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
