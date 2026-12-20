@@ -7,7 +7,7 @@
    bar — ever. Empty slots remove themselves; nothing shows. */
 window.ADS_CONFIG = {
   slots: {
-    /* "tool-bottom": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://HOST/21/PASTE_NATIVE_KEY/invoke.js\"></script><div id=\"container-PASTE_NATIVE_KEY\"></div>", */
+    "tool-bottom": "<script async data-cfasync=\"false\" src=\"https://bauval.org/21/2f5ea5097732b4e0874f4344cefaef10\"></script><div id=\"container-2f5ea5097732b4e0874f4344cefaef10\"></div>",
     /* "page-bottom": "<script>atOptions={'key':'PASTE_300x250_KEY','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://HOST/22/PASTE_300x250_KEY/invoke.js\"></script>" */
   },
   smartlink: ""
