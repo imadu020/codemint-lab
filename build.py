@@ -119,11 +119,11 @@ def page(path, title, desc, body, schema=None, crumb=None):
 <a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
 <a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
 <button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
-<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p style="color:#9FB4A7;font-size:14px" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~14 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
 <p style="margin-top:14px;font-size:14px">Related free sites: <a href="https://typingtesthub.pages.dev/?ref=codemint-footer">Typing Test Hub</a> — faster, accurate typing helps you code · <a href="https://test-arena-1nz.pages.dev/?ref=codemint-footer">Test Arena</a> — timed mock tests &amp; exam practice</p>
 <p style="margin-top:18px;font-size:14px">© 2026 CodeMint. Your code runs on your device — we never see it.</p>
 </div></footer>
-<script src="/assets/app.js"></script>
+<script src="/assets/app.js?v=pyfix20dec"></script>
 <script src="/assets/js/ads.js" defer></script>
 </body></html>'''
     out = os.path.join(ROOT, path.lstrip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
@@ -196,7 +196,7 @@ home = f'''
 <a class="tg" data-share-tg href="#" target="_blank" rel="noopener">Telegram</a>
 <a class="xs" data-share-x href="#" target="_blank" rel="noopener">X</a>
 <button class="install-btn" data-install type="button" data-i18n="install">📲 Install CodeMint (works offline)</button></div>
-<p class="data-note" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~6 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
+<p class="data-note" data-i18n="dataSaver">Data-saver: first Python run downloads the engine once (~14 MB), then it is cached for offline use. Lessons and pages work offline after your first visit.</p>
 </div></section>
 '''
 page("/", "CodeMint — Learn Coding Free: Run Python, JavaScript, HTML & SQL Online",
@@ -925,10 +925,10 @@ CORE = ["/", "/playground/", "/python-online-compiler/", "/javascript-playground
         "/exam-packs/", "/cbse-class-11-python-practicals/",
         "/cbse-class-12-python-sql-practicals/", "/pakistan-ics-computer-science/",
         "/python-in-urdu/", "/python-in-hindi/", "/learn-coding-free/",
-        "/assets/app.css?v=rounded18", "/assets/app.js", "/assets/logo.svg",
+        "/assets/app.css?v=rounded18", "/assets/app.js?v=pyfix20dec", "/assets/logo.svg",
         "/assets/icon-192.png", "/manifest.webmanifest", "/data/challenges.json"]
 open(f"{ROOT}/sw.js", "w").write(
- "const CACHE='codemint-v3-rounded18';const CORE=" + json.dumps(CORE) + ";\n"
+ "const CACHE='codemint-v4-pyfix20dec';const CORE=" + json.dumps(CORE) + ";\n"
  "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});\n"
  "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});\n"
  "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;"

@@ -1,3 +1,4 @@
 qc.html
 data/gen_courses.py
 *.zip
+!assets/vendor/pyodide/python_stdlib.zip
